@@ -32,7 +32,7 @@
 
 void SceneParsingData::PutFloat(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 2"); }
+	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
 
 	Variables.Set(cmd_args.ToString(0), cmd_args.ToFloat(1));
 }
@@ -69,7 +69,7 @@ SceneParsingData::SceneParsingData(const FileInfo & file, SceneObject_Manager & 
 
 void SceneParsingData::Parse_Pallet(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 2"); }
+	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
 
 	FileInfo file(File.Directory().File(cmd_args.ToString(0)));
 
@@ -84,7 +84,7 @@ void SceneParsingData::Parse_Pallet(const TextCommand::Args & cmd_args)
 }
 void SceneParsingData::Parse_Place(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 7)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 7"); }
+	if (!(cmd_args.Count() == 7)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 7"); }
 
 	NewPolyHedra::Pallet * pallet;
 	Variables.Get(cmd_args.ToString(0), pallet);
@@ -109,12 +109,12 @@ void SceneParsingData::Parse_Place(const TextCommand::Args & cmd_args)
 
 void SceneParsingData::Parse_LightAmbient(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 10"); }
+	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 10"); }
 
 	LightBase * light = Context.LightManager.TakeAmbient();
 	if (light == nullptr)
 	{
-		throw TextCommand::Exception::InvalidState(cmd_args, "All Ambient Lights taken");
+		throw TextCommand::Exception::CommandInvalid(cmd_args, "All Ambient Lights taken");
 	}
 	light -> Intensity = cmd_args.ToFloat(0);
 	light -> Color.R = cmd_args.ToFloat(1);
@@ -136,12 +136,12 @@ void SceneParsingData::Parse_LightAmbient(const TextCommand::Args & cmd_args)
 }
 void SceneParsingData::Parse_LightDirectionD(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 10"); }
+	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 10"); }
 
 	LightDirection * light = Context.LightManager.TakeDirection();
 	if (light == nullptr)
 	{
-		throw TextCommand::Exception::InvalidState(cmd_args, "All Directional Lights taken");
+		throw TextCommand::Exception::CommandInvalid(cmd_args, "All Directional Lights taken");
 	}
 	light -> Base.Intensity = cmd_args.ToFloat(0);
 	light -> Base.Color.R = cmd_args.ToFloat(1);
@@ -163,12 +163,12 @@ void SceneParsingData::Parse_LightDirectionD(const TextCommand::Args & cmd_args)
 }
 void SceneParsingData::Parse_LightPoint(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 10"); }
+	if (!(cmd_args.Count() == 10)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 10"); }
 
 	LightPoint * light = Context.LightManager.TakePoint();
 	if (light == nullptr)
 	{
-		throw TextCommand::Exception::InvalidState(cmd_args, "All Point Lights taken");
+		throw TextCommand::Exception::CommandInvalid(cmd_args, "All Point Lights taken");
 	}
 	light -> Base.Intensity = cmd_args.ToFloat(0);
 	light -> Base.Color.R = cmd_args.ToFloat(1);
@@ -190,12 +190,12 @@ void SceneParsingData::Parse_LightPoint(const TextCommand::Args & cmd_args)
 }
 void SceneParsingData::Parse_LightSpotT(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 12)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 12"); }
+	if (!(cmd_args.Count() == 12)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 12"); }
 
 	LightSpot * light = Context.LightManager.TakeSpot();
 	if (light == nullptr)
 	{
-		throw TextCommand::Exception::InvalidState(cmd_args, "All Spot Lights taken");
+		throw TextCommand::Exception::CommandInvalid(cmd_args, "All Spot Lights taken");
 	}
 	light -> Base.Intensity = cmd_args.ToFloat(0);
 	light -> Base.Color.R = cmd_args.ToFloat(1);
@@ -220,7 +220,7 @@ void SceneParsingData::Parse_LightSpotT(const TextCommand::Args & cmd_args)
 
 void SceneParsingData::Other_Scene(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 1"); }
+	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
 
 	
 }

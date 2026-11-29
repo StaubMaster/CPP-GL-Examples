@@ -1,0 +1,13 @@
+Type PolyHedra
+Format Normal
+
+
+
+#var float HalfSize_X  1.25
+#var float HalfSize_Y 10.00
+
+var float HalfSize_X  1.20
+var float HalfSize_Y 09.90
+var float HalfSize_Z  0.10
+
+paramFile Cuboid.polyhedra

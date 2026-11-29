@@ -1,6 +1,6 @@
 
-NAME := Test.exe
-FANCY_NAME := Test
+NAME := test.exe
+FANCY_NAME := test
 
 ################################################################
 
@@ -27,7 +27,7 @@ include $(BASE_DIR)fancy.mk
 
 #include $(OTHER_DIR)/Miscellaneous.mk
 
-#include $(REPOS_DIR)/Engine.mk
+include $(REPOS_DIR)/Engine.mk
 
 ################################################################
 

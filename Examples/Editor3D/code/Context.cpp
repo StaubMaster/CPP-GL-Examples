@@ -243,7 +243,7 @@ void Light3DContext::SceneClear()
 void Light3DContext::SceneLoad(FileInfo file)
 {
 	SceneParsingData parser(file, SceneObject_Manager, *this);
-	parser.ParseFile();
+	parser.ParseFile(file);
 }
 void Light3DContext::SceneSave(FileInfo file)
 {

@@ -9,6 +9,7 @@
 # include <string>
 # include <exception>
 
+# include "FileParsing/TextCommand/Loop.hpp"
 namespace TextCommand { class Args; };
 
 namespace UI
@@ -17,17 +18,14 @@ namespace UI
 namespace Text
 {
 
-struct Font::ParsingData
+struct Font::ParsingData : public TextCommand::Loop
 {
-	FileInfo			File;
-	Font *				Data;
+	Font *				Data = nullptr;
+
 	VectorF2			Scale;
-	CharacterRange *	Range;
+	CharacterRange *	Range = nullptr;
 
-	ParsingData(const FileInfo & file);
-	~ParsingData();
-
-	void	Parse(const TextCommand::Args & cmd_args);
+	//void	Parse(const TextCommand::Args & cmd_args);
 
 	void	Parse_Type(const TextCommand::Args & cmd_args);
 
@@ -36,6 +34,9 @@ struct Font::ParsingData
 	void	Parse_Character(const TextCommand::Args & cmd_args);
 
 	void	Parse_Range(const TextCommand::Args & cmd_args);
+
+	~ParsingData() = default;
+	ParsingData();
 };
 
 };
