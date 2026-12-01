@@ -11,23 +11,23 @@
 
 namespace TextCommand { class Args; };
 
+# include "FileParsing/TextCommand/Loop.hpp"
+
 namespace UI
 {
 
 namespace Text
 {
 
-struct Font::ParsingData
+struct Font::ParsingData : public TextCommand::Loop
 {
-	FileInfo			File;
-	Font *				Data;
+	Font *				Data = nullptr;
+
 	VectorF2			Scale;
-	CharacterRange *	Range;
+	CharacterRange *	Range = nullptr;
 
-	ParsingData(const FileInfo & file);
+	ParsingData();
 	~ParsingData();
-
-	void	Parse(const TextCommand::Args & cmd_args);
 
 	void	Parse_Type(const TextCommand::Args & cmd_args);
 

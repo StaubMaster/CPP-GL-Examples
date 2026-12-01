@@ -232,6 +232,7 @@ void Light3DContext::SceneClear()
 
 	LightManager.Clear();
 	PolyHedraManager.Entrys.Clear();
+
 //	UserTrans3DChange.HoveringMakeNone();
 //	UserTrans3DChange.SelectedMakeNone();
 
@@ -242,8 +243,18 @@ void Light3DContext::SceneClear()
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 void Light3DContext::SceneLoad(FileInfo file)
 {
-	SceneParsingData parser(file, SceneObject_Manager, *this);
-	parser.ParseFile();
+	SceneParsingData parser(SceneObject_Manager, *this);
+	parser.ParseFile(file);
+	for (unsigned int i = 0; i < parser.Arrangement.Objects.Count(); i++)
+	{
+		PolyHedraPlacement & placement = parser.Arrangement.Objects[i];
+		PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
+		if (polyhedra != nullptr)
+		{
+			NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
+			SceneObject_Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(pallet), placement.Trans));
+		}
+	}
 }
 void Light3DContext::SceneSave(FileInfo file)
 {
@@ -352,7 +363,6 @@ void Light3DContext::GraphicsDelete()
 
 	std::cout << "Light3DContext::GraphicsDelete done\n";
 }
-
 
 
 

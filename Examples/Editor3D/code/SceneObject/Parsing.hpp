@@ -32,41 +32,41 @@ namespace NewPolyHedra { struct Pallet; };
 		Color (also Background Color)
 */
 
+# include "PolyHedra/Arrangement.hpp"
+
 struct SceneParsingData : public TextCommand::Loop
 {
 	SceneObject_Manager &	Manager;
 
-	Light3DContext &	Context; // use SceneObject_Collection
-	/* why is Context needed ?
-		NewPolyHedra Managers
-		LightManager
-	*/
-	/* what does .scene File actually give ?
-		File of PolyHedra
+	Light3DContext &	Context;
 
-		store that in SceneObject
-		then make actual NewPolyHedra stuff later
-
-		how to do LightManager ?
-			take from LightObjects when Displaying
-	*/
+	PolyHedraArrangement	Arrangement;
 
 
 
 	VariableMemory		Variables;
 
-	void	PutFloat(const TextCommand::Args & cmd_args);
-	float	ToFloat(const TextCommand::Args & cmd_args, unsigned int idx) const;
+	void	Change_Variable(const TextCommand::Args & cmd_args);
+
+	unsigned int	VertexOffset = 0;
+	template<typename Type> void	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx, Type & data) const
+	{
+		std::string str = cmd_args.ToString(idx);
+		Variables.Get(str, data);
+	}
+	template<typename Type> Type	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
+	{
+		Type data;
+		ToVariable(cmd_args, idx, data);
+		return data;
+	}
 
 
 
-	SceneParsingData(const FileInfo & file, SceneObject_Manager & manager, Light3DContext & context);
+	SceneParsingData(SceneObject_Manager & manager, Light3DContext & context);
 
 
 
-	//void	Parse(const TextCommand::Args & cmd_args);
-
-	void	Parse_Pallet(const TextCommand::Args & cmd_args);
 	void	Parse_Place(const TextCommand::Args & cmd_args);
 
 	void	Parse_LightAmbient(const TextCommand::Args & cmd_args);

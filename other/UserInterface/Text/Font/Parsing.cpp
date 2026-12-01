@@ -3,6 +3,7 @@
 #include "FileParsing/TextCommand/Args.hpp"
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 #include "FileParsing/TextCommand/Exceptions.hpp"
+#include "FileParsing/TextCommand/FuncNormal.hpp"
 
 #include "FileInfo.hpp"
 #include "DirectoryInfo.hpp"
@@ -11,22 +12,25 @@
 
 
 
-UI::Text::Font::ParsingData::ParsingData(const FileInfo & file)
-	: File(file)
-	, Data(NULL)
-	, Scale(VectorF2(1, 1))
-	, Range(nullptr)
-{ }
+UI::Text::Font::ParsingData::ParsingData()
+	: Scale(VectorF2(1, 1))
+{
+	Commands.Insert(new TextCommand::FuncNormal("Type",			this, &ParsingData::Parse_Type));
+	Commands.Insert(new TextCommand::FuncNormal("Image",		this, &ParsingData::Parse_Image));
+	Commands.Insert(new TextCommand::FuncNormal("Scale",		this, &ParsingData::Parse_Scale));
+	Commands.Insert(new TextCommand::FuncNormal("Character",	this, &ParsingData::Parse_Character));
+	Commands.Insert(new TextCommand::FuncNormal("Range",		this, &ParsingData::Parse_Range));
+}
 UI::Text::Font::ParsingData::~ParsingData()
 { }
 
 
 
-void UI::Text::Font::ParsingData::Parse(const TextCommand::Args & cmd_args)
+/*void UI::Text::Font::ParsingData::Parse(const TextCommand::Args & cmd_args)
 {
 	std::string name = cmd_args.Name();
 
-	if (name == "")				{ /*std::cout << "empty\n";*/ }
+	if (name == "")				{ }
 	else if (name == "Type")	{ Parse_Type(cmd_args); }
 
 	else if (name == "Image")		{ Parse_Image(cmd_args); }
@@ -34,17 +38,17 @@ void UI::Text::Font::ParsingData::Parse(const TextCommand::Args & cmd_args)
 	else if (name == "Character")	{ Parse_Character(cmd_args); }
 	else if (name == "Range")		{ Parse_Range(cmd_args); }
 
-	else							{ throw TextCommand::Exception::Unknown(cmd_args); }
-}
+	else							{ throw TextCommand::Exception::CommandUnknown(cmd_args); }
+}*/
 
 void UI::Text::Font::ParsingData::Parse_Type(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 1"); }
+	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
 }
 
 void UI::Text::Font::ParsingData::Parse_Image(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 1"); }
+	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
 
 	DirectoryInfo dir(File.Directory());
 	FileInfo imgFile(dir.File(cmd_args.ToString(0).c_str()));
@@ -59,13 +63,13 @@ void UI::Text::Font::ParsingData::Parse_Image(const TextCommand::Args & cmd_args
 }
 void UI::Text::Font::ParsingData::Parse_Scale(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 2"); }
+	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
 
 	Scale = VectorF2(cmd_args.ToFloat(0), cmd_args.ToFloat(1));
 }
 void UI::Text::Font::ParsingData::Parse_Character(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 5)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 5"); }
+	if (!(cmd_args.Count() == 5)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 5"); }
 
 	VectorF2 pos(cmd_args.ToFloat(1), cmd_args.ToFloat(2));
 	VectorF2 size(cmd_args.ToFloat(3), cmd_args.ToFloat(4));
@@ -78,7 +82,7 @@ void UI::Text::Font::ParsingData::Parse_Character(const TextCommand::Args & cmd_
 	else
 	{
 		Character chr;
-		chr.Code = cmd_args.ToUInt32(0);
+		chr.Code = cmd_args.ToUInt(0);
 		chr.Box.Min = (pos / Scale);
 		chr.Box.Max = (pos + size) / Scale;
 		if (Range == nullptr)
@@ -94,7 +98,7 @@ void UI::Text::Font::ParsingData::Parse_Character(const TextCommand::Args & cmd_
 
 void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args)
 {
-	if (!(cmd_args.Count() == 0 || cmd_args.Count() == 2)) { throw TextCommand::Exception::InvalidArgumentCount(cmd_args, "n == 0 || n == 2"); }
+	if (!(cmd_args.Count() == 0 || cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 0 || n == 2"); }
 
 	if (cmd_args.Count() == 0)
 	{
@@ -111,8 +115,8 @@ void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args
 			Range -> Characters.Trim();
 		}
 		Range = new CharacterRange();
-		Range -> CodeMin = cmd_args.ToUInt32(0);
-		Range -> CodeMax = cmd_args.ToUInt32(1);
+		Range -> CodeMin = cmd_args.ToUInt(0);
+		Range -> CodeMax = cmd_args.ToUInt(1);
 		Data -> CharacterRanges.Insert(Range);
 	}
 }
@@ -121,18 +125,10 @@ void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args
 
 UI::Text::Font * UI::Text::Font::Parse(const FileInfo & file)
 {
-	ParsingData data(file);
-	data.Data = new UI::Text::Font();
-
-	TextCommand::ArgsStream stream(file.LoadText());
-	TextCommand::Args cmd_args;
-	while (stream.Continue(cmd_args))
-	{
-		data.Parse(cmd_args);
-	}
-
-	data.Data -> Characters.Trim();
-	data.Data -> CharacterRanges.Trim();
-
-	return data.Data;
+	ParsingData parser;
+	parser.Data = new UI::Text::Font();
+	parser.ParseFile(file);
+	parser.Data -> Characters.Trim();
+	parser.Data -> CharacterRanges.Trim();
+	return parser.Data;
 }
