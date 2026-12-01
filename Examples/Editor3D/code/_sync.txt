@@ -1,0 +1,31 @@
+
+how to better Syncronize Objects with UI stuff
+
+
+
+Object
+	this is a SceneObject
+	it has functions to get and set Trans
+	but might not actually contain a Trans
+	since some Objects cannot be rotated (LightAmbient)
+		LightAmbient should not have a Position eighter
+		it only has a Position to be interacted with
+		make it not be a positional Object
+		so not a SceneObject ?
+
+UI
+	has a Pointer to SceneObject
+	uses dynamic_cast to figure out what kind of Object it is and displays corrent UI
+
+UserChange
+	only cares about getting and giving Trans
+	does not know about SceneObject
+
+
+
+how / when to sync ?
+
+when Selected changes
+	inform all UI stuff about new Trans / Stuff to display
+
+

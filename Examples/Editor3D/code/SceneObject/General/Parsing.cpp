@@ -1,4 +1,4 @@
-#include "SceneObject/Parsing.hpp"
+#include "SceneObject/General/Parsing.hpp"
 
 // FileParsing
 #include "FileParsing/TextCommand/Args.hpp"

@@ -1,5 +1,5 @@
 #include "SceneObject/PolyHedraObject.hpp"
-#include "SceneObject/DisplayMode.hpp"
+#include "SceneObject/General/DisplayMode.hpp"
 
 #include "Ray3D_Hit.hpp"
 
@@ -29,12 +29,7 @@ void SceneObject_PolyHedraObject::Update()
 
 
 
-void SceneObject_PolyHedraObject::ShowWire()
-{
-	Data.ShowWire();
-}
-
-void SceneObject_PolyHedraObject::DisplayObject(const SceneObject_DisplayMode & mode)
+void SceneObject_PolyHedraObject::Display(const SceneObject_DisplayMode & mode)
 {
 	if (mode.Objects == SceneObject_DisplayMode::EObjects::Full)
 	{

@@ -1,5 +1,5 @@
 #include "SceneObject/LightPoint.hpp"
-#include "SceneObject/DisplayMode.hpp"
+#include "SceneObject/General/DisplayMode.hpp"
 
 #include "Ray3D_Hit.hpp"
 
@@ -9,7 +9,7 @@
 
 
 
-TransScaleColor3D::DisplayObject * SceneObject_LightPoint::Display = nullptr;
+TransScaleColor3D::DisplayObject * SceneObject_LightPoint::DisplayObject = nullptr;
 
 
 
@@ -48,27 +48,21 @@ void SceneObject_LightPoint::Update()
 
 
 
-void SceneObject_LightPoint::ShowWire()
-{
-	_ShowWire = true;
-}
-
-void SceneObject_LightPoint::DisplayObject(const SceneObject_DisplayMode & mode)
+void SceneObject_LightPoint::Display(const SceneObject_DisplayMode & mode)
 {
 	if (mode.Indicators == SceneObject_DisplayMode::EIndicators::Show)
 	{
-		Display -> InstancesFullPut(Data);
-		if (_ShowWire)
+		DisplayObject -> InstancesFullPut(Data);
+		if (mode.Selected == this)
 		{
-			Display -> InstancesWirePut(Data);
+			DisplayObject -> InstancesWirePut(Data);
 		}
 	}
-	_ShowWire = false;
 }
 
 
 
 RayHitF3 SceneObject_LightPoint::Hit(const RayF3 & ray) const
 {
-	return RayHitObject(ray, *Display, Data);
+	return RayHitObject(ray, *DisplayObject, Data);
 }

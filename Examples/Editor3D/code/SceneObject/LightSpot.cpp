@@ -1,11 +1,11 @@
 #include "SceneObject/LightSpot.hpp"
-#include "SceneObject/DisplayMode.hpp"
+#include "SceneObject/General/DisplayMode.hpp"
 
 #include "Ray3D_Hit.hpp"
 
 
 
-NewPolyHedra::Basic3D::DisplayObject * SceneObject_LightSpot::Display = nullptr;
+NewPolyHedra::Basic3D::DisplayObject * SceneObject_LightSpot::DisplayObject = nullptr;
 
 
 
@@ -43,27 +43,21 @@ void SceneObject_LightSpot::Update()
 
 
 
-void SceneObject_LightSpot::ShowWire()
-{
-	_ShowWire = true;
-}
-
-void SceneObject_LightSpot::DisplayObject(const SceneObject_DisplayMode & mode)
+void SceneObject_LightSpot::Display(const SceneObject_DisplayMode & mode)
 {
 	if (mode.Indicators == SceneObject_DisplayMode::EIndicators::Show)
 	{
-		Display -> InstancesFullPut(Data);
-		if (_ShowWire)
+		DisplayObject -> InstancesFullPut(Data);
+		if (mode.Selected == this)
 		{
-			Display -> InstancesWirePut(Data);
+			DisplayObject -> InstancesWirePut(Data);
 		}
 	}
-	_ShowWire = false;
 }
 
 
 
 RayHitF3 SceneObject_LightSpot::Hit(const RayF3 & ray) const
 {
-	return RayHitObject(ray, *Display, Data);
+	return RayHitObject(ray, *DisplayObject, Data);
 }

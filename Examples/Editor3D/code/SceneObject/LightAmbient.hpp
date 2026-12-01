@@ -11,7 +11,7 @@ struct SceneObject_LightAmbient : public SceneObject
 {
 	LightBase *		Light;
 
-	static	TransScaleColor3D::DisplayObject *		Display;
+	static	TransScaleColor3D::DisplayObject *		DisplayObject;
 			TransScaleColor3D::LogicalData			Data;
 
 	~SceneObject_LightAmbient();
@@ -22,10 +22,7 @@ struct SceneObject_LightAmbient : public SceneObject
 
 	void	Update() override;
 
-	bool	_ShowWire = false;
-	void	ShowWire() override;
-
-	void	DisplayObject(const SceneObject_DisplayMode & mode) override;
+	void	Display(const SceneObject_DisplayMode & mode) override;
 
 	RayHitF3	Hit(const RayF3 & ray) const override;
 };

@@ -9,7 +9,7 @@ struct SceneObject;
 struct SceneObject_DisplayMode;
 struct SceneObject_Collection
 {
-	Container::Binary<SceneObject*>		Objects;
+	Container::Binary<SceneObject *>		Objects;
 
 	void	Clear();
 	void	Remove(const SceneObject * obj);

@@ -1,6 +1,7 @@
 #ifndef  SCENE_OBJECT_DISPLAY_MODE_HPP
 # define SCENE_OBJECT_DISPLAY_MODE_HPP
 
+struct SceneObject;
 struct SceneObject_DisplayMode
 {
 	enum class EIndicators
@@ -19,6 +20,8 @@ struct SceneObject_DisplayMode
 	};
 	EObjects	Objects;
 	void		ObjectsCycle();
+
+	SceneObject *	Selected = nullptr;
 };
 
 #endif

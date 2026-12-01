@@ -1,4 +1,4 @@
-#include "SceneObject/Collection.hpp"
+#include "SceneObject/General/Collection.hpp"
 #include "SceneObject/.hpp"
 
 #include "ValueType/Ray/F3.hpp"
@@ -41,7 +41,7 @@ void SceneObject_Collection::Display(const SceneObject_DisplayMode & mode)
 	{
 		SceneObject * obj = Objects[i];
 		if (obj == nullptr) { continue; }
-		obj -> DisplayObject(mode);
+		obj -> Display(mode);
 	}
 }
 
@@ -61,17 +61,16 @@ unsigned int SceneObject_Collection::FindIndex(const SceneObject * obj) const
 
 SceneObject * SceneObject_Collection::FindHit(const RayF3 & ray) const
 {
-	RayHitF3Type<unsigned int> hit;
+	RayHitF3Type<SceneObject *> hit(nullptr);
 	for (unsigned int i = 0; i < Objects.Count(); i++)
 	{
 		SceneObject * obj = Objects[i];
 		if (obj == nullptr) { continue; }
-		RayHitF3 hit_temp = obj -> Hit(ray);
-		hit.Consider(hit_temp, i);
+		hit.Consider(obj -> Hit(ray), obj);
 	}
 	if (hit.Is())
 	{
-		return Objects[hit.Data];
+		return hit.Data;
 	}
 	return nullptr;
 }

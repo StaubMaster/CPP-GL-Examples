@@ -14,7 +14,7 @@ namespace TextCommand { class Args; };
 # include "Generics/Function/Pointer.hpp"
 
 # include "SceneObject/.hpp"
-# include "SceneObject/Manager.hpp"
+# include "SceneObject/General/Manager.hpp"
 
 # include "Special/Basic3D/Display/Object.hpp"
 # include "Special/Basic3D/Display/Data.hpp"

@@ -30,9 +30,9 @@
 
 // SceneObject
 # include "SceneObject/.hpp"
-# include "SceneObject/DisplayMode.hpp"
-# include "SceneObject/Collection.hpp"
-# include "SceneObject/Manager.hpp"
+# include "SceneObject/General/DisplayMode.hpp"
+# include "SceneObject/General/Collection.hpp"
+# include "SceneObject/General/Manager.hpp"
 # include "SceneObject/UI/SceneObject.hpp"
 
 // Change3D
@@ -111,13 +111,22 @@ void	InitLights();
 
 // User Change
 Change3D::Trans3D	UserChange;
+/* allow seperation
+	it is sometimes annoying to have so much stuff in one place
+	press a button to Cycle UserChange: Position / Rotation / Scale
+*/
+/* Center Indicator
+	Position should have another Indicator in the middle
+	to move the Object along a Plane perpendicular to ViewRay
+*/
+/* Escape
+	UserChange should store the starting Transformation
+	pressing Escape should reset the UserChange, if one is active
+*/
 
 void	UserChange_ChangeObject(const SceneObject * obj);
-void	UserChange_Update(Change3D::Trans3D & user_change) const;
-/* UserChange_Update()
-	this function is const for everything except UserChange
-	pass UserChange as referance and make function cosnt ?
-*/
+//void	UserChange_SyncronizeObject(SceneObject * obj);
+//void	UserChange_Update(Change3D::Trans3D & user_change) const;
 
 
 
