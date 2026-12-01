@@ -32,40 +32,15 @@ namespace NewPolyHedra { struct Pallet; };
 		Color (also Background Color)
 */
 
-/* Folder ?
-*/
-
-/* PolySoma
-	generic Collecting of PolyHedra with Trans3D
-	Editor converts PolySoma to SceneObjects
-*/
-
-/* SceneObjects
-	rename to EditorObject ?
-	these Objects are for the Editor only
-	in a normal Scene, these Objects should not be movable
-*/
-
 # include "PolyHedra/Arrangement.hpp"
 
 struct SceneParsingData : public TextCommand::Loop
 {
 	SceneObject_Manager &	Manager;
 
-	Light3DContext &	Context; // use SceneObject_Collection
-	/* why is Context needed ?
-		NewPolyHedra Managers
-		LightManager
-	*/
-	/* what does .scene File actually give ?
-		File of PolyHedra
+	Light3DContext &	Context;
 
-		store that in SceneObject
-		then make actual NewPolyHedra stuff later
-
-		how to do LightManager ?
-			take from LightObjects when Displaying
-	*/
+	PolyHedraArrangement	Arrangement;
 
 	PolyHedraArrangement	Arrangement;
 
@@ -73,19 +48,19 @@ struct SceneParsingData : public TextCommand::Loop
 
 	VariableMemory		Variables;
 
-	void	Change_Variable(const TextCommand::Args & cmd_args);
-
-	template<typename Type> void	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx, Type & data) const;
+	//template<typename Type> const Type &	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
 	template<typename Type> Type	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
 	{
-		Type data;
-		ToVariable(cmd_args, idx, data);
-		return data;
+		return Variables.Ref<Type>(cmd_args.ToString(idx));
 	}
 
+	void	Change_Variable(const TextCommand::Args & cmd_args);
+
+	unsigned int	VertexOffset = 0;
 
 
-	SceneParsingData(const FileInfo & file, SceneObject_Manager & manager, Light3DContext & context);
+
+	SceneParsingData(SceneObject_Manager & manager, Light3DContext & context);
 
 
 

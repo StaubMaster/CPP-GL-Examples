@@ -3,6 +3,7 @@
 #include "FileParsing/TextCommand/Args.hpp"
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 #include "FileParsing/TextCommand/Exceptions.hpp"
+#include "FileParsing/TextCommand/FuncNormal.hpp"
 
 #include "FileInfo.hpp"
 #include "DirectoryInfo.hpp"
@@ -13,24 +14,17 @@
 
 UI::Text::Font::ParsingData::ParsingData()
 	: Scale(VectorF2(1, 1))
+{
+	Commands.Insert(new TextCommand::FuncNormal("Type",			this, &ParsingData::Parse_Type));
+	Commands.Insert(new TextCommand::FuncNormal("Image",		this, &ParsingData::Parse_Image));
+	Commands.Insert(new TextCommand::FuncNormal("Scale",		this, &ParsingData::Parse_Scale));
+	Commands.Insert(new TextCommand::FuncNormal("Character",	this, &ParsingData::Parse_Character));
+	Commands.Insert(new TextCommand::FuncNormal("Range",		this, &ParsingData::Parse_Range));
+}
+UI::Text::Font::ParsingData::~ParsingData()
 { }
 
 
-
-/*void UI::Text::Font::ParsingData::Parse(const TextCommand::Args & cmd_args)
-{
-	std::string name = cmd_args.Name();
-
-	if (name == "")				{ }
-	else if (name == "Type")	{ Parse_Type(cmd_args); }
-
-	else if (name == "Image")		{ Parse_Image(cmd_args); }
-	else if (name == "Scale")		{ Parse_Scale(cmd_args); }
-	else if (name == "Character")	{ Parse_Character(cmd_args); }
-	else if (name == "Range")		{ Parse_Range(cmd_args); }
-
-	else							{ throw TextCommand::Exception::Unknown(cmd_args); }
-}*/
 
 void UI::Text::Font::ParsingData::Parse_Type(const TextCommand::Args & cmd_args)
 {
@@ -114,27 +108,12 @@ void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args
 
 
 
-#include "FileParsing/TextCommand/FuncNormal.hpp"
-
 UI::Text::Font * UI::Text::Font::Parse(const FileInfo & file)
 {
 	ParsingData parser;
 	parser.Data = new UI::Text::Font();
-	parser.Commands.Insert(new TextCommand::FuncNormal("Type",		&parser, &ParsingData::Parse_Type));
-	parser.Commands.Insert(new TextCommand::FuncNormal("Image",		&parser, &ParsingData::Parse_Image));
-	parser.Commands.Insert(new TextCommand::FuncNormal("Scale",		&parser, &ParsingData::Parse_Scale));
-	parser.Commands.Insert(new TextCommand::FuncNormal("Character",	&parser, &ParsingData::Parse_Character));
-	parser.Commands.Insert(new TextCommand::FuncNormal("Range",		&parser, &ParsingData::Parse_Range));
 	parser.ParseFile(file);
-	/*TextCommand::ArgsStream stream(file.LoadText());
-	TextCommand::Args cmd_args;
-	while (stream.Continue(cmd_args))
-	{
-		data.Parse(cmd_args);
-	}*/
-
 	parser.Data -> Characters.Trim();
 	parser.Data -> CharacterRanges.Trim();
-
 	return parser.Data;
 }

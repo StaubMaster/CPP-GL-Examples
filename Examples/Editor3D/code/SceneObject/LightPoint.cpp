@@ -48,28 +48,21 @@ void SceneObject_LightPoint::Update()
 
 
 
-/*void SceneObject_LightPoint::ShowWire()
-{
-	_ShowWire = true;
-}*/
-
 void SceneObject_LightPoint::Display(const SceneObject_DisplayMode & mode)
 {
 	if (mode.Indicators == SceneObject_DisplayMode::EIndicators::Show)
 	{
 		DisplayObject -> InstancesFullPut(Data);
-		//if (_ShowWire)
 		if (mode.Selected == this)
 		{
 			DisplayObject -> InstancesWirePut(Data);
 		}
 	}
-	//_ShowWire = false;
 }
 
 
 
 RayHitF3Type<SceneObject*> SceneObject_LightPoint::FindHit(const RayF3 & ray) const
 {
-	return RayHitF3Type<SceneObject*>(RayHitObject(ray, *DisplayObject, Data), nullptr);
+	return RayHitObject(ray, *DisplayObject, Data);
 }

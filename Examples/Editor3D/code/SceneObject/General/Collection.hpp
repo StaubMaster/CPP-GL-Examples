@@ -9,7 +9,7 @@ struct SceneObject;
 struct SceneObject_DisplayMode;
 struct SceneObject_Collection
 {
-	Container::Binary<SceneObject*>		Objects;
+	Container::Binary<SceneObject *>		Objects;
 
 	unsigned int	FindIndex(const SceneObject * obj) const;
 

@@ -22,9 +22,6 @@ struct SceneObject_LightAmbient : public SceneObject
 
 	void	Update() override;
 
-	//bool	_ShowWire = false;
-	//void	ShowWire() override;
-
 	void	Display(const SceneObject_DisplayMode & mode) override;
 
 	RayHitF3Type<SceneObject*>	FindHit(const RayF3 & ray) const override;

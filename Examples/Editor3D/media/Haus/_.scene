@@ -22,8 +22,8 @@ var Trans3D trans   -050 0 0   0 0 0;	place haus trans
 var File door_frame DoorFrame.polyhedra
 var File door_panel DoorPanel.polyhedra
 
-var Trans3D trans   -050 10 -20.00   0 0 0;		place door_frame trans
-var Trans3D trans   -050 10 -20.65   0 0 0;		place door_panel trans
+var Trans3D trans   -050 10 -20.00   0 0 0;	place door_frame trans
+var Trans3D trans   -050 10 -20.65   0 0 0;	place door_panel trans
 
 
 
@@ -331,41 +331,37 @@ var File beam1 Wood/Beam_8cm_300cm_8cm.polyhedra
 var File beam2 Wood/Beam_8cm_400cm_8cm.polyhedra
 var File beam3 Wood/Beam_Diag.polyhedra
 
-var Trans3D trans   -14.5 10.0 -19.5   0 0 0;		place beam0 trans
-var Trans3D trans   +14.5 10.0 -19.5   0 0 0;		place beam0 trans
-var Trans3D trans   -14.5 10.0 +19.5   0 0 0;		place beam0 trans
-var Trans3D trans   +14.5 10.0 +19.5   0 0 0;		place beam0 trans
+var Trans3D trans   -14.5 10.0 -19.5   0 0 0;	place beam0 trans
+var Trans3D trans   +14.5 10.0 -19.5   0 0 0;	place beam0 trans
+var Trans3D trans   -14.5 10.0 +19.5   0 0 0;	place beam0 trans
+var Trans3D trans   +14.5 10.0 +19.5   0 0 0;	place beam0 trans
 
-var Trans3D trans    00.0 00.4 -19.5   -90 0 0;		place beam1 trans
-var Trans3D trans    00.0 19.6 -19.5   +90 0 0;		place beam1 trans
-var Trans3D trans    00.0 00.4 +19.5   -90 0 0;		place beam1 trans
-var Trans3D trans    00.0 19.6 +19.5   +90 0 0;		place beam1 trans
+var Trans3D trans    00.0 00.4 -19.5   -90 0 0;	place beam1 trans
+var Trans3D trans    00.0 19.6 -19.5   +90 0 0;	place beam1 trans
+var Trans3D trans    00.0 00.4 +19.5   -90 0 0;	place beam1 trans
+var Trans3D trans    00.0 19.6 +19.5   +90 0 0;	place beam1 trans
 
-var Trans3D trans   -14.5 00.4  00.0   0 -90 0;		place beam2 trans
-var Trans3D trans   -14.5 19.6  00.0   0 +90 0;		place beam2 trans
-var Trans3D trans   +14.5 00.4  00.0   0 -90 0;		place beam2 trans
-var Trans3D trans   +14.5 19.6  00.0   0 +90 0;		place beam2 trans
+var Trans3D trans   -14.5 00.4  00.0   0 -90 0;	place beam2 trans
+var Trans3D trans   -14.5 19.6  00.0   0 +90 0;	place beam2 trans
+var Trans3D trans   +14.5 00.4  00.0   0 -90 0;	place beam2 trans
+var Trans3D trans   +14.5 19.6  00.0   0 +90 0;	place beam2 trans
 
-var Trans3D trans   -9.0 24.75 -20.0   0 0 000;		place beam3 trans
-var Trans3D trans   -9.0 24.75 -10.0   0 0 000;		place beam3 trans
-var Trans3D trans   -9.0 24.75  00.0   0 0 000;		place beam3 trans
-var Trans3D trans   -9.0 24.75 +10.0   0 0 000;		place beam3 trans
-var Trans3D trans   -9.0 24.75 +20.0   0 0 000;		place beam3 trans
+var Trans3D trans   -9.0 24.75 -20.0   0 0 000;	place beam3 trans
+var Trans3D trans   -9.0 24.75 -10.0   0 0 000;	place beam3 trans
+var Trans3D trans   -9.0 24.75  00.0   0 0 000;	place beam3 trans
+var Trans3D trans   -9.0 24.75 +10.0   0 0 000;	place beam3 trans
+var Trans3D trans   -9.0 24.75 +20.0   0 0 000;	place beam3 trans
 
-var Trans3D trans   +9.0 24.75 -20.0   0 0 180;		place beam3 trans
-var Trans3D trans   +9.0 24.75 -10.0   0 0 180;		place beam3 trans
-var Trans3D trans   +9.0 24.75  00.0   0 0 180;		place beam3 trans
-var Trans3D trans   +9.0 24.75 +10.0   0 0 180;		place beam3 trans
-var Trans3D trans   +9.0 24.75 +20.0   0 0 180;		place beam3 trans
+var Trans3D trans   +9.0 24.75 -20.0   0 0 180;	place beam3 trans
+var Trans3D trans   +9.0 24.75 -10.0   0 0 180;	place beam3 trans
+var Trans3D trans   +9.0 24.75  00.0   0 0 180;	place beam3 trans
+var Trans3D trans   +9.0 24.75 +10.0   0 0 180;	place beam3 trans
+var Trans3D trans   +9.0 24.75 +20.0   0 0 180;	place beam3 trans
 
-var Trans3D trans   -13.5 21.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans   -09.0 24.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans   -04.5 27.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans    00.0 30.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans   +04.5 27.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans   +09.0 24.5  00.0   0 90 0;		place beam2 trans
-var Trans3D trans   +13.5 21.5  00.0   0 90 0;		place beam2 trans
-
-
-
-#var Trans3D trans   0 0 0   0 0 0;		place haus trans
+var Trans3D trans   -13.5 21.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans   -09.0 24.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans   -04.5 27.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans    00.0 30.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans   +04.5 27.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans   +09.0 24.5  00.0   0 90 0;	place beam2 trans
+var Trans3D trans   +13.5 21.5  00.0   0 90 0;	place beam2 trans

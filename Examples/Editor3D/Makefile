@@ -20,7 +20,6 @@ FILES := \
 	SceneObject/General/Manager.cpp \
 	\
 	SceneObject/.cpp \
-	SceneObject/Folder.cpp \
 	\
 	SceneObject/PolyHedraObject.cpp \
 	SceneObject/LightAmbient.cpp \

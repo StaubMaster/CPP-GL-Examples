@@ -12,6 +12,8 @@
 # include "FileParsing/TextCommand/Loop.hpp"
 namespace TextCommand { class Args; };
 
+# include "FileParsing/TextCommand/Loop.hpp"
+
 namespace UI
 {
 
@@ -25,7 +27,8 @@ struct Font::ParsingData : public TextCommand::Loop
 	VectorF2			Scale;
 	CharacterRange *	Range = nullptr;
 
-	//void	Parse(const TextCommand::Args & cmd_args);
+	ParsingData();
+	~ParsingData();
 
 	void	Parse_Type(const TextCommand::Args & cmd_args);
 
@@ -34,9 +37,6 @@ struct Font::ParsingData : public TextCommand::Loop
 	void	Parse_Character(const TextCommand::Args & cmd_args);
 
 	void	Parse_Range(const TextCommand::Args & cmd_args);
-
-	~ParsingData() = default;
-	ParsingData();
 };
 
 };

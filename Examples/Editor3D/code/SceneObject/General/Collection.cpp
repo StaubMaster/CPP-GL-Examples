@@ -61,12 +61,28 @@ void SceneObject_Collection::Display(const SceneObject_DisplayMode & mode)
 
 RayHitF3Type<SceneObject*> SceneObject_Collection::FindHit(const RayF3 & ray) const
 {
-	RayHitF3Type<SceneObject*> hit(nullptr);
+	for (unsigned int i = 0; i < Objects.Count(); i++)
+	{
+		if (Objects[i] == obj)
+		{
+			return i;
+		}
+	}
+	return 0xFFFFFFFF;
+}
+
+SceneObject * SceneObject_Collection::FindHit(const RayF3 & ray) const
+{
+	RayHitF3Type<SceneObject *> hit(nullptr);
 	for (unsigned int i = 0; i < Objects.Count(); i++)
 	{
 		SceneObject * obj = Objects[i];
 		if (obj == nullptr) { continue; }
-		hit.Consider(obj -> FindHit(ray), obj);
+		hit.Consider(obj -> Hit(ray), obj);
 	}
-	return hit;
+	if (hit.Is())
+	{
+		return hit.Data;
+	}
+	return nullptr;
 }

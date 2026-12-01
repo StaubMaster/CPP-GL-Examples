@@ -30,6 +30,12 @@
 
 
 
+//template<> const float & SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx) const
+template<> float SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx) const
+{
+	return ParsingVariable::Float::Parse(Variables, cmd_args.ToString(idx));
+}
+
 static void CheckThrow(const TextCommand::Args & cmd_args, bool check, const char * str)
 {
 	if (!check)
@@ -79,92 +85,22 @@ void SceneParsingData::Change_Variable(const TextCommand::Args & cmd_args)
 		);
 		Variables.Set(name, trans);
 	}
-	/*else if (type == "PolyHedra")
-	{
-		CheckThrow(cmd_args, cmd_args.Count() == 3, "n == 3");
-		if (Manager == nullptr) { throw TextCommand::Exception::CommandInvalid(cmd_args, "Manager missing for polyhedra Variable"); }
-
-		FileInfo file = File.Directory().File(cmd_args.ToString(2).c_str());
-		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0, "Bad PolyHedra File"); } // this is not InvalidArgument. this is generic error
-
-		PolyHedra * polyhedra = Manager -> Take_Data(file);
-		Variables.Set(name, polyhedra);
-	}*/
-	/*else if (type == "Pallet")
-	{
-		if (!(cmd_args.Count() == 3)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 3"); }
-
-		FileInfo file(File.Directory().File(cmd_args.ToString(2)));
-		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 2, "Bad PolyHedra File"); }
-
-		PolyHedra * polyhedra = PolyHedraManager::sTake_Data(file);
-		if (polyhedra == nullptr) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 2, "Bad PolyHedra"); }
-
-		Variables.Set(cmd_args.ToString(1), NewPolyHedra::PalletManager::sTake(*polyhedra));
-	}*/
 	else if (type == "File")
 	{
-		if (!(cmd_args.Count() == 3)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 3"); }
-
-		FileInfo file(File.Directory().File(cmd_args.ToString(2)));
-		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 2, "Bad File"); }
-
-		Variables.Set(cmd_args.ToString(1), file);
-	}
-	else
-	{
-		throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0, "invalid Variable Type");
+		CheckThrow(cmd_args, cmd_args.Count() == 3, "n == 3");
+		FileInfo file = File.Directory().File(cmd_args.ToString(2).c_str());
+		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0, "Bad File"); }
+		Variables.Set(name, file);
 	}
 }
 
-template<> void SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx, float & data) const
-{
-	data = ParsingVariable::Float::Parse(Variables, cmd_args.ToString(idx));
-}
-template<> void SceneParsingData::ToVariable<Trans3D>(const TextCommand::Args & cmd_args, unsigned int idx, Trans3D & data) const
-{
-	std::string str = cmd_args.ToString(idx);
-	Variables.Get(str, data);
-}
-/*template<> void SceneParsingData::ToVariable<NewPolyHedra::Pallet *>(const TextCommand::Args & cmd_args, unsigned int idx, NewPolyHedra::Pallet * & data) const
-{
-	std::string str = cmd_args.ToString(idx);
-	Variables.Get(str, data);
-}*/
-template<> void SceneParsingData::ToVariable<FileInfo>(const TextCommand::Args & cmd_args, unsigned int idx, FileInfo & data) const
-{
-	std::string str = cmd_args.ToString(idx);
-	Variables.Get(str, data);
-}
-
-/*void SceneParsingData::PutFloat(const TextCommand::Args & cmd_args)
-{
-	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
-
-	Variables.Set(cmd_args.ToString(0), cmd_args.ToFloat(1));
-}*/
-/*float SceneParsingData::ToFloat(const TextCommand::Args & cmd_args, unsigned int idx) const
-{
-	std::string str = cmd_args.ToString(idx);
-	if (ParsingVariable::Float::IsLiteral(str))
-	{
-		return ParsingVariable::Float::ParseLiteral(str);
-	}
-	char sign = ParsingVariable::Float::SignTake(str);
-	float value;
-	Variables.Get(str, value);
-	return ParsingVariable::Float::SignPut(value, sign);
-}*/
 
 
-
-SceneParsingData::SceneParsingData(const FileInfo & file, SceneObject_Manager & manager, Light3DContext & context)
+SceneParsingData::SceneParsingData(SceneObject_Manager & manager, Light3DContext & context)
 	: TextCommand::Loop()
 	, Manager(manager)
 	, Context(context)
 {
-	File = file;
-
 	Commands.Insert(new TextCommand::FuncNormal("var",				this, &SceneParsingData::Change_Variable));
 
 	Commands.Insert(new TextCommand::FuncNormal("place",			this, &SceneParsingData::Parse_Place));
@@ -177,20 +113,32 @@ SceneParsingData::SceneParsingData(const FileInfo & file, SceneObject_Manager & 
 
 void SceneParsingData::Parse_Place(const TextCommand::Args & cmd_args)
 {
+//	if (!(cmd_args.Count() == 7)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 7"); }
 	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
 
-	//NewPolyHedra::Pallet * pallet = ToVariable<NewPolyHedra::Pallet *>(cmd_args, 0);
-	FileInfo file = ToVariable<FileInfo>(cmd_args, 0);
-	Trans3D trans = ToVariable<Trans3D>(cmd_args, 1);
-
-	//Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedra::Basic3D::Manager::Current().TakeDisplayObject(*pallet), trans));
 	PolyHedraPlacement placement;
-	placement.File = file;
-	placement.Trans = trans;
+	placement.File = ToVariable<FileInfo>(cmd_args, 0);
+	placement.Trans = ToVariable<Trans3D>(cmd_args, 1);
 	Arrangement.Objects.Insert(placement);
-}
 
-#include "Special/TransScaleColor3D/Logical/Object.hpp"
+//	NewPolyHedra::Pallet * pallet;
+//	Variables.Get(cmd_args.ToString(0), pallet);
+//
+//	Trans3D trans(
+//		VectorF3(
+//			ToFloat(cmd_args, 1),
+//			ToFloat(cmd_args, 2),
+//			ToFloat(cmd_args, 3)
+//		),
+//		EulerAngle3D::Degrees(
+//			ToFloat(cmd_args, 4),
+//			ToFloat(cmd_args, 5),
+//			ToFloat(cmd_args, 6)
+//		)
+//	);
+//
+//	Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedra::Basic3D::Manager::Current().TakeDisplayObject(*pallet), trans));
+}
 
 void SceneParsingData::Parse_LightAmbient(const TextCommand::Args & cmd_args)
 {
@@ -303,7 +251,7 @@ void SceneParsingData::Parse_LightSpotT(const TextCommand::Args & cmd_args)
 	Manager.Collection.Objects.Insert(obj);
 }
 
-void SceneParsingData::Other_Scene(const TextCommand::Args & cmd_args)
+/*void SceneParsingData::Other_Scene(const TextCommand::Args & cmd_args)
 {
 	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
-}
+}*/

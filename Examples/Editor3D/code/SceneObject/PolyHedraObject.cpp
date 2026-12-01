@@ -29,11 +29,6 @@ void SceneObject_PolyHedraObject::Update()
 
 
 
-/*void SceneObject_PolyHedraObject::ShowWire()
-{
-	Data.ShowWire();
-}*/
-
 void SceneObject_PolyHedraObject::Display(const SceneObject_DisplayMode & mode)
 {
 	if (mode.Objects == SceneObject_DisplayMode::EObjects::Full)

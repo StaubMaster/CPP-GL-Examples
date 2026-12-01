@@ -1,7 +1,5 @@
 #include "SceneObject/General/DisplayMode.hpp"
 
-
-
 void SceneObject_DisplayMode::IndicatorsCycle()
 {
 	switch (Indicators)
