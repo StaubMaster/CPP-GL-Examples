@@ -123,6 +123,8 @@ void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args
 
 
 
+#include "FileParsing/TextCommand/FuncNormal.hpp"
+
 UI::Text::Font * UI::Text::Font::Parse(const FileInfo & file)
 {
 	ParsingData parser;

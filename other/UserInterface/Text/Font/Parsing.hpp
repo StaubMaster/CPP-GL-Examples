@@ -9,6 +9,7 @@
 # include <string>
 # include <exception>
 
+# include "FileParsing/TextCommand/Loop.hpp"
 namespace TextCommand { class Args; };
 
 # include "FileParsing/TextCommand/Loop.hpp"
@@ -36,6 +37,9 @@ struct Font::ParsingData : public TextCommand::Loop
 	void	Parse_Character(const TextCommand::Args & cmd_args);
 
 	void	Parse_Range(const TextCommand::Args & cmd_args);
+
+	~ParsingData() = default;
+	ParsingData();
 };
 
 };

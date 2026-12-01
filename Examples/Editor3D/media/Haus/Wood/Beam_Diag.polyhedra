@@ -1,0 +1,66 @@
+Type PolyHedra
+Format Normal
+
+
+
+# X: 0 to 18
+# -3 0
+#  0 2
+# +3 0
+
+#   + - - - +
+#   |         \
+#   +           \
+#     \           \
+#       \           +
+#         \         |
+#           + - - - +
+
+#vertex -18 18   18 25 - 7
+#vertex  00 30   30 25 + 5
+#vertex -18 20   20 25 - 5
+#vertex  00 32   32 25 + 7
+
+
+
+var float HalfSize_X  9.0
+var float HalfSize_Z  0.4
+
+
+
+default 1
+default {
+
+vertex   -HalfSize_X -7.0 -HalfSize_Z;	#var index idx0 return
+vertex   -HalfSize_X -7.0 +HalfSize_Z;	#var index idx1 return
+vertex   +HalfSize_X +5.0 +HalfSize_Z;	#var index idx2 return
+vertex   +HalfSize_X +5.0 -HalfSize_Z;	#var index idx3 return
+
+vertex   -HalfSize_X -5.0 -HalfSize_Z;	#var index idx4 return
+vertex   -HalfSize_X -5.0 +HalfSize_Z;	#var index idx5 return
+vertex   +HalfSize_X +7.0 +HalfSize_Z;	#var index idx6 return
+vertex   +HalfSize_X +7.0 -HalfSize_Z;	#var index idx7 return
+
+belt0   +1 +0 +2 +3
+belt1   +0 +1 +2 +3   +4 +5 +6 +7
+belt0   +4 +5 +7 +6
+
+
+
+
+
+Format Skin
+
+vIndex here
+
+colD 138 086 057 255
+colD 116 071 048 255
+
+multi +1 2
+
+multi +1 2
+multi +0 2
+multi +1 2
+multi +0 2
+
+multi +1 2

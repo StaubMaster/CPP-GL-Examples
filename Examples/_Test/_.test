@@ -1,0 +1,22 @@
+
+log 1 2 3
+
+throw 1 2 3
+
+idle;
+;idle
+;idle;
+
+idle;idle
+idle;;idle
+idle;;;idle
+
+log 1 2 3; log 4 5 6;
+
+throw 4 5 6;throw
+
+throwN
+throwN 0
+throwN 1
+throwN 1 2
+throwN test
