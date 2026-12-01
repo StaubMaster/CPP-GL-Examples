@@ -30,6 +30,12 @@
 
 
 
+//template<> const float & SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx) const
+template<> float SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx) const
+{
+	return ParsingVariable::Float::Parse(Variables, cmd_args.ToString(idx));
+}
+
 static void CheckThrow(const TextCommand::Args & cmd_args, bool check, const char * str)
 {
 	if (!check)
@@ -82,17 +88,10 @@ void SceneParsingData::Change_Variable(const TextCommand::Args & cmd_args)
 	else if (type == "File")
 	{
 		CheckThrow(cmd_args, cmd_args.Count() == 3, "n == 3");
-
 		FileInfo file = File.Directory().File(cmd_args.ToString(2).c_str());
 		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0, "Bad File"); }
-
 		Variables.Set(name, file);
 	}
-}
-
-template<> void SceneParsingData::ToVariable<float>(const TextCommand::Args & cmd_args, unsigned int idx, float & data) const
-{
-	data = ParsingVariable::Float::Parse(Variables, cmd_args.ToString(idx));
 }
 
 

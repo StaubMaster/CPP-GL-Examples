@@ -46,20 +46,15 @@ struct SceneParsingData : public TextCommand::Loop
 
 	VariableMemory		Variables;
 
+	//template<typename Type> const Type &	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
+	template<typename Type> Type	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
+	{
+		return Variables.Ref<Type>(cmd_args.ToString(idx));
+	}
+
 	void	Change_Variable(const TextCommand::Args & cmd_args);
 
 	unsigned int	VertexOffset = 0;
-	template<typename Type> void	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx, Type & data) const
-	{
-		std::string str = cmd_args.ToString(idx);
-		Variables.Get(str, data);
-	}
-	template<typename Type> Type	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
-	{
-		Type data;
-		ToVariable(cmd_args, idx, data);
-		return data;
-	}
 
 
 

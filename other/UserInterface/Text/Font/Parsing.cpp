@@ -26,21 +26,6 @@ UI::Text::Font::ParsingData::~ParsingData()
 
 
 
-/*void UI::Text::Font::ParsingData::Parse(const TextCommand::Args & cmd_args)
-{
-	std::string name = cmd_args.Name();
-
-	if (name == "")				{ }
-	else if (name == "Type")	{ Parse_Type(cmd_args); }
-
-	else if (name == "Image")		{ Parse_Image(cmd_args); }
-	else if (name == "Scale")		{ Parse_Scale(cmd_args); }
-	else if (name == "Character")	{ Parse_Character(cmd_args); }
-	else if (name == "Range")		{ Parse_Range(cmd_args); }
-
-	else							{ throw TextCommand::Exception::CommandUnknown(cmd_args); }
-}*/
-
 void UI::Text::Font::ParsingData::Parse_Type(const TextCommand::Args & cmd_args)
 {
 	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
@@ -122,8 +107,6 @@ void UI::Text::Font::ParsingData::Parse_Range(const TextCommand::Args & cmd_args
 }
 
 
-
-#include "FileParsing/TextCommand/FuncNormal.hpp"
 
 UI::Text::Font * UI::Text::Font::Parse(const FileInfo & file)
 {
