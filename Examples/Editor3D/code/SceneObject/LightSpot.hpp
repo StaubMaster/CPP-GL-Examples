@@ -12,7 +12,7 @@ struct SceneObject_LightSpot : public SceneObject
 {
 	LightSpot *		Light;
 
-	static	NewPolyHedra::Basic3D::DisplayObject *	Display;
+	static	NewPolyHedra::Basic3D::DisplayObject *	DisplayObject;
 			NewPolyHedra::Basic3D::LogicalData		Data;
 
 	~SceneObject_LightSpot();
@@ -23,12 +23,12 @@ struct SceneObject_LightSpot : public SceneObject
 
 	void	Update() override;
 
-	bool	_ShowWire = false;
-	void	ShowWire() override;
+	//bool	_ShowWire = false;
+	//void	ShowWire() override;
 
-	void	DisplayObject(const SceneObject_DisplayMode & mode) override;
+	void	Display(const SceneObject_DisplayMode & mode) override;
 
-	RayHitF3	Hit(const RayF3 & ray) const override;
+	RayHitF3Type<SceneObject*>	FindHit(const RayF3 & ray) const override;
 };
 
 #endif

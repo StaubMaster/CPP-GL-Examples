@@ -30,9 +30,9 @@
 
 // SceneObject
 # include "SceneObject/.hpp"
-# include "SceneObject/DisplayMode.hpp"
-# include "SceneObject/Collection.hpp"
-# include "SceneObject/Manager.hpp"
+# include "SceneObject/General/DisplayMode.hpp"
+# include "SceneObject/General/Collection.hpp"
+# include "SceneObject/General/Manager.hpp"
 # include "SceneObject/UI/SceneObject.hpp"
 
 // Change3D

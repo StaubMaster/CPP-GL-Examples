@@ -24,11 +24,11 @@ struct SceneObject_PolyHedraObject : public SceneObject
 
 	void	Update() override;
 
-	void	ShowWire() override;
+	//void	ShowWire() override;
 
-	void	DisplayObject(const SceneObject_DisplayMode & mode) override;
+	void	Display(const SceneObject_DisplayMode & mode) override;
 
-	RayHitF3	Hit(const RayF3 & ray) const override;
+	RayHitF3Type<SceneObject*>	FindHit(const RayF3 & ray) const override;
 };
 
 #endif

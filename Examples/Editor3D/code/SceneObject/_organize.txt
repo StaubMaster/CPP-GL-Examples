@@ -27,3 +27,12 @@ Lights:
 		currently does not exist
 
 
+
+Collection
+	Collection Object
+	is an Object that contains a Collection
+	how so seperate these ?
+	call the Object something else ?
+	Folder
+
+

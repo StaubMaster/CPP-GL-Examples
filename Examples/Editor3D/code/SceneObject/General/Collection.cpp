@@ -1,10 +1,22 @@
-#include "SceneObject/Collection.hpp"
+#include "SceneObject/General/Collection.hpp"
 #include "SceneObject/.hpp"
 
 #include "ValueType/Ray/F3.hpp"
 #include "ValueType/Ray/Hit/F3Type.hpp"
 
 
+
+unsigned int SceneObject_Collection::FindIndex(const SceneObject * obj) const
+{
+	for (unsigned int i = 0; i < Objects.Count(); i++)
+	{
+		if (Objects[i] == obj)
+		{
+			return i;
+		}
+	}
+	return 0xFFFFFFFF;
+}
 
 void SceneObject_Collection::Clear()
 {
@@ -41,37 +53,20 @@ void SceneObject_Collection::Display(const SceneObject_DisplayMode & mode)
 	{
 		SceneObject * obj = Objects[i];
 		if (obj == nullptr) { continue; }
-		obj -> DisplayObject(mode);
+		obj -> Display(mode);
 	}
 }
 
 
 
-unsigned int SceneObject_Collection::FindIndex(const SceneObject * obj) const
+RayHitF3Type<SceneObject*> SceneObject_Collection::FindHit(const RayF3 & ray) const
 {
-	for (unsigned int i = 0; i < Objects.Count(); i++)
-	{
-		if (Objects[i] == obj)
-		{
-			return i;
-		}
-	}
-	return 0xFFFFFFFF;
-}
-
-SceneObject * SceneObject_Collection::FindHit(const RayF3 & ray) const
-{
-	RayHitF3Type<unsigned int> hit;
+	RayHitF3Type<SceneObject*> hit(nullptr);
 	for (unsigned int i = 0; i < Objects.Count(); i++)
 	{
 		SceneObject * obj = Objects[i];
 		if (obj == nullptr) { continue; }
-		RayHitF3 hit_temp = obj -> Hit(ray);
-		hit.Consider(hit_temp, i);
+		hit.Consider(obj -> FindHit(ray), obj);
 	}
-	if (hit.Is())
-	{
-		return Objects[hit.Data];
-	}
-	return nullptr;
+	return hit;
 }

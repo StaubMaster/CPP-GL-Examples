@@ -57,17 +57,17 @@ GL::BlockBinding Light3DContext::LightBinding = 3;
 void Light3DContext::InitLights()
 {
 	DirectoryInfo dir(MediaDirectory.Directory("YMT/Light"));
-	if (SceneObject_LightDirection::Display == nullptr)
+	if (SceneObject_LightDirection::DisplayObject == nullptr)
 	{
-		SceneObject_LightDirection::Display = &NewPolyHedraManagerTSC.TakeDisplayObject(
+		SceneObject_LightDirection::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
 			NewPolyHedraPalletManager.Take(
 				*PolyHedraGenerate::RegularHexaHedron()
 			)
 		);
 	}
-	if (SceneObject_LightSpot::Display == nullptr)
+	if (SceneObject_LightSpot::DisplayObject == nullptr)
 	{
-		SceneObject_LightSpot::Display = &NewPolyHedraManagerBasic.TakeDisplayObject(
+		SceneObject_LightSpot::DisplayObject = &NewPolyHedraManagerBasic.TakeDisplayObject(
 			NewPolyHedraPalletManager.Take(
 				*PolyHedraManager.Take_Data(
 					dir.File("Stage_Light.polyhedra")
@@ -75,9 +75,9 @@ void Light3DContext::InitLights()
 			)
 		);
 	}
-	if (SceneObject_LightAmbient::Display == nullptr)
+	if (SceneObject_LightAmbient::DisplayObject == nullptr)
 	{
-		SceneObject_LightAmbient::Display = &NewPolyHedraManagerTSC.TakeDisplayObject(
+		SceneObject_LightAmbient::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
 			NewPolyHedraPalletManager.Take(
 				*PolyHedraManager.Take_Data(
 					dir.File("LightBulb.polyhedra")
@@ -85,9 +85,9 @@ void Light3DContext::InitLights()
 			)
 		);
 	}
-	if (SceneObject_LightPoint::Display == nullptr)
+	if (SceneObject_LightPoint::DisplayObject == nullptr)
 	{
-		SceneObject_LightPoint::Display = &NewPolyHedraManagerTSC.TakeDisplayObject(
+		SceneObject_LightPoint::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
 			NewPolyHedraPalletManager.Take(
 				*PolyHedraManager.Take_Data(
 					dir.File("LightBulb.polyhedra")
@@ -226,9 +226,7 @@ void Light3DContext::PolyHedraPalletUpdate()
 
 void Light3DContext::SceneClear()
 {
-	SceneObject_Manager.Selected = nullptr;
-	SceneObject_Manager.Hovering = nullptr;
-	SceneObject_Manager.Collection.Clear();
+	SceneObject_Manager.Clear();
 
 	LightManager.Clear();
 	PolyHedraManager.Entrys.Clear();
@@ -238,12 +236,24 @@ void Light3DContext::SceneClear()
 	InitLights();
 }
 
-#include "SceneObject/Parsing.hpp"
+#include "SceneObject/General/Parsing.hpp"
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 void Light3DContext::SceneLoad(FileInfo file)
 {
 	SceneParsingData parser(file, SceneObject_Manager, *this);
 	parser.ParseFile(file);
+	for (unsigned int i = 0; i < parser.Arrangement.Objects.Count(); i++)
+	{
+		// a lot of these are known to use the same Files
+		// knowing this and then only looking for the file once would be good
+		PolyHedraPlacement & placement = parser.Arrangement.Objects[i];
+		PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
+		if (polyhedra != nullptr)
+		{
+			NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
+			SceneObject_Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(pallet), placement.Trans));
+		}
+	}
 }
 void Light3DContext::SceneSave(FileInfo file)
 {
@@ -467,7 +477,7 @@ void Light3DContext::User(FrameTime frame_time)
 
 	if (window[Keys::Delete] == State::Press)
 	{
-		SceneObject_Manager.RemoveSelected();
+		SceneObject_Manager.SelectedRemove();
 		UserChange.MakeNone();
 		UserChange.IndicatorsHide();
 	}
@@ -648,16 +658,13 @@ void Light3DContext::ViewFunc()
 	// Object
 	if (!IsHoveringControl() && UserChange.IsNone())
 	{
-		//HoveringFind()
-		SceneObject_Manager.Hovering = SceneObject_Manager.Collection.FindHit(ViewRay);
+		SceneObject_Manager.HoveringFind(ViewRay);
 	}
 	else
 	{
-		//HoveringNone()
-		SceneObject_Manager.Hovering = nullptr;
+		SceneObject_Manager.HoveringNone();
 	}
 
-	//if (SceneObject_Manager.Hovering != nullptr)
 	if (!IsHoveringControl() && UserChange.IsNone())
 	{
 		if (window[MouseButtons::MouseL].IsPress())
@@ -671,7 +678,7 @@ void Light3DContext::ViewFunc()
 	if (SceneObject_Manager.Selected != nullptr)
 	{
 		SceneObject_Manager.Selected -> SetTrans(UserChange.Get()); // only do this when UserChange changes
-		SceneObject_Manager.Selected -> ShowWire(); // do this in Display() ?
+		//SceneObject_Manager.Selected -> ShowWire(); // do this in Display() ?
 		UISceneObject.Syncronize();
 	}
 }
@@ -726,7 +733,7 @@ void Light3DContext::Frame(FrameTime frame_time)
 	User(frame_time);
 
 	PolyHedraPalletUpdate();
-	SceneObject_Manager.Collection.Update();
+	SceneObject_Manager.Update();
 
 	ViewFunc();
 

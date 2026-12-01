@@ -14,7 +14,7 @@ namespace TextCommand { class Args; };
 # include "Generics/Function/Pointer.hpp"
 
 # include "SceneObject/.hpp"
-# include "SceneObject/Manager.hpp"
+# include "SceneObject/General/Manager.hpp"
 
 # include "Special/Basic3D/Display/Object.hpp"
 # include "Special/Basic3D/Display/Data.hpp"
@@ -31,6 +31,22 @@ namespace NewPolyHedra { struct Pallet; };
 		Fade
 		Color (also Background Color)
 */
+
+/* Folder ?
+*/
+
+/* PolySoma
+	generic Collecting of PolyHedra with Trans3D
+	Editor converts PolySoma to SceneObjects
+*/
+
+/* SceneObjects
+	rename to EditorObject ?
+	these Objects are for the Editor only
+	in a normal Scene, these Objects should not be movable
+*/
+
+# include "PolyHedra/Arrangement.hpp"
 
 struct SceneParsingData : public TextCommand::Loop
 {
@@ -51,12 +67,21 @@ struct SceneParsingData : public TextCommand::Loop
 			take from LightObjects when Displaying
 	*/
 
+	PolyHedraArrangement	Arrangement;
+
 
 
 	VariableMemory		Variables;
 
-	void	PutFloat(const TextCommand::Args & cmd_args);
-	float	ToFloat(const TextCommand::Args & cmd_args, unsigned int idx) const;
+	void	Change_Variable(const TextCommand::Args & cmd_args);
+
+	template<typename Type> void	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx, Type & data) const;
+	template<typename Type> Type	ToVariable(const TextCommand::Args & cmd_args, unsigned int idx) const
+	{
+		Type data;
+		ToVariable(cmd_args, idx, data);
+		return data;
+	}
 
 
 
@@ -64,9 +89,6 @@ struct SceneParsingData : public TextCommand::Loop
 
 
 
-	//void	Parse(const TextCommand::Args & cmd_args);
-
-	void	Parse_Pallet(const TextCommand::Args & cmd_args);
 	void	Parse_Place(const TextCommand::Args & cmd_args);
 
 	void	Parse_LightAmbient(const TextCommand::Args & cmd_args);

@@ -9,367 +9,363 @@ LightDirectionD   1.0   1.0 1.0 1.0    +1.0 -3.0  +2.0   0.0 45.0 0.0
 
 
 
-pallet Boden.polyhedra boden
-place boden   0 0 0   0 0 0
+var File boden Boden.polyhedra
+var Trans3D trans   0 0 0   0 0 0;	place boden trans
 
 
 
-pallet Haus.polyhedra haus
-place haus   -050 0 0   0 0 0
+var File haus Haus.polyhedra
+var Trans3D trans   -050 0 0   0 0 0;	place haus trans
 
 
 
-pallet DoorFrame.polyhedra door_frame
-pallet DoorPanel.polyhedra door_panel
+var File door_frame DoorFrame.polyhedra
+var File door_panel DoorPanel.polyhedra
 
-#place door_frame   -050 0 -0.00   0 0 0
-#place door_panel   -050 0 -0.65   0 0 0
-
-place door_frame   -050 10 -20.00   0 0 0
-place door_panel   -050 10 -20.65   0 0 0
+var Trans3D trans   -050 10 -20.00   0 0 0;		place door_frame trans
+var Trans3D trans   -050 10 -20.65   0 0 0;		place door_panel trans
 
 
 
-pallet RoofTile.polyhedra roof_tile
-#place roof_tile   0 0 0   0 0 0
+var File roof_tile RoofTile.polyhedra
 
-place roof_tile   -17 20.5 -21   0 30 -90
-place roof_tile   -17 20.5 -18   0 30 -90
-place roof_tile   -17 20.5 -15   0 30 -90
-place roof_tile   -17 20.5 -12   0 30 -90
-place roof_tile   -17 20.5 -09   0 30 -90
-place roof_tile   -17 20.5 -06   0 30 -90
-place roof_tile   -17 20.5 -03   0 30 -90
-place roof_tile   -17 20.5  00   0 30 -90
-place roof_tile   -17 20.5 +03   0 30 -90
-place roof_tile   -17 20.5 +06   0 30 -90
-place roof_tile   -17 20.5 +09   0 30 -90
-place roof_tile   -17 20.5 +12   0 30 -90
-place roof_tile   -17 20.5 +15   0 30 -90
-place roof_tile   -17 20.5 +18   0 30 -90
-place roof_tile   -17 20.5 +21   0 30 -90
+var Trans3D trans   -17 20.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -17 20.5 +21   0 30 -90;	place roof_tile trans
 
-place roof_tile   -14 22.5 -21   0 30 -90
-place roof_tile   -14 22.5 -18   0 30 -90
-place roof_tile   -14 22.5 -15   0 30 -90
-place roof_tile   -14 22.5 -12   0 30 -90
-place roof_tile   -14 22.5 -09   0 30 -90
-place roof_tile   -14 22.5 -06   0 30 -90
-place roof_tile   -14 22.5 -03   0 30 -90
-place roof_tile   -14 22.5  00   0 30 -90
-place roof_tile   -14 22.5 +03   0 30 -90
-place roof_tile   -14 22.5 +06   0 30 -90
-place roof_tile   -14 22.5 +09   0 30 -90
-place roof_tile   -14 22.5 +12   0 30 -90
-place roof_tile   -14 22.5 +15   0 30 -90
-place roof_tile   -14 22.5 +18   0 30 -90
-place roof_tile   -14 22.5 +21   0 30 -90
+var Trans3D trans   -14 22.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -14 22.5 +21   0 30 -90;	place roof_tile trans
 
-place roof_tile   -11 24.5 -21   0 30 -90
-place roof_tile   -11 24.5 -18   0 30 -90
-place roof_tile   -11 24.5 -15   0 30 -90
-place roof_tile   -11 24.5 -12   0 30 -90
-place roof_tile   -11 24.5 -09   0 30 -90
-place roof_tile   -11 24.5 -06   0 30 -90
-place roof_tile   -11 24.5 -03   0 30 -90
-place roof_tile   -11 24.5  00   0 30 -90
-place roof_tile   -11 24.5 +03   0 30 -90
-place roof_tile   -11 24.5 +06   0 30 -90
-place roof_tile   -11 24.5 +09   0 30 -90
-place roof_tile   -11 24.5 +12   0 30 -90
-place roof_tile   -11 24.5 +15   0 30 -90
-place roof_tile   -11 24.5 +18   0 30 -90
-place roof_tile   -11 24.5 +21   0 30 -90
+var Trans3D trans   -11 24.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -11 24.5 +21   0 30 -90;	place roof_tile trans
 
-place roof_tile   -08 26.5 -21   0 30 -90
-place roof_tile   -08 26.5 -18   0 30 -90
-place roof_tile   -08 26.5 -15   0 30 -90
-place roof_tile   -08 26.5 -12   0 30 -90
-place roof_tile   -08 26.5 -09   0 30 -90
-place roof_tile   -08 26.5 -06   0 30 -90
-place roof_tile   -08 26.5 -03   0 30 -90
-place roof_tile   -08 26.5  00   0 30 -90
-place roof_tile   -08 26.5 +03   0 30 -90
-place roof_tile   -08 26.5 +06   0 30 -90
-place roof_tile   -08 26.5 +09   0 30 -90
-place roof_tile   -08 26.5 +12   0 30 -90
-place roof_tile   -08 26.5 +15   0 30 -90
-place roof_tile   -08 26.5 +18   0 30 -90
-place roof_tile   -08 26.5 +21   0 30 -90
+var Trans3D trans   -08 26.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -08 26.5 +21   0 30 -90;	place roof_tile trans
 
-place roof_tile   -05 28.5 -21   0 30 -90
-place roof_tile   -05 28.5 -18   0 30 -90
-place roof_tile   -05 28.5 -15   0 30 -90
-place roof_tile   -05 28.5 -12   0 30 -90
-place roof_tile   -05 28.5 -09   0 30 -90
-place roof_tile   -05 28.5 -06   0 30 -90
-place roof_tile   -05 28.5 -03   0 30 -90
-place roof_tile   -05 28.5  00   0 30 -90
-place roof_tile   -05 28.5 +03   0 30 -90
-place roof_tile   -05 28.5 +06   0 30 -90
-place roof_tile   -05 28.5 +09   0 30 -90
-place roof_tile   -05 28.5 +12   0 30 -90
-place roof_tile   -05 28.5 +15   0 30 -90
-place roof_tile   -05 28.5 +18   0 30 -90
-place roof_tile   -05 28.5 +21   0 30 -90
+var Trans3D trans   -05 28.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -05 28.5 +21   0 30 -90;	place roof_tile trans
 
-place roof_tile   -02 30.5 -21   0 30 -90
-place roof_tile   -02 30.5 -18   0 30 -90
-place roof_tile   -02 30.5 -15   0 30 -90
-place roof_tile   -02 30.5 -12   0 30 -90
-place roof_tile   -02 30.5 -09   0 30 -90
-place roof_tile   -02 30.5 -06   0 30 -90
-place roof_tile   -02 30.5 -03   0 30 -90
-place roof_tile   -02 30.5  00   0 30 -90
-place roof_tile   -02 30.5 +03   0 30 -90
-place roof_tile   -02 30.5 +06   0 30 -90
-place roof_tile   -02 30.5 +09   0 30 -90
-place roof_tile   -02 30.5 +12   0 30 -90
-place roof_tile   -02 30.5 +15   0 30 -90
-place roof_tile   -02 30.5 +18   0 30 -90
-place roof_tile   -02 30.5 +21   0 30 -90
-
+var Trans3D trans   -02 30.5 -21   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 -03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5  00   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +03   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +06   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +09   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +12   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +15   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +18   0 30 -90;	place roof_tile trans
+var Trans3D trans   -02 30.5 +21   0 30 -90;	place roof_tile trans
 
 
-place roof_tile   +17 20.5 -21   0 30 +90
-place roof_tile   +17 20.5 -18   0 30 +90
-place roof_tile   +17 20.5 -15   0 30 +90
-place roof_tile   +17 20.5 -12   0 30 +90
-place roof_tile   +17 20.5 -09   0 30 +90
-place roof_tile   +17 20.5 -06   0 30 +90
-place roof_tile   +17 20.5 -03   0 30 +90
-place roof_tile   +17 20.5  00   0 30 +90
-place roof_tile   +17 20.5 +03   0 30 +90
-place roof_tile   +17 20.5 +06   0 30 +90
-place roof_tile   +17 20.5 +09   0 30 +90
-place roof_tile   +17 20.5 +12   0 30 +90
-place roof_tile   +17 20.5 +15   0 30 +90
-place roof_tile   +17 20.5 +18   0 30 +90
-place roof_tile   +17 20.5 +21   0 30 +90
 
-place roof_tile   +14 22.5 -21   0 30 +90
-place roof_tile   +14 22.5 -18   0 30 +90
-place roof_tile   +14 22.5 -15   0 30 +90
-place roof_tile   +14 22.5 -12   0 30 +90
-place roof_tile   +14 22.5 -09   0 30 +90
-place roof_tile   +14 22.5 -06   0 30 +90
-place roof_tile   +14 22.5 -03   0 30 +90
-place roof_tile   +14 22.5  00   0 30 +90
-place roof_tile   +14 22.5 +03   0 30 +90
-place roof_tile   +14 22.5 +06   0 30 +90
-place roof_tile   +14 22.5 +09   0 30 +90
-place roof_tile   +14 22.5 +12   0 30 +90
-place roof_tile   +14 22.5 +15   0 30 +90
-place roof_tile   +14 22.5 +18   0 30 +90
-place roof_tile   +14 22.5 +21   0 30 +90
+var Trans3D trans   +17 20.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +17 20.5 +21   0 30 +90;	place roof_tile trans
 
-place roof_tile   +11 24.5 -21   0 30 +90
-place roof_tile   +11 24.5 -18   0 30 +90
-place roof_tile   +11 24.5 -15   0 30 +90
-place roof_tile   +11 24.5 -12   0 30 +90
-place roof_tile   +11 24.5 -09   0 30 +90
-place roof_tile   +11 24.5 -06   0 30 +90
-place roof_tile   +11 24.5 -03   0 30 +90
-place roof_tile   +11 24.5  00   0 30 +90
-place roof_tile   +11 24.5 +03   0 30 +90
-place roof_tile   +11 24.5 +06   0 30 +90
-place roof_tile   +11 24.5 +09   0 30 +90
-place roof_tile   +11 24.5 +12   0 30 +90
-place roof_tile   +11 24.5 +15   0 30 +90
-place roof_tile   +11 24.5 +18   0 30 +90
-place roof_tile   +11 24.5 +21   0 30 +90
+var Trans3D trans   +14 22.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +14 22.5 +21   0 30 +90;	place roof_tile trans
 
-place roof_tile   +08 26.5 -21   0 30 +90
-place roof_tile   +08 26.5 -18   0 30 +90
-place roof_tile   +08 26.5 -15   0 30 +90
-place roof_tile   +08 26.5 -12   0 30 +90
-place roof_tile   +08 26.5 -09   0 30 +90
-place roof_tile   +08 26.5 -06   0 30 +90
-place roof_tile   +08 26.5 -03   0 30 +90
-place roof_tile   +08 26.5  00   0 30 +90
-place roof_tile   +08 26.5 +03   0 30 +90
-place roof_tile   +08 26.5 +06   0 30 +90
-place roof_tile   +08 26.5 +09   0 30 +90
-place roof_tile   +08 26.5 +12   0 30 +90
-place roof_tile   +08 26.5 +15   0 30 +90
-place roof_tile   +08 26.5 +18   0 30 +90
-place roof_tile   +08 26.5 +21   0 30 +90
+var Trans3D trans   +11 24.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +11 24.5 +21   0 30 +90;	place roof_tile trans
 
-place roof_tile   +05 28.5 -21   0 30 +90
-place roof_tile   +05 28.5 -18   0 30 +90
-place roof_tile   +05 28.5 -15   0 30 +90
-place roof_tile   +05 28.5 -12   0 30 +90
-place roof_tile   +05 28.5 -09   0 30 +90
-place roof_tile   +05 28.5 -06   0 30 +90
-place roof_tile   +05 28.5 -03   0 30 +90
-place roof_tile   +05 28.5  00   0 30 +90
-place roof_tile   +05 28.5 +03   0 30 +90
-place roof_tile   +05 28.5 +06   0 30 +90
-place roof_tile   +05 28.5 +09   0 30 +90
-place roof_tile   +05 28.5 +12   0 30 +90
-place roof_tile   +05 28.5 +15   0 30 +90
-place roof_tile   +05 28.5 +18   0 30 +90
-place roof_tile   +05 28.5 +21   0 30 +90
+var Trans3D trans   +08 26.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +08 26.5 +21   0 30 +90;	place roof_tile trans
 
-place roof_tile   +02 30.5 -21   0 30 +90
-place roof_tile   +02 30.5 -18   0 30 +90
-place roof_tile   +02 30.5 -15   0 30 +90
-place roof_tile   +02 30.5 -12   0 30 +90
-place roof_tile   +02 30.5 -09   0 30 +90
-place roof_tile   +02 30.5 -06   0 30 +90
-place roof_tile   +02 30.5 -03   0 30 +90
-place roof_tile   +02 30.5  00   0 30 +90
-place roof_tile   +02 30.5 +03   0 30 +90
-place roof_tile   +02 30.5 +06   0 30 +90
-place roof_tile   +02 30.5 +09   0 30 +90
-place roof_tile   +02 30.5 +12   0 30 +90
-place roof_tile   +02 30.5 +15   0 30 +90
-place roof_tile   +02 30.5 +18   0 30 +90
-place roof_tile   +02 30.5 +21   0 30 +90
+var Trans3D trans   +05 28.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +05 28.5 +21   0 30 +90;	place roof_tile trans
+
+var Trans3D trans   +02 30.5 -21   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 -03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5  00   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +03   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +06   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +09   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +12   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +15   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +18   0 30 +90;	place roof_tile trans
+var Trans3D trans   +02 30.5 +21   0 30 +90;	place roof_tile trans
 
 
 
 
 
-pallet Wood/Plank_24cm_2m_2cm.polyhedra plank0
+var File plank0 Wood/Plank_24cm_2m_2cm.polyhedra
 
-place plank0   -13.75 10 -20   0 0 000
-place plank0   -11.25 10 -20   0 0 000
-place plank0   -08.75 10 -20   0 0 000
-place plank0   -06.25 10 -20   0 0 000
-place plank0   -03.75 10 -20   0 0 000
-place plank0   -01.25 10 -20   0 0 000
-place plank0   +01.25 10 -20   0 0 000
-place plank0   +03.75 10 -20   0 0 000
-place plank0   +06.25 10 -20   0 0 000
-place plank0   +08.75 10 -20   0 0 000
-place plank0   +11.25 10 -20   0 0 000
-place plank0   +13.75 10 -20   0 0 000
+var Trans3D trans   -13.75 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   -11.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   -08.75 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   -06.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   -03.75 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   -01.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +01.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +03.75 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +06.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +08.75 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +11.25 10 -20   0 0 000;	place plank0 trans
+var Trans3D trans   +13.75 10 -20   0 0 000;	place plank0 trans
 
-place plank0   -13.75 10 +20   0 0 180
-place plank0   -11.25 10 +20   0 0 180
-place plank0   -08.75 10 +20   0 0 180
-place plank0   -06.25 10 +20   0 0 180
-place plank0   -03.75 10 +20   0 0 180
-place plank0   -01.25 10 +20   0 0 180
-place plank0   +01.25 10 +20   0 0 180
-place plank0   +03.75 10 +20   0 0 180
-place plank0   +06.25 10 +20   0 0 180
-place plank0   +08.75 10 +20   0 0 180
-place plank0   +11.25 10 +20   0 0 180
-place plank0   +13.75 10 +20   0 0 180
+var Trans3D trans   -13.75 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   -11.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   -08.75 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   -06.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   -03.75 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   -01.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +01.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +03.75 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +06.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +08.75 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +11.25 10 +20   0 0 180;	place plank0 trans
+var Trans3D trans   +13.75 10 +20   0 0 180;	place plank0 trans
 
-place plank0   -15 10 -18.75   0 0 -90
-place plank0   -15 10 -16.25   0 0 -90
-place plank0   -15 10 -13.75   0 0 -90
-place plank0   -15 10 -11.25   0 0 -90
-place plank0   -15 10 -08.75   0 0 -90
-place plank0   -15 10 -06.25   0 0 -90
-place plank0   -15 10 -03.75   0 0 -90
-place plank0   -15 10 -01.25   0 0 -90
-place plank0   -15 10 +01.25   0 0 -90
-place plank0   -15 10 +03.75   0 0 -90
-place plank0   -15 10 +06.25   0 0 -90
-place plank0   -15 10 +08.75   0 0 -90
-place plank0   -15 10 +11.25   0 0 -90
-place plank0   -15 10 +13.75   0 0 -90
-place plank0   -15 10 +16.25   0 0 -90
-place plank0   -15 10 +18.75   0 0 -90
+var Trans3D trans   -15 10 -18.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -16.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -13.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -11.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -08.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -06.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -03.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 -01.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +01.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +03.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +06.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +08.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +11.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +13.75   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +16.25   0 0 -90;	place plank0 trans
+var Trans3D trans   -15 10 +18.75   0 0 -90;	place plank0 trans
 
-place plank0   +15 10 -18.75   0 0 +90
-place plank0   +15 10 -16.25   0 0 +90
-place plank0   +15 10 -13.75   0 0 +90
-place plank0   +15 10 -11.25   0 0 +90
-place plank0   +15 10 -08.75   0 0 +90
-place plank0   +15 10 -06.25   0 0 +90
-place plank0   +15 10 -03.75   0 0 +90
-place plank0   +15 10 -01.25   0 0 +90
-place plank0   +15 10 +01.25   0 0 +90
-place plank0   +15 10 +03.75   0 0 +90
-place plank0   +15 10 +06.25   0 0 +90
-place plank0   +15 10 +08.75   0 0 +90
-place plank0   +15 10 +11.25   0 0 +90
-place plank0   +15 10 +13.75   0 0 +90
-place plank0   +15 10 +16.25   0 0 +90
-place plank0   +15 10 +18.75   0 0 +90
-
-
-
-pallet Wood/Cut/Plank_24cm_000cm_to_016cm_2cm.polyhedra cut_plank_0
-pallet Wood/Cut/Plank_24cm_016cm_to_033cm_2cm.polyhedra cut_plank_1
-pallet Wood/Cut/Plank_24cm_033cm_to_050cm_2cm.polyhedra cut_plank_2
-pallet Wood/Cut/Plank_24cm_050cm_to_066cm_2cm.polyhedra cut_plank_3
-pallet Wood/Cut/Plank_24cm_066cm_to_083cm_2cm.polyhedra cut_plank_4
-pallet Wood/Cut/Plank_24cm_083cm_to_100cm_2cm.polyhedra cut_plank_5
-
-place cut_plank_0   -13.75 20 -20   0 0 000
-place cut_plank_1   -11.25 20 -20   0 0 000
-place cut_plank_2   -08.75 20 -20   0 0 000
-place cut_plank_3   -06.25 20 -20   0 0 000
-place cut_plank_4   -03.75 20 -20   0 0 000
-place cut_plank_5   -01.25 20 -20   0 0 000
-place cut_plank_5   +01.25 20 -20   0 0 180
-place cut_plank_4   +03.75 20 -20   0 0 180
-place cut_plank_3   +06.25 20 -20   0 0 180
-place cut_plank_2   +08.75 20 -20   0 0 180
-place cut_plank_1   +11.25 20 -20   0 0 180
-place cut_plank_0   +13.75 20 -20   0 0 180
-
-place cut_plank_0   -13.75 20 +20   0 0 000
-place cut_plank_1   -11.25 20 +20   0 0 000
-place cut_plank_2   -08.75 20 +20   0 0 000
-place cut_plank_3   -06.25 20 +20   0 0 000
-place cut_plank_4   -03.75 20 +20   0 0 000
-place cut_plank_5   -01.25 20 +20   0 0 000
-place cut_plank_5   +01.25 20 +20   0 0 180
-place cut_plank_4   +03.75 20 +20   0 0 180
-place cut_plank_3   +06.25 20 +20   0 0 180
-place cut_plank_2   +08.75 20 +20   0 0 180
-place cut_plank_1   +11.25 20 +20   0 0 180
-place cut_plank_0   +13.75 20 +20   0 0 180
+var Trans3D trans   +15 10 -18.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -16.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -13.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -11.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -08.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -06.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -03.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 -01.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +01.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +03.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +06.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +08.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +11.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +13.75   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +16.25   0 0 +90;	place plank0 trans
+var Trans3D trans   +15 10 +18.75   0 0 +90;	place plank0 trans
 
 
 
-pallet Wood/Beam_8cm_200cm_8cm.polyhedra beam0
-pallet Wood/Beam_8cm_300cm_8cm.polyhedra beam1
-pallet Wood/Beam_8cm_400cm_8cm.polyhedra beam2
-pallet Wood/Beam_Diag.polyhedra          beam3
+var File cut_plank_0 Wood/Cut/Plank_24cm_000cm_to_016cm_2cm.polyhedra
+var File cut_plank_1 Wood/Cut/Plank_24cm_016cm_to_033cm_2cm.polyhedra
+var File cut_plank_2 Wood/Cut/Plank_24cm_033cm_to_050cm_2cm.polyhedra
+var File cut_plank_3 Wood/Cut/Plank_24cm_050cm_to_066cm_2cm.polyhedra
+var File cut_plank_4 Wood/Cut/Plank_24cm_066cm_to_083cm_2cm.polyhedra
+var File cut_plank_5 Wood/Cut/Plank_24cm_083cm_to_100cm_2cm.polyhedra
 
-place beam0   -14.5 10 -19.5   0 0 0
-place beam0   +14.5 10 -19.5   0 0 0
-place beam0   -14.5 10 +19.5   0 0 0
-place beam0   +14.5 10 +19.5   0 0 0
+var Trans3D trans   -13.75 20 -20   0 0 000;	place cut_plank_0 trans
+var Trans3D trans   -11.25 20 -20   0 0 000;	place cut_plank_1 trans
+var Trans3D trans   -08.75 20 -20   0 0 000;	place cut_plank_2 trans
+var Trans3D trans   -06.25 20 -20   0 0 000;	place cut_plank_3 trans
+var Trans3D trans   -03.75 20 -20   0 0 000;	place cut_plank_4 trans
+var Trans3D trans   -01.25 20 -20   0 0 000;	place cut_plank_5 trans
+var Trans3D trans   +01.25 20 -20   0 0 180;	place cut_plank_5 trans
+var Trans3D trans   +03.75 20 -20   0 0 180;	place cut_plank_4 trans
+var Trans3D trans   +06.25 20 -20   0 0 180;	place cut_plank_3 trans
+var Trans3D trans   +08.75 20 -20   0 0 180;	place cut_plank_2 trans
+var Trans3D trans   +11.25 20 -20   0 0 180;	place cut_plank_1 trans
+var Trans3D trans   +13.75 20 -20   0 0 180;	place cut_plank_0 trans
 
-place beam1    00.0 00.4 -19.5   -90 0 0
-place beam1    00.0 19.6 -19.5   +90 0 0
-place beam1    00.0 00.4 +19.5   -90 0 0
-place beam1    00.0 19.6 +19.5   +90 0 0
-
-place beam2   -14.5 00.4  00.0   0 -90 0
-place beam2   -14.5 19.6  00.0   0 +90 0
-place beam2   +14.5 00.4  00.0   0 -90 0
-place beam2   +14.5 19.6  00.0   0 +90 0
-
-place beam3   -9.0 24.75 -20.0   0 0 000
-place beam3   -9.0 24.75 -10.0   0 0 000
-place beam3   -9.0 24.75  00.0   0 0 000
-place beam3   -9.0 24.75 +10.0   0 0 000
-place beam3   -9.0 24.75 +20.0   0 0 000
-
-place beam3   +9.0 24.75 -20.0   0 0 180
-place beam3   +9.0 24.75 -10.0   0 0 180
-place beam3   +9.0 24.75  00.0   0 0 180
-place beam3   +9.0 24.75 +10.0   0 0 180
-place beam3   +9.0 24.75 +20.0   0 0 180
-
-place beam2   -13.5 21.5  00.0   0 90 0
-place beam2   -09.0 24.5  00.0   0 90 0
-place beam2   -04.5 27.5  00.0   0 90 0
-place beam2    00.0 30.5  00.0   0 90 0
-place beam2   +04.5 27.5  00.0   0 90 0
-place beam2   +09.0 24.5  00.0   0 90 0
-place beam2   +13.5 21.5  00.0   0 90 0
+var Trans3D trans   -13.75 20 +20   0 0 000;	place cut_plank_0 trans
+var Trans3D trans   -11.25 20 +20   0 0 000;	place cut_plank_1 trans
+var Trans3D trans   -08.75 20 +20   0 0 000;	place cut_plank_2 trans
+var Trans3D trans   -06.25 20 +20   0 0 000;	place cut_plank_3 trans
+var Trans3D trans   -03.75 20 +20   0 0 000;	place cut_plank_4 trans
+var Trans3D trans   -01.25 20 +20   0 0 000;	place cut_plank_5 trans
+var Trans3D trans   +01.25 20 +20   0 0 180;	place cut_plank_5 trans
+var Trans3D trans   +03.75 20 +20   0 0 180;	place cut_plank_4 trans
+var Trans3D trans   +06.25 20 +20   0 0 180;	place cut_plank_3 trans
+var Trans3D trans   +08.75 20 +20   0 0 180;	place cut_plank_2 trans
+var Trans3D trans   +11.25 20 +20   0 0 180;	place cut_plank_1 trans
+var Trans3D trans   +13.75 20 +20   0 0 180;	place cut_plank_0 trans
 
 
 
-#place haus   -000 0 0   0 0 0
+var File beam0 Wood/Beam_8cm_200cm_8cm.polyhedra
+var File beam1 Wood/Beam_8cm_300cm_8cm.polyhedra
+var File beam2 Wood/Beam_8cm_400cm_8cm.polyhedra
+var File beam3 Wood/Beam_Diag.polyhedra
+
+var Trans3D trans   -14.5 10.0 -19.5   0 0 0;		place beam0 trans
+var Trans3D trans   +14.5 10.0 -19.5   0 0 0;		place beam0 trans
+var Trans3D trans   -14.5 10.0 +19.5   0 0 0;		place beam0 trans
+var Trans3D trans   +14.5 10.0 +19.5   0 0 0;		place beam0 trans
+
+var Trans3D trans    00.0 00.4 -19.5   -90 0 0;		place beam1 trans
+var Trans3D trans    00.0 19.6 -19.5   +90 0 0;		place beam1 trans
+var Trans3D trans    00.0 00.4 +19.5   -90 0 0;		place beam1 trans
+var Trans3D trans    00.0 19.6 +19.5   +90 0 0;		place beam1 trans
+
+var Trans3D trans   -14.5 00.4  00.0   0 -90 0;		place beam2 trans
+var Trans3D trans   -14.5 19.6  00.0   0 +90 0;		place beam2 trans
+var Trans3D trans   +14.5 00.4  00.0   0 -90 0;		place beam2 trans
+var Trans3D trans   +14.5 19.6  00.0   0 +90 0;		place beam2 trans
+
+var Trans3D trans   -9.0 24.75 -20.0   0 0 000;		place beam3 trans
+var Trans3D trans   -9.0 24.75 -10.0   0 0 000;		place beam3 trans
+var Trans3D trans   -9.0 24.75  00.0   0 0 000;		place beam3 trans
+var Trans3D trans   -9.0 24.75 +10.0   0 0 000;		place beam3 trans
+var Trans3D trans   -9.0 24.75 +20.0   0 0 000;		place beam3 trans
+
+var Trans3D trans   +9.0 24.75 -20.0   0 0 180;		place beam3 trans
+var Trans3D trans   +9.0 24.75 -10.0   0 0 180;		place beam3 trans
+var Trans3D trans   +9.0 24.75  00.0   0 0 180;		place beam3 trans
+var Trans3D trans   +9.0 24.75 +10.0   0 0 180;		place beam3 trans
+var Trans3D trans   +9.0 24.75 +20.0   0 0 180;		place beam3 trans
+
+var Trans3D trans   -13.5 21.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans   -09.0 24.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans   -04.5 27.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans    00.0 30.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans   +04.5 27.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans   +09.0 24.5  00.0   0 90 0;		place beam2 trans
+var Trans3D trans   +13.5 21.5  00.0   0 90 0;		place beam2 trans
+
+
+
+#var Trans3D trans   0 0 0   0 0 0;		place haus trans

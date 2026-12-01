@@ -15,19 +15,22 @@ FILES := \
 	NewPolyHedra/UserInterface/Special.cpp \
 	NewPolyHedra/UserInterface/Init.cpp \
 \
+	SceneObject/General/DisplayMode.cpp \
+	SceneObject/General/Collection.cpp \
+	SceneObject/General/Manager.cpp \
+	\
 	SceneObject/.cpp \
-	SceneObject/DisplayMode.cpp \
-	SceneObject/Collection.cpp \
-	SceneObject/Manager.cpp \
+	SceneObject/Folder.cpp \
 	\
 	SceneObject/PolyHedraObject.cpp \
 	SceneObject/LightAmbient.cpp \
 	SceneObject/LightDirection.cpp \
 	SceneObject/LightPoint.cpp \
 	SceneObject/LightSpot.cpp \
+	\
 	SceneObject/UI/SceneObject.cpp \
 	\
-	SceneObject/Parsing.cpp \
+	SceneObject/General/Parsing.cpp \
 \
 	Change3D/General/Base.cpp \
 	Change3D/General/Collection.cpp \

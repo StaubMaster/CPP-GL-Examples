@@ -1,4 +1,6 @@
-#include "SceneObject/DisplayMode.hpp"
+#include "SceneObject/General/DisplayMode.hpp"
+
+
 
 void SceneObject_DisplayMode::IndicatorsCycle()
 {
