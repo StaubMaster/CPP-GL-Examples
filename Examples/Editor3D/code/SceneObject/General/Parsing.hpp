@@ -32,17 +32,23 @@ namespace NewPolyHedra { struct Pallet; };
 		Color (also Background Color)
 */
 
+/* Hierarchy
+	"place" places the active Arrangement
+	when creating a new Arrangement
+		that one becomes the active Arrangement
+		it is made a Child of the last active Arrangement
+	command to indicate the Arrangement is done
+		will make the active Arrangement the parent
+		error if there is no parent
+*/
+
 # include "PolyHedra/Arrangement.hpp"
 
 struct SceneParsingData : public TextCommand::Loop
 {
 	SceneObject_Manager &	Manager;
-
-	Light3DContext &	Context;
-
-	PolyHedraArrangement	Arrangement;
-
-	PolyHedraArrangement	Arrangement;
+	PolyHedraArrangement *	Arrangement = nullptr;
+	Light3DContext &		Context;
 
 
 
@@ -64,7 +70,9 @@ struct SceneParsingData : public TextCommand::Loop
 
 
 
-	void	Parse_Place(const TextCommand::Args & cmd_args);
+	void	Parse_Arrange_New(const TextCommand::Args & cmd_args);
+	void	Parse_Arrange_Put(const TextCommand::Args & cmd_args);
+	void	Parse_Arrange_Done(const TextCommand::Args & cmd_args);
 
 	void	Parse_LightAmbient(const TextCommand::Args & cmd_args);
 	void	Parse_LightDirectionD(const TextCommand::Args & cmd_args);

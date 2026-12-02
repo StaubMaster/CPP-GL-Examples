@@ -22,8 +22,6 @@ struct SceneObject_Manager
 
 	void	SelectedRemove();
 
-	void	SelectedRemove();
-
 	void	Update();
 	void	Display();
 

@@ -53,7 +53,7 @@ void SceneObject_LightDirection::Display(const SceneObject_DisplayMode & mode)
 
 
 
-RayHitF3Type<SceneObject*> SceneObject_LightDirection::FindHit(const RayF3 & ray) const
+RayHitF3Type<SceneObject *> SceneObject_LightDirection::FindHit(const RayF3 & ray) const
 {
-	return RayHitObject(ray, *DisplayObject, Data);
+	return RayHitF3Type<SceneObject *>(RayHitObject(ray, *DisplayObject, Data), nullptr);
 }

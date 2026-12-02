@@ -27,7 +27,7 @@ struct SceneObject_Folder : public SceneObject
 
 	void	Display(const SceneObject_DisplayMode & mode) override;
 
-	RayHitF3Type<SceneObject*>	FindHit(const RayF3 & ray) const override;
+	RayHitF3Type<SceneObject *>	FindHit(const RayF3 & ray) const override;
 };
 
 #endif

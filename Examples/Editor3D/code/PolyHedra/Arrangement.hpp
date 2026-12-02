@@ -7,7 +7,10 @@
 
 struct PolyHedraArrangement
 {
-	Container::Binary<PolyHedraPlacement>	Objects;
+	PolyHedraArrangement *						Parent = nullptr;
+	Container::Binary<PolyHedraArrangement *>	Children;
+
+	Container::Binary<PolyHedraPlacement>		Placements;
 };
 
 #endif

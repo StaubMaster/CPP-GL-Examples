@@ -19,7 +19,7 @@ struct SceneObject_Collection
 	void	Update();
 	void	Display(const SceneObject_DisplayMode & mode);
 
-	RayHitF3Type<SceneObject*>	FindHit(const RayF3 & ray) const;
+	RayHitF3Type<SceneObject *>		FindHit(const RayF3 & ray) const;
 };
 
 #endif

@@ -13,7 +13,7 @@ void SceneObject_Manager::Clear()
 
 void SceneObject_Manager::HoveringFind(const RayF3 & ray)
 {
-	Hovering = Collection.FindHit(ray);
+	Hovering = Collection.FindHit(ray).Data;
 }
 void SceneObject_Manager::HoveringNone()
 {
@@ -30,6 +30,10 @@ void SceneObject_Manager::SelectedRemove()
 	Selected = nullptr;
 }
 
+void SceneObject_Manager::Update()
+{
+	Collection.Update();
+}
 void SceneObject_Manager::Display()
 {
 	DisplayMode.Selected = Selected;

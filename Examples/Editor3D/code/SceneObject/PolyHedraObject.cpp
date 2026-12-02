@@ -24,8 +24,7 @@ void SceneObject_PolyHedraObject::SetTrans(const Trans3D & trans)
 
 
 
-void SceneObject_PolyHedraObject::Update()
-{ }
+void SceneObject_PolyHedraObject::Update() { }
 
 
 
@@ -60,7 +59,7 @@ void SceneObject_PolyHedraObject::Display(const SceneObject_DisplayMode & mode)
 
 
 
-RayHitF3Type<SceneObject*> SceneObject_PolyHedraObject::FindHit(const RayF3 & ray) const
+RayHitF3Type<SceneObject *> SceneObject_PolyHedraObject::FindHit(const RayF3 & ray) const
 {
 	return RayHitF3Type<SceneObject*>(RayHitObject(ray, Data), nullptr);
 }

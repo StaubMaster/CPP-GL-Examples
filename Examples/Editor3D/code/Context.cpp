@@ -237,27 +237,78 @@ void Light3DContext::SceneClear()
 	InitLights();
 }
 
+#include "PolyHedra/Arrangement.hpp"
+__attribute__((unused)) static void Arrangement_Display(const PolyHedraArrangement & arrangement, std::string padding)
+{
+	std::cout << padding << "[\n";
+	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
+	{
+		const PolyHedraPlacement & placement = arrangement.Placements[i];
+		std::cout << padding << "  " << placement.File << " : " << placement.Trans << '\n';
+	}
+	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
+	{
+		Arrangement_Display(*arrangement.Children[i], padding + "  ");
+	}
+	std::cout << padding << "]\n";
+}
+__attribute__((unused)) static void Arrangement_ToSceneObjects(
+	const PolyHedraArrangement & arrangement,
+	PolyHedraManager & polyhedra_manager,
+	NewPolyHedra::PalletManager & pallet_manager,
+	NewPolyHedra::Basic3D::Manager & new_polyhedra_manager,
+	SceneObject_Collection & collection
+)
+{
+	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
+	{
+		const PolyHedraPlacement & placement = arrangement.Placements[i];
+		PolyHedra * polyhedra = polyhedra_manager.Take_Data(placement.File);
+		if (polyhedra != nullptr)
+		{
+			NewPolyHedra::Pallet & pallet = pallet_manager.Take(*polyhedra);
+			NewPolyHedra::Basic3D::DisplayObject & display_obj = new_polyhedra_manager.TakeDisplayObject(pallet);
+			SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
+			collection.Objects.Insert(obj);
+		}
+	}
+	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
+	{
+		Arrangement_ToSceneObjects(*arrangement.Children[i], polyhedra_manager, pallet_manager, new_polyhedra_manager, collection);
+	}
+}
+
 #include "SceneObject/General/Parsing.hpp"
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 void Light3DContext::SceneLoad(FileInfo file)
 {
+	PolyHedraArrangement arrangement;
+
 	SceneParsingData parser(SceneObject_Manager, *this);
+	parser.Arrangement = &arrangement;
 	parser.ParseFile(file);
-	for (unsigned int i = 0; i < parser.Arrangement.Objects.Count(); i++)
+
+	std::cout << "PolyHedraArrangement\n";
+	Arrangement_Display(arrangement, "");
+	Arrangement_ToSceneObjects(arrangement, PolyHedraManager, NewPolyHedraPalletManager, NewPolyHedraManagerBasic, SceneObject_Manager.Collection);
+
+	/*for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
 	{
-		PolyHedraPlacement & placement = parser.Arrangement.Objects[i];
+		PolyHedraPlacement & placement = arrangement.Placements[i];
 		PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
 		if (polyhedra != nullptr)
 		{
 			NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
-			SceneObject_Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(pallet), placement.Trans));
+			NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
+			SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
+			SceneObject_Manager.Collection.Objects.Insert(obj);
 		}
-	}
+	}*/
+
 }
 void Light3DContext::SceneSave(FileInfo file)
 {
 	std::stringstream ss;
-
 	file.SaveText(ss.str());
 }
 

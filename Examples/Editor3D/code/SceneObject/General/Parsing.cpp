@@ -103,7 +103,9 @@ SceneParsingData::SceneParsingData(SceneObject_Manager & manager, Light3DContext
 {
 	Commands.Insert(new TextCommand::FuncNormal("var",				this, &SceneParsingData::Change_Variable));
 
-	Commands.Insert(new TextCommand::FuncNormal("place",			this, &SceneParsingData::Parse_Place));
+	Commands.Insert(new TextCommand::FuncNormal("arrange_new",		this, &SceneParsingData::Parse_Arrange_New));
+	Commands.Insert(new TextCommand::FuncNormal("arrange_put",		this, &SceneParsingData::Parse_Arrange_Put));
+	Commands.Insert(new TextCommand::FuncNormal("arrange_done",		this, &SceneParsingData::Parse_Arrange_Done));
 
 	Commands.Insert(new TextCommand::FuncNormal("LightAmbient",		this, &SceneParsingData::Parse_LightAmbient));
 	Commands.Insert(new TextCommand::FuncNormal("LightDirectionD",	this, &SceneParsingData::Parse_LightDirectionD));
@@ -111,33 +113,36 @@ SceneParsingData::SceneParsingData(SceneObject_Manager & manager, Light3DContext
 	Commands.Insert(new TextCommand::FuncNormal("LightSpotT",		this, &SceneParsingData::Parse_LightSpotT));
 }
 
-void SceneParsingData::Parse_Place(const TextCommand::Args & cmd_args)
+void SceneParsingData::Parse_Arrange_New(const TextCommand::Args & cmd_args)
 {
-//	if (!(cmd_args.Count() == 7)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 7"); }
+	if (!(cmd_args.Count() == 0)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 0"); }
+
+	PolyHedraArrangement * arrangement = new PolyHedraArrangement();
+	arrangement -> Parent = Arrangement;
+	Arrangement -> Children.Insert(arrangement);
+
+	Arrangement = arrangement;
+}
+void SceneParsingData::Parse_Arrange_Put(const TextCommand::Args & cmd_args)
+{
 	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
+
+	if (Arrangement == nullptr) { throw TextCommand::Exception::CommandInvalid(cmd_args, "missing Arrangement"); }
 
 	PolyHedraPlacement placement;
 	placement.File = ToVariable<FileInfo>(cmd_args, 0);
 	placement.Trans = ToVariable<Trans3D>(cmd_args, 1);
-	Arrangement.Objects.Insert(placement);
 
-//	NewPolyHedra::Pallet * pallet;
-//	Variables.Get(cmd_args.ToString(0), pallet);
-//
-//	Trans3D trans(
-//		VectorF3(
-//			ToFloat(cmd_args, 1),
-//			ToFloat(cmd_args, 2),
-//			ToFloat(cmd_args, 3)
-//		),
-//		EulerAngle3D::Degrees(
-//			ToFloat(cmd_args, 4),
-//			ToFloat(cmd_args, 5),
-//			ToFloat(cmd_args, 6)
-//		)
-//	);
-//
-//	Manager.Collection.Objects.Insert(new SceneObject_PolyHedraObject(&NewPolyHedra::Basic3D::Manager::Current().TakeDisplayObject(*pallet), trans));
+	Arrangement -> Placements.Insert(placement);
+}
+void SceneParsingData::Parse_Arrange_Done(const TextCommand::Args & cmd_args)
+{
+	if (!(cmd_args.Count() == 0)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 0"); }
+
+	if (Arrangement == nullptr) { throw TextCommand::Exception::CommandInvalid(cmd_args, "missing Arrangement"); }
+	if (Arrangement -> Parent == nullptr) { throw TextCommand::Exception::CommandInvalid(cmd_args, "Arrangement has no Parent"); }
+
+	Arrangement = Arrangement -> Parent;
 }
 
 void SceneParsingData::Parse_LightAmbient(const TextCommand::Args & cmd_args)
