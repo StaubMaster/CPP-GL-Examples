@@ -49,6 +49,14 @@ struct EulerAngle3D : public Base
 
 
 	private:
+	::EulerAngle3D	Value;
+	public:
+	const ::EulerAngle3D &	Get() const;
+	void					Set(const ::EulerAngle3D & val);
+
+
+
+	private:
 	enum class EType
 	{
 		None,
@@ -62,32 +70,27 @@ struct EulerAngle3D : public Base
 	};
 	EType	Type = EType::None;
 
-	private:
-	::EulerAngle3D		Offset;
-
-	private:
-	void	Make(EType type, ::EulerAngle3D offset);
-
-	public:
-	void	MakeNone() override;
-	void	MakeOther() override;
-
 	public:
 	bool	IsNone() const override;
 	bool	IsHovering() const override;
 	bool	IsSelected() const override;
+
+	private:
+	::EulerAngle3D		Offset;
+
+	private:
+	void	MakeType(EType type, ::EulerAngle3D offset);
+
+	public:
+	void	MakeNone() override;
+	void	MakeOther() override;
+	void	MakeDone() override;
 
 	public:
 	void	MakeL() override;
 	void	MakeR() override;
 
 
-
-	private:
-	::EulerAngle3D	Value;
-	public:
-	const ::EulerAngle3D &	Get() const;
-	void					Set(const ::EulerAngle3D & val);
 
 	private:
 	::EulerAngle3D	CalculatePlaneX(const RayF3 & ray) const;
@@ -97,7 +100,7 @@ struct EulerAngle3D : public Base
 	::EulerAngle3D	Calculate(const RayF3 & ray) const;
 
 	public:
-	void	ChangeValue(const RayF3 & ray) override;
+	void	Update(const RayF3 & ray) override;
 };
 };
 

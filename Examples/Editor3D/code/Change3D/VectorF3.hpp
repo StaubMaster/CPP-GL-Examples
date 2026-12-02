@@ -44,9 +44,22 @@ struct VectorF3 : public Base
 
 
 	private:
+	::VectorF3	Origin;
+
+	public:
+	const ::VectorF3 &	Get() const;
+	void				Set(const ::VectorF3 & val);
+
+	public:
+	VectorF3 &	operator=(const ::VectorF3 & val);
+	operator	::VectorF3() const;
+
+
+
+	private:
 	enum class EType
 	{
-		// Intangible
+		//Invisible
 		None, // none gray
 		Other, // all gray
 		Hovering_MoveAxisX,
@@ -61,24 +74,38 @@ struct VectorF3 : public Base
 	};
 	EType	Type = EType::None;
 
-	private:
-	::VectorF3		Offset;
-
-	private:
-	void	Make(EType type, ::VectorF3 offset);
-
-	public:
-	void	MakeNone() override;
-	void	MakeOther() override;
-
 	public:
 	bool	IsNone() const override;
 	bool	IsHovering() const override;
 	bool	IsSelected() const override;
 
+	private:
+	::VectorF3		Offset;
+
+	private:
+	void	MakeType(EType type);
+
+	public:
+	void	MakeNone() override;
+	void	MakeOther() override;
+	void	MakeDone() override;
+
 	public:
 	void	MakeL() override;
 	void	MakeR() override;
+
+
+
+	private:
+	::VectorF3	CalculateAxis(const RayF3 & ray, const ::VectorF3 & axis) const;
+	::VectorF3	CalculatePlane(const RayF3 & ray, const ::VectorF3 & axis) const;
+	private:
+	::VectorF3	Calculate(const RayF3 & ray) const;
+
+	private:
+	::VectorF3	Change;
+	public:
+	void	Update(const RayF3 & ray) override;
 
 
 
@@ -87,24 +114,6 @@ struct VectorF3 : public Base
 	VectorF3() = default;
 	VectorF3(const VectorF3 & other) = delete;
 	VectorF3 & operator=(const VectorF3 & other) = delete;
-
-
-
-	private:
-	::VectorF3	Value;
-	public:
-	const ::VectorF3 &	Get() const;
-	void				Set(const ::VectorF3 & val);
-	// make operator= and const as synonyms for these ?
-
-	private:
-	::VectorF3	CalculateAxis(const RayF3 & ray, const ::VectorF3 & axis) const;
-	::VectorF3	CalculatePlane(const RayF3 & ray, const ::VectorF3 & axis) const;
-	private:
-	::VectorF3	Calculate(const RayF3 & ray) const;
-
-	public:
-	void	ChangeValue(const RayF3 & ray) override;
 };
 };
 

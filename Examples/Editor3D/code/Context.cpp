@@ -116,8 +116,6 @@ void Light3DContext::InitLights()
 
 
 
-// when selecting a new Object, the Indicators are at the old Position for 1 Frame
-// also then first selecting, they are all black
 void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
 {
 	if (obj != nullptr)
@@ -131,55 +129,6 @@ void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
 		UserChange.IndicatorsHide();
 	}
 }
-/*void Light3DContext::UserChange_SyncronizeObject(SceneObject * obj)
-{
-	if (obj != nullptr)
-	{
-		obj -> SetTrans(UserChange.Get());
-	}
-}*/
-/*void Light3DContext::UserChange_Update(Change3D::Trans3D & user_change) const
-{
-	if (IsHoveringControl())
-	{
-		if (!user_change.IsSelected())
-		{
-			user_change.MakeNone();
-		}
-	}
-	else
-	{
-		if (!user_change.IsSelected()) // check this inside UserChange ?
-		{
-			user_change.IndicatorsFind(ViewRay);
-		}
-	}
-
-	// Hover Objects here
-
-	if (user_change.IsHovering())
-	{
-		if (window[MouseButtons::MouseL].IsPress()) { user_change.MakeL(); }
-		if (window[MouseButtons::MouseR].IsPress()) { user_change.MakeR(); }
-	}
-	if (user_change.IsSelected())
-	{
-		// check for IsL and IsR ?
-		if (window[MouseButtons::MouseL].IsRelease()) { user_change.MakeNone(); }
-		if (window[MouseButtons::MouseR].IsRelease()) { user_change.MakeNone(); }
-	}
-
-	// Select Objects here
-
-	if (!IsHoveringControl())
-	{
-		if (user_change.IsSelected()) // check this inside UserChange ?
-		{
-			user_change.ChangeValue(ViewRay);
-			// update Object Trans
-		}
-	}
-}*/
 
 
 
@@ -224,6 +173,50 @@ void Light3DContext::PolyHedraPalletUpdate()
 
 
 
+#include "PolyHedra/Placement.hpp"
+#include "PolyHedra/Arrangement.hpp"
+
+__attribute__((unused)) static void Placement_ToStringStream(const PolyHedraPlacement & placement, std::string padding)
+{
+	std::cout << padding << "{ " << placement.File << " : " << placement.Trans << " }" << '\n';
+}
+__attribute__((unused)) static void Arrangement_ToStringStream(const PolyHedraArrangement & arrangement, std::string padding)
+{
+	std::cout << padding << "[\n";
+	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
+	{
+		Placement_ToStringStream(arrangement.Placements[i], padding + "  ");
+	}
+	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
+	{
+		Arrangement_ToStringStream(*arrangement.Children[i], padding + "  ");
+	}
+	std::cout << padding << "]\n";
+}
+
+void Light3DContext::Placement_ToSceneObjects(const PolyHedraPlacement & placement)
+{
+	PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
+	if (polyhedra == nullptr) { return; }
+	NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
+	NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
+	SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
+	SceneObject_Manager.Collection.Objects.Insert(obj);
+}
+void Light3DContext::Arrangement_ToSceneObjects(const PolyHedraArrangement & arrangement)
+{
+	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
+	{
+		Placement_ToSceneObjects(arrangement.Placements[i]);
+	}
+	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
+	{
+		Arrangement_ToSceneObjects(*arrangement.Children[i]);
+	}
+}
+
+
+
 void Light3DContext::SceneClear()
 {
 	SceneObject_Manager.Clear();
@@ -237,47 +230,6 @@ void Light3DContext::SceneClear()
 	InitLights();
 }
 
-#include "PolyHedra/Arrangement.hpp"
-__attribute__((unused)) static void Arrangement_Display(const PolyHedraArrangement & arrangement, std::string padding)
-{
-	std::cout << padding << "[\n";
-	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
-	{
-		const PolyHedraPlacement & placement = arrangement.Placements[i];
-		std::cout << padding << "  " << placement.File << " : " << placement.Trans << '\n';
-	}
-	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
-	{
-		Arrangement_Display(*arrangement.Children[i], padding + "  ");
-	}
-	std::cout << padding << "]\n";
-}
-__attribute__((unused)) static void Arrangement_ToSceneObjects(
-	const PolyHedraArrangement & arrangement,
-	PolyHedraManager & polyhedra_manager,
-	NewPolyHedra::PalletManager & pallet_manager,
-	NewPolyHedra::Basic3D::Manager & new_polyhedra_manager,
-	SceneObject_Collection & collection
-)
-{
-	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
-	{
-		const PolyHedraPlacement & placement = arrangement.Placements[i];
-		PolyHedra * polyhedra = polyhedra_manager.Take_Data(placement.File);
-		if (polyhedra != nullptr)
-		{
-			NewPolyHedra::Pallet & pallet = pallet_manager.Take(*polyhedra);
-			NewPolyHedra::Basic3D::DisplayObject & display_obj = new_polyhedra_manager.TakeDisplayObject(pallet);
-			SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
-			collection.Objects.Insert(obj);
-		}
-	}
-	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
-	{
-		Arrangement_ToSceneObjects(*arrangement.Children[i], polyhedra_manager, pallet_manager, new_polyhedra_manager, collection);
-	}
-}
-
 #include "SceneObject/General/Parsing.hpp"
 #include "FileParsing/TextCommand/ArgsStream.hpp"
 void Light3DContext::SceneLoad(FileInfo file)
@@ -289,22 +241,8 @@ void Light3DContext::SceneLoad(FileInfo file)
 	parser.ParseFile(file);
 
 	std::cout << "PolyHedraArrangement\n";
-	Arrangement_Display(arrangement, "");
-	Arrangement_ToSceneObjects(arrangement, PolyHedraManager, NewPolyHedraPalletManager, NewPolyHedraManagerBasic, SceneObject_Manager.Collection);
-
-	/*for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
-	{
-		PolyHedraPlacement & placement = arrangement.Placements[i];
-		PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
-		if (polyhedra != nullptr)
-		{
-			NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
-			NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
-			SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
-			SceneObject_Manager.Collection.Objects.Insert(obj);
-		}
-	}*/
-
+	Arrangement_ToStringStream(arrangement, "");
+	Arrangement_ToSceneObjects(arrangement);
 }
 void Light3DContext::SceneSave(FileInfo file)
 {
@@ -690,40 +628,15 @@ start change
 
 void Light3DContext::ViewFunc()
 {
-	VectorF2 pos;
-	if (!window.MouseManager.CursorModeIsLocked())
 	{
-		pos = window.Size.Convert(window.MouseManager.CursorPosition());
+		VectorF2 pos;
+		if (!window.MouseManager.CursorModeIsLocked())
+		{
+			pos = window.Size.Convert(window.MouseManager.CursorPosition());
+		}
+		ViewRay = RayF3(View.Trans.Position, View.Trans.Rotation.forward(VectorF3(pos.X, pos.Y, 1)));
+		// FOV is currently fixed at 90, but would also effact the ViewRay
 	}
-	ViewRay = RayF3(View.Trans.Position, View.Trans.Rotation.forward(VectorF3(pos.X, pos.Y, 1)));
-
-
-
-	//UserChange_Update(UserChange); // should this be done after the other stuff ?
-	// if click happens, then it should be absorbed by UserChange first, before selection change
-	// if the selected Object changes, then UserChange should be updated after
-	// if UserChange updates, then the selected Object should be updated after
-
-	/*
-		move
-			find which Indicators hovering
-			if none were found
-				find Object hovering
-
-		click
-			if Indicators hovering
-				select Indicator
-			else
-				if Object hovering
-					select Object
-
-		move
-			if Indicator selected
-				ChangeValue
-				change Object
-
-		update Indicators
-	*/
 
 
 
@@ -759,17 +672,26 @@ void Light3DContext::ViewFunc()
 
 	if (!IsHoveringControl())
 	{
-		if (UserChange.IsHovering())
+		//if (UserChange.IsHovering())
 		{
 			if (window[MouseButtons::MouseL].IsPress()) { UserChange.MakeL(); }
 			if (window[MouseButtons::MouseR].IsPress()) { UserChange.MakeR(); }
 		}
-		if (UserChange.IsSelected())
+	}
+	if (UserChange.IsSelected())
+	{
+		if (window[Keys::Escape] == State::Press)
 		{
-			// check for IsL and IsR ?
-			if (window[MouseButtons::MouseL].IsRelease()) { UserChange.MakeNone(); }
-			if (window[MouseButtons::MouseR].IsRelease()) { UserChange.MakeNone(); }
+			UserChange.MakeNone();
+			if (SceneObject_Manager.Selected != nullptr) // UserChange should never be active without a selected Object
+			{
+				SceneObject_Manager.Selected -> SetTrans(UserChange.Get());
+				UISceneObject.Syncronize();
+			}
 		}
+		// check for IsL and IsR ?
+		if (window[MouseButtons::MouseL].IsRelease()) { UserChange.MakeDone(); }
+		if (window[MouseButtons::MouseR].IsRelease()) { UserChange.MakeDone(); }
 	}
 
 	if (!IsHoveringControl() && UserChange.IsNone())
@@ -790,7 +712,7 @@ void Light3DContext::ViewFunc()
 	{
 		if (UserChange.IsSelected()) // check this inside UserChange ?
 		{
-			UserChange.ChangeValue(ViewRay);
+			UserChange.Update(ViewRay);
 			if (SceneObject_Manager.Selected != nullptr) // UserChange should never be active without a selected Object
 			{
 				SceneObject_Manager.Selected -> SetTrans(UserChange.Get());

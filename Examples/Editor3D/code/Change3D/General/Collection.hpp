@@ -25,16 +25,10 @@ struct Collection : public Base
 	public:
 	void	IndicatorsUpdate(const View3D & view, const DisplaySize & display_size) override;
 
-	private:
-	Base *		Hovering = nullptr;
 	public:
 	RayHitF3	IndicatorsFind(const RayF3 & ray) override;
 
 
-
-	public:
-	void	MakeNone() override;
-	void	MakeOther() override;
 
 	public:
 	bool	IsNone() const override;
@@ -42,24 +36,33 @@ struct Collection : public Base
 	bool	IsSelected() const override;
 
 	public:
+	void	MakeNone() override;
+	void	MakeOther() override;
+	void	MakeDone() override;
+
+	public:
 	void	MakeL() override;
 	void	MakeR() override;
 
 
 
+	public:
+	void	Update(const RayF3 & ray) override;
+
+
+
 	protected:
 	Container::Binary<Base *>	Changes;
+	private:
+	Base *		Hovering = nullptr;
+
+
 
 	public:
 	~Collection() = default;
-	Collection();
+	Collection() = default;
 	Collection(const Collection & other) = delete;
 	Collection & operator=(const Collection & other) = delete;
-
-
-
-	public:
-	void	ChangeValue(const RayF3 & ray) override;
 };
 };
 

@@ -119,22 +119,6 @@ RayHitF3 Change3D::EulerAngle3D::IndicatorsFind(const RayF3 & ray)
 
 
 
-void Change3D::EulerAngle3D::Make(EType type, ::EulerAngle3D offset)
-{
-	Type = type;
-	Offset = offset;
-	IndicatorsUpdateColor();
-}
-
-void Change3D::EulerAngle3D::MakeNone()
-{
-	Make(EType::None, ::EulerAngle3D());
-}
-void Change3D::EulerAngle3D::MakeOther()
-{
-	Make(EType::Other, ::EulerAngle3D());
-}
-
 bool Change3D::EulerAngle3D::IsNone() const
 {
 	switch (Type)
@@ -165,27 +149,49 @@ bool Change3D::EulerAngle3D::IsSelected() const
 	}
 }
 
+void Change3D::EulerAngle3D::MakeType(EType type, ::EulerAngle3D offset)
+{
+	Type = type;
+	Offset = offset;
+	IndicatorsUpdateColor();
+}
+
+void Change3D::EulerAngle3D::MakeNone()
+{
+	MakeType(EType::None, ::EulerAngle3D());
+}
+void Change3D::EulerAngle3D::MakeOther()
+{
+	MakeType(EType::Other, ::EulerAngle3D());
+}
+void Change3D::EulerAngle3D::MakeDone()
+{
+	MakeType(EType::None, ::EulerAngle3D());
+}
+
 void Change3D::EulerAngle3D::MakeL()
 {
+	EType type = EType::None;
 	switch (Type)
 	{
-		case EType::Hovering_SpinRingX: Type = EType::Selected_SpinX; break;
-		case EType::Hovering_SpinRingY: Type = EType::Selected_SpinY; break;
-		case EType::Hovering_SpinRingZ: Type = EType::Selected_SpinZ; break;
-		default: Type = EType::None; break;
+		case EType::Hovering_SpinRingX: type = EType::Selected_SpinX; break;
+		case EType::Hovering_SpinRingY: type = EType::Selected_SpinY; break;
+		case EType::Hovering_SpinRingZ: type = EType::Selected_SpinZ; break;
+		default: type = EType::None; break;
 	}
-	Offset = Value - Offset;
+	MakeType(type, Value - Offset);
 }
 void Change3D::EulerAngle3D::MakeR()
 {
+	EType type = EType::None;
 	switch (Type)
 	{
-		case EType::Hovering_SpinRingX: Type = EType::Selected_SpinX; break;
-		case EType::Hovering_SpinRingY: Type = EType::Selected_SpinY; break;
-		case EType::Hovering_SpinRingZ: Type = EType::Selected_SpinZ; break;
-		default: Type = EType::None; break;
+		case EType::Hovering_SpinRingX: type = EType::Selected_SpinX; break;
+		case EType::Hovering_SpinRingY: type = EType::Selected_SpinY; break;
+		case EType::Hovering_SpinRingZ: type = EType::Selected_SpinZ; break;
+		default: type = EType::None; break;
 	}
-	Offset = Value - Offset;
+	MakeType(type, Value - Offset);
 }
 
 
@@ -252,7 +258,7 @@ void Change3D::EulerAngle3D::Set(const ::EulerAngle3D & val)
 	}
 }
 
-void Change3D::EulerAngle3D::ChangeValue(const RayF3 & ray)
+void Change3D::EulerAngle3D::Update(const RayF3 & ray)
 {
 	Value = Calculate(ray);
 	Value = Value.round(Angle::Degrees(15));

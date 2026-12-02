@@ -22,7 +22,7 @@ struct Trans3D : public Collection
 	void		Set(const ::Trans3D & val);
 
 	public:
-	void	ChangeValue(const RayF3 & ray) override;
+	void	Update(const RayF3 & ray) override;
 };
 };
 

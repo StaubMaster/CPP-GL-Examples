@@ -35,13 +35,14 @@ struct Base
 
 
 	public:
-	virtual void	MakeNone() = 0;
-	virtual void	MakeOther() = 0;
-
-	public:
 	virtual bool	IsNone() const = 0;
 	virtual bool	IsHovering() const = 0;
 	virtual bool	IsSelected() const = 0;
+
+	public:
+	virtual void	MakeNone() = 0;
+	virtual void	MakeOther() = 0;
+	virtual void	MakeDone() = 0;
 
 	public:
 	virtual void	MakeL() = 0;
@@ -50,19 +51,16 @@ struct Base
 
 
 	public:
+	// combine with IndicatorsFind()
+	virtual void	Update(const RayF3 & ray) = 0;
+
+
+
+	public:
 	~Base() = default;
 	Base() = default;
 	Base(const Base & other) = delete;
 	Base & operator=(const Base & other) = delete;
-
-
-
-	/*combine
-		IndicatorsFind()
-		ChangeValue()
-	*/
-	public:
-	virtual void	ChangeValue(const RayF3 & ray) = 0;
 };
 };
 

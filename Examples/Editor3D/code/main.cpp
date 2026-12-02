@@ -52,9 +52,7 @@ static void init_DebugFile(const char * name)
 	}
 }
 
-/*
-isolate Files that actually Exist ?
-*/
+// isolate Files that actually Exist ?
 static Container::Array<FileInfo> main_args_to_FileInfo(int argc, char * argv[])
 {
 	argc--;
@@ -89,6 +87,7 @@ int main(int argc, char * argv[])
 	try
 	{
 		Container::Array<FileInfo> files = main_args_to_FileInfo(argc, argv);
+		// arguments could be non Files
 
 		if (glfwInit() == 0)
 		{

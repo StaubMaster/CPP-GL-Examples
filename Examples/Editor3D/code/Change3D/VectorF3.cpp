@@ -60,9 +60,9 @@ void Change3D::VectorF3::IndicatorsUpdateScale(float scale)
 }
 void Change3D::VectorF3::IndicatorsUpdateTrans()
 {
-	MoveAxisX_Data.Trans.Position = Value;
-	MoveAxisY_Data.Trans.Position = Value;
-	MoveAxisZ_Data.Trans.Position = Value;
+	MoveAxisX_Data.Trans.Position = Change;
+	MoveAxisY_Data.Trans.Position = Change;
+	MoveAxisZ_Data.Trans.Position = Change;
 }
 
 #include "ValueType/View/3D.hpp"
@@ -99,7 +99,7 @@ void Change3D::VectorF3::IndicatorsUpdateTrans()
 
 void Change3D::VectorF3::IndicatorsUpdate(const View3D & view, const DisplaySize & display_size)
 {
-	float scale = (view.Trans.Position - Value).length() * 0.25f;
+	float scale = (view.Trans.Position - Change).length() * 0.25f;
 	IndicatorsUpdateScale(scale);
 
 	(void)display_size;
@@ -123,7 +123,8 @@ RayHitF3 Change3D::VectorF3::IndicatorsFind(const RayF3 & ray)
 
 	if (hit.Is())
 	{
-		Make(hit.Data, hit.Pos());
+		Offset = Origin - hit.Pos();
+		MakeType(hit.Data);
 	}
 	else
 	{
@@ -134,22 +135,6 @@ RayHitF3 Change3D::VectorF3::IndicatorsFind(const RayF3 & ray)
 }
 
 
-
-void Change3D::VectorF3::Make(EType type, ::VectorF3 offset)
-{
-	Type = type;
-	Offset = offset;
-	IndicatorsUpdateColor();
-}
-
-void Change3D::VectorF3::MakeNone()
-{
-	Make(EType::None, ::VectorF3());
-}
-void Change3D::VectorF3::MakeOther()
-{
-	Make(EType::Other, ::VectorF3());
-}
 
 bool Change3D::VectorF3::IsNone() const
 {
@@ -184,54 +169,88 @@ bool Change3D::VectorF3::IsSelected() const
 	}
 }
 
+void Change3D::VectorF3::MakeType(EType type)
+{
+	Type = type;
+	Change = Origin;
+	IndicatorsUpdateColor();
+	IndicatorsUpdateTrans();
+}
+
+void Change3D::VectorF3::MakeNone()
+{
+	Offset = ::VectorF3();
+	MakeType(EType::None);
+}
+void Change3D::VectorF3::MakeOther()
+{
+	Offset = ::VectorF3();
+	MakeType(EType::Other);
+}
+void Change3D::VectorF3::MakeDone()
+{
+	Origin = Change;
+	Offset = ::VectorF3();
+	MakeType(EType::None);
+}
+
 void Change3D::VectorF3::MakeL()
 {
 	switch (Type)
 	{
-		case EType::Hovering_MoveAxisX: Type = EType::Selected_LineX; break;
-		case EType::Hovering_MoveAxisY: Type = EType::Selected_LineY; break;
-		case EType::Hovering_MoveAxisZ: Type = EType::Selected_LineZ; break;
-		default: Type = EType::None; break;
+		case EType::Hovering_MoveAxisX: MakeType(EType::Selected_LineX); break;
+		case EType::Hovering_MoveAxisY: MakeType(EType::Selected_LineY); break;
+		case EType::Hovering_MoveAxisZ: MakeType(EType::Selected_LineZ); break;
+		default: MakeNone(); return;
 	}
-	Offset = Value - Offset;
 }
 void Change3D::VectorF3::MakeR()
 {
 	switch (Type)
 	{
-		case EType::Hovering_MoveAxisX: Type = EType::Selected_PlaneX; break;
-		case EType::Hovering_MoveAxisY: Type = EType::Selected_PlaneY; break;
-		case EType::Hovering_MoveAxisZ: Type = EType::Selected_PlaneZ; break;
-		default: Type = EType::None; break;
+		case EType::Hovering_MoveAxisX: MakeType(EType::Selected_PlaneX); break;
+		case EType::Hovering_MoveAxisY: MakeType(EType::Selected_PlaneY); break;
+		case EType::Hovering_MoveAxisZ: MakeType(EType::Selected_PlaneZ); break;
+		default: MakeNone(); return;
 	}
-	Offset = Value - Offset;
 }
 
 
 
 const ::VectorF3 & Change3D::VectorF3::Get() const
 {
-	return Value;
+	return Change;
 }
 void Change3D::VectorF3::Set(const ::VectorF3 & val)
 {
-	Value = val;
+	Origin = val;
+	Change = Origin;
 	IndicatorsUpdateTrans();
+}
+
+Change3D::VectorF3 & Change3D::VectorF3::operator=(const ::VectorF3 & val)
+{
+	Set(val);
+	return *this;
+}
+Change3D::VectorF3::operator ::VectorF3() const
+{
+	return Get();
 }
 
 ::VectorF3 Change3D::VectorF3::CalculateAxis(const RayF3 & ray, const ::VectorF3 & axis) const
 {
-	RayF3 axis_ray(Value - Offset, axis);
+	RayF3 axis_ray(Origin - Offset, axis);
 	RayHitF3 axis_hit;
 	RayHitF3 hit;
 	Interact3D::Skew(ray, hit, axis_ray, axis_hit);
-	if (hit.Interval < 0.0f) { return Value; }
+	if (hit.Interval < 0.0f) { return Origin; }
 	return (axis_hit.Pos() + Offset);
 }
 ::VectorF3 Change3D::VectorF3::CalculatePlane(const RayF3 & ray, const ::VectorF3 & axis) const
 {
-	RayHitF3 hit = Interact3D::Plane(ray, NormalPlaneF3(Value - Offset, axis));
-	if (!hit.Is()) { return Value; }
+	RayHitF3 hit = Interact3D::Plane(ray, NormalPlaneF3(Origin - Offset, axis));
+	if (!hit.Is()) { return Origin; }
 	return (hit.Pos() + Offset);
 }
 ::VectorF3 Change3D::VectorF3::Calculate(const RayF3 & ray) const
@@ -244,13 +263,13 @@ void Change3D::VectorF3::Set(const ::VectorF3 & val)
 		case EType::Selected_PlaneX: return CalculatePlane(ray, ::VectorF3(1, 0, 0));
 		case EType::Selected_PlaneY: return CalculatePlane(ray, ::VectorF3(0, 1, 0));
 		case EType::Selected_PlaneZ: return CalculatePlane(ray, ::VectorF3(0, 0, 1));
-		default: return Value;
+		default: return Origin;
 	}
 }
 
-void Change3D::VectorF3::ChangeValue(const RayF3 & ray)
+void Change3D::VectorF3::Update(const RayF3 & ray)
 {
-	Value = Calculate(ray);
-	Value = Value.round(0.1f);
+	Change = Calculate(ray);
+	Change = Change.round(0.1f);
 	IndicatorsUpdateTrans();
 }

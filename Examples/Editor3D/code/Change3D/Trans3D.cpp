@@ -16,7 +16,7 @@ Change3D::Trans3D::Trans3D()
 	: Collection()
 {
 	Changes.Insert(&Position);
-	Changes.Insert(&Rotation);
+	//Changes.Insert(&Rotation);
 }
 
 
@@ -35,8 +35,8 @@ void Change3D::Trans3D::Set(const ::Trans3D & val)
 	Rotation.CenterChange(val.Position);
 }
 
-void Change3D::Trans3D::ChangeValue(const RayF3 & ray)
+void Change3D::Trans3D::Update(const RayF3 & ray)
 {
-	Collection::ChangeValue(ray);
+	Collection::Update(ray);
 	Rotation.CenterChange(Position.Get());
 }

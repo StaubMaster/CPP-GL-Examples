@@ -68,6 +68,12 @@
 		FOV
 */
 
+/* Hierarchy
+*/
+
+struct PolyHedraPlacement;
+struct PolyHedraArrangement;
+
 struct Light3DContext : public ContextBase
 {
 Container::Array<FileInfo>	ArgumentFiles;
@@ -125,8 +131,6 @@ Change3D::Trans3D	UserChange;
 */
 
 void	UserChange_ChangeObject(const SceneObject * obj);
-//void	UserChange_SyncronizeObject(SceneObject * obj);
-//void	UserChange_Update(Change3D::Trans3D & user_change) const;
 
 
 
@@ -137,13 +141,12 @@ void		PolyHedraPalletUpdate();
 
 
 
-//SceneObject_DisplayMode	DisplayMode;
-//SceneObject_Collection	Collection;
-//SceneObject *			Object_Selected = nullptr;
-//SceneObject *			Object_Hovering = nullptr;
 ::SceneObject_Manager		SceneObject_Manager;
 
 void	Objects_Update();
+
+void	Placement_ToSceneObjects(const PolyHedraPlacement & placement);
+void	Arrangement_ToSceneObjects(const PolyHedraArrangement & arrangement);
 
 
 
