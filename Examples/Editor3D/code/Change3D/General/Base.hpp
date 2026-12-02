@@ -20,7 +20,7 @@ struct Base
 	virtual void	IndicatorsHide() = 0;
 
 	public:
-	virtual void	IndicatorsDisplay() = 0; // DisplayPut
+	virtual void	IndicatorsDisplay() = 0;
 
 	private:
 	virtual void	IndicatorsUpdateColor() = 0;

@@ -20,6 +20,10 @@ struct SceneObject
 	virtual void	Display(const SceneObject_DisplayMode & mode) = 0;
 
 	virtual RayHitF3Type<SceneObject *>	FindHit(const RayF3 & ray) const = 0;
+
+	// ToUI();
+	// creates a linked UI Control for this SceneObject
+	// both know of each other ?
 };
 
 #endif

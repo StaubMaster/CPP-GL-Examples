@@ -39,13 +39,15 @@ void UI::NestedProperty::Minimize()
 			Children[i] -> Hide();
 		}
 	}
-	Expanded = false; 
+	Expanded = false;
 	ExpansionChanged();
 }
 void UI::NestedProperty::ExpansionChanged()
 {
 	AutoAnchorUpdate();
 	AutoFitMinY();
+	// make a seperate AutoAnchor function for this stuff ?
+
 	NestedProperty * control = dynamic_cast<NestedProperty *>(Parent());
 	if (control != nullptr)
 	{

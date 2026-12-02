@@ -27,8 +27,6 @@ FILES := \
 	SceneObject/LightPoint.cpp \
 	SceneObject/LightSpot.cpp \
 	\
-	SceneObject/UI/SceneObject.cpp \
-	\
 	SceneObject/General/Parsing.cpp \
 \
 	Change3D/General/Base.cpp \
@@ -42,6 +40,7 @@ FILES := \
 	UI/PolyHedra/Basic3D/LogicalObject.cpp \
 	UI/PolyHedra/Basic3D/DisplayObject.cpp \
 	\
+	UI/SceneObject.cpp \
 	UI/ListForm.cpp \
 \
 	Context.cpp \

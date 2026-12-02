@@ -222,10 +222,9 @@ void Light3DContext::SceneClear()
 	SceneObject_Manager.Clear();
 
 	LightManager.Clear();
-	PolyHedraManager.Entrys.Clear();
+	PolyHedraManager.Entrys.Clear(); // this does not delete
 
-//	UserTrans3DChange.HoveringMakeNone();
-//	UserTrans3DChange.SelectedMakeNone();
+	UserChange.MakeNone();
 
 	InitLights();
 }
@@ -253,11 +252,9 @@ void Light3DContext::SceneSave(FileInfo file)
 #include "FileParsing/StringHelp/.hpp"
 void Light3DContext::SceneReMake()
 {
-	// segfault when something is selected
 	std::cout << "Scene ReMake ....\n";
 	SceneClear();
 	InitLights();
-	// Clear NewPolyHedra Manager
 	std::cout << "ArgumentFiles\n";
 	std::cout << "[\n";
 	for (unsigned int i = 0; i < ArgumentFiles.Length(); i++)
@@ -273,14 +270,8 @@ void Light3DContext::SceneReMake()
 		{
 			SceneLoad(file);
 		}
-		if (type == ".polyhedra")
-		{
-
-		}
+		if (type == ".polyhedra") { }
 	}
-	//SceneLoad(MediaDirectory.File("YMT/Light/Light.scene"));
-	//SceneLoad(MediaDirectory.File("YMT/Tower/Tower.scene"));
-	//SceneLoad(MediaDirectory.File("42run/all.scene"));
 	std::cout << "Scene ReMake done\n";
 	PolyHedraManager.ToInfo(std::cout);
 	StringHelp::Test();
@@ -609,23 +600,6 @@ void Light3DContext::Draw()
 
 
 
-/* lots of repeating
-
-put functions in UserChange struct
-
-no change
-	to use then Object is selected
-	or when changing is done
-	sets Trans, moves Iniciators to Trans
-	FrameUpdate
-		scales Indicators
-
-start change
-	FrameUpdate
-		change Indicators to calculated trans
-		scales Indicators
-*/
-
 void Light3DContext::ViewFunc()
 {
 	{
@@ -730,6 +704,63 @@ void Light3DContext::ViewFunc()
 
 
 
+/* Control_Tree_ToString
+	[
+		{ Type:"", Vis:0, Text:"", Children:[
+		] }
+	]
+*/
+#include "Control/General/BaseText.hpp"
+#include "Control/Controls/TextBox.hpp"
+__attribute__((unused)) static void Control_Tree_ToText(const UI::Control & control, std::string padding)
+{
+	std::cout << padding;
+	std::cout << "{ ";
+	{
+		std::cout << "Type:";
+		if (dynamic_cast<const UI::Control_::Button *>(&control) != nullptr) { std::cout << "Button"; }
+		else if (dynamic_cast<const UI::Control_::GroupBox *>(&control) != nullptr) { std::cout << "GroupBox"; }
+		else if (dynamic_cast<const UI::Control_::Label *>(&control) != nullptr) { std::cout << "Label"; }
+		else if (dynamic_cast<const UI::Control_::TextBox *>(&control) != nullptr) { std::cout << "TextBox"; }
+		else { std::cout << "Unknown"; }
+		std::cout << ", ";
+	}
+	std::cout << "Vis:" << control.IsThisVisible();
+	std::cout << ", ";
+	{
+		const UI::Control_::BaseText * text = dynamic_cast<const UI::Control_::BaseText *>(&control);
+		if (text != nullptr)
+		{
+			std::cout << "Text:" << '"' << (text -> GetText()) << '"';
+			std::cout << ", ";
+		}
+	}
+	std::cout << "Children:";
+	if (control.Children.Count() == 0)
+	{
+		std::cout << "[]";
+	}
+	else
+	{
+		std::cout << "[\n";
+		for (unsigned int i = 0; i < control.Children.Count(); i++)
+		{
+			const UI::Control * c = control.Children[i];
+			if (c == nullptr)
+			{
+				std::cout << padding << "  " << "null\n";
+			}
+			else
+			{
+				Control_Tree_ToText(*c, padding + "  ");
+			}
+		}
+		std::cout << padding << "]";
+	}
+	std::cout << " }";
+	std::cout << '\n';
+}
+
 //static unsigned int DisplayTestIndex = 0;
 __attribute__((unused)) static void DisplayTest(const DisplaySize & display_size, const View3D & view, PolyHedra & polyHedra, const Trans3D & trans)
 {
@@ -784,7 +815,6 @@ void Light3DContext::Frame(FrameTime frame_time)
 
 	//if (window[Keys::PageUp  ] == State::Press) { DisplayTestIndex++; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
 	//if (window[Keys::PageDown] == State::Press) { DisplayTestIndex--; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
-
 	/*{
 		static Trans3D trans(VectorF3(0, 0, 0), EulerAngle3D::Degrees(60, 15, 30));
 		//trans.Rotation.Y2 += Angle::Degrees(15) * frame_time.Delta;
@@ -803,6 +833,8 @@ void Light3DContext::Frame(FrameTime frame_time)
 		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, +8))));
 		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, +8))));
 	}*/
+
+	if (window[Keys::Menu] == State::Press) { Control_Tree_ToText(UISceneObject, ""); }
 
 	Draw();
 }

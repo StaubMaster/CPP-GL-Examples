@@ -33,7 +33,7 @@
 # include "SceneObject/General/DisplayMode.hpp"
 # include "SceneObject/General/Collection.hpp"
 # include "SceneObject/General/Manager.hpp"
-# include "SceneObject/UI/SceneObject.hpp"
+# include "UI/SceneObject.hpp"
 
 // Change3D
 # include "Change3D/VectorF3.hpp"
