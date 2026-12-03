@@ -24,7 +24,7 @@ class ScrollContent : public Control
 	void	AnchorUpdate() override;
 
 	public:
-	void	AutoAnchorUpdate() override;
+	void	StackUpdate() override;
 };
 class ScrollBox : public Control
 {

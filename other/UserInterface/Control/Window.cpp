@@ -8,19 +8,19 @@
 void UI::Control_::Window::ChildClear()
 {
 	Control_Container::ChildClear();
-	//AutoAnchorUpdateRequest();
+	//StackUpdateRequest();
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
-		Children[i] -> AutoAnchorUpdateRequest();
+		Children[i] -> StackUpdateRequest();
 	}
 }
 void UI::Control_::Window::ChildRemove(Control & control)
 {
 	Control_Container::ChildRemove(control);
-	//AutoAnchorUpdateRequest();
+	//StackUpdateRequest();
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
-		Children[i] -> AutoAnchorUpdateRequest();
+		Children[i] -> StackUpdateRequest();
 	}
 }
 void UI::Control_::Window::ChildInsert(Control & control)
@@ -34,10 +34,10 @@ void UI::Control_::Window::ChildInsert(Control & control)
 
 	control.DisplayUpdateRequest();
 	control.AnchorUpdateRequest();
-	//AutoAnchorUpdateRequest();
+	//StackUpdateRequest();
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
-		Children[i] -> AutoAnchorUpdateRequest();
+		Children[i] -> StackUpdateRequest();
 	}
 }
 

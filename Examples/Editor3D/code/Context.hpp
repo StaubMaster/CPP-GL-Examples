@@ -74,10 +74,21 @@
 struct PolyHedraPlacement;
 struct PolyHedraArrangement;
 
+// having everything in one object like this is bad
+// split into smaller objects
+/* User struct
+	that holds a referance to the MouseManager and KeyBoardManager
+	pass that to functions that need to check for UserInput
+*/
 struct Light3DContext : public ContextBase
 {
 Container::Array<FileInfo>	ArgumentFiles;
 
+// put ViewRay and ViewMatrix in View ?
+// put View update code in View too ?
+// that code refers to Window, but View is in ValueType. just move it
+// also that code uses View as the movement Object
+// other code uses View as just the View
 View3D		View;
 RayF3		ViewRay;
 Matrix4x4	ViewMatrix;
@@ -92,8 +103,6 @@ NewPolyHedra::Basic3D::Manager			NewPolyHedraManagerBasic;
 TransScaleColor3D::Manager				NewPolyHedraManagerTSC;
 NewPolyHedra::UserInterface::Manager	NewPolyHedraManagerUI;
 
-void	PolyHedra_ChangeMedia();
-
 
 
 LayoutMultiformLight3D	LayoutMultiform;
@@ -102,7 +111,7 @@ LayoutMultiformLight3D	LayoutMultiform;
 
 UI::Manager			UIManager;
 SceneObjectUI		UISceneObject;
-bool	IsHoveringControl() const;
+bool	IsHoveringControl() const; // this should be in UIManager
 
 
 
@@ -110,8 +119,8 @@ bool	IsHoveringControl() const;
 static GL::BlockBinding		LightBinding;
 ::LightManager				LightManager;
 Buffer::Uniform				LightBuffer;
-
-void	InitLights();
+void	Light_Init();
+void	Light_Free();
 
 
 
@@ -125,32 +134,26 @@ Change3D::Trans3D	UserChange;
 	Position should have another Indicator in the middle
 	to move the Object along a Plane perpendicular to ViewRay
 */
-/* Escape
-	UserChange should store the starting Transformation
-	pressing Escape should reset the UserChange, if one is active
-*/
 
+void	UserChange_Init();
+void	UserChange_Free();
 void	UserChange_ChangeObject(const SceneObject * obj);
 
 
 
-ListForm	UIPolyHedraPalletList;
-bool		DoPolyHedraPalletChange = false;
-void		PolyHedraPalletChangeFunc(ClickArgs args);
-void		PolyHedraPalletUpdate();
+//ListForm	UIPolyHedraPalletList;
+//bool		DoPolyHedraPalletChange = false;
+//void		PolyHedraPalletChangeFunc(ClickArgs args);
+//void		PolyHedraPalletUpdate();
 
 
 
 ::SceneObject_Manager		SceneObject_Manager;
 
-void	Objects_Update();
+void	ToSceneObject_PolyHedra(const FileInfo & file, const Trans3D & trans);
 
-void	Placement_ToSceneObjects(const PolyHedraPlacement & placement);
-void	Arrangement_ToSceneObjects(const PolyHedraArrangement & arrangement);
-
-
-
-void	SceneClear();
+void	ToSceneObjects(const PolyHedraPlacement & placement);
+void	ToSceneObjects(const PolyHedraArrangement & arrangement);
 
 void	SceneLoad(FileInfo file);
 void	SceneSave(FileInfo file);
@@ -163,9 +166,13 @@ Light3DContext(const Container::Array<FileInfo> & files);
 
 
 
-void	ChangeMedia();
+void	GraphicsMediaInit();
+
 void	GraphicsCreate();
 void	GraphicsDelete();
+
+void	GraphicsMake();
+void	GraphicsDraw();
 
 
 
@@ -174,7 +181,6 @@ void	Init() override;
 void	Free() override;
 
 void	User(FrameTime frame_time);
-void	Draw();
 
 void	ViewFunc();
 
@@ -183,8 +189,6 @@ void	ViewFunc();
 void	Frame(FrameTime frame_time) override;
 
 void	Resize(DisplaySize display_size) override;
-
-
 
 void	MouseMove(MoveArgs args) override;
 void	MouseClick(ClickArgs args) override;

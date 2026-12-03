@@ -19,13 +19,13 @@ UI::Control * UI::Control::Parent() const
 void UI::Control::ChildClear()
 {
 	Control_Container::ChildClear();
-	AutoAnchorUpdateRequest();
+	StackUpdateRequest();
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
 }
 void UI::Control::ChildRemove(Control & control)
 {
 	Control_Container::ChildRemove(control);
-	AutoAnchorUpdateRequest();
+	StackUpdateRequest();
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
 }
 void UI::Control::ChildInsert(Control & control)
@@ -35,7 +35,7 @@ void UI::Control::ChildInsert(Control & control)
 	control.DisplayUpdateRequest();
 	control.AnchorUpdateRequest();
 
-	AutoAnchorUpdateRequest();
+	StackUpdateRequest();
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
 }
 
@@ -89,13 +89,13 @@ bool UI::Control::IsVisible() const
 void UI::Control::Show()
 {
 	Control_Display::Show();
-	if (Parent() != nullptr) { Parent() -> AutoAnchorUpdateRequest(); }
+	if (Parent() != nullptr) { Parent() -> StackUpdateRequest(); }
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
 }
 void UI::Control::Hide()
 {
 	Control_Display::Hide();
-	if (Parent() != nullptr) { Parent() -> AutoAnchorUpdateRequest(); }
+	if (Parent() != nullptr) { Parent() -> StackUpdateRequest(); }
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
 }
 
@@ -165,7 +165,24 @@ BoxF2 UI::Control::MetaBoxContent() const
 	return BoxF2();
 }
 
-void UI::Control::AutoAnchorUpdate_Y_StackMin()
+void UI::Control::StackUpdate_StackBox()
+{
+	for (unsigned int i = 0; i < Children.Count(); i++)
+	{
+		const Control & control = *Children[i];
+		if (!control.IsThisVisible()) { continue; }
+		BoxF2 box;
+		box.Min.X = control.MarginBox_Get_X_Min_Min();
+		box.Min.Y = control.MarginBox_Get_Y_Min_Min();
+		box.Max.X = control.MarginBox_Get_X_Max_Min();
+		box.Max.Y = control.MarginBox_Get_Y_Max_Min();
+		if (box.Min.X < StackDist.Min.X) { StackDist.Min.X = box.Min.X; }
+		if (box.Min.Y < StackDist.Min.Y) { StackDist.Min.Y = box.Min.Y; }
+		if (box.Max.X < StackDist.Max.X) { StackDist.Max.X = box.Max.X; }
+		if (box.Max.Y < StackDist.Max.Y) { StackDist.Max.Y = box.Max.Y; }
+	}
+}
+void UI::Control::StackUpdate_Y_Min()
 {
 	Control * control = nullptr;
 	for (unsigned int i = 0; i < Children.Count(); i++)
@@ -176,24 +193,94 @@ void UI::Control::AutoAnchorUpdate_Y_StackMin()
 	}
 	AnchorUpdateRequest();
 }
+#include <iostream>
+#include "ValueType/_Show.hpp"
 void UI::Control::AutoFitMinY()
 {
-	float val = 0.0f;
+	BoxF2 box_min_min(VectorF2(+1.0f/0.0f), VectorF2(+1.0f/0.0f));
+	BoxF2 box_min_max(VectorF2(-1.0f/0.0f), VectorF2(-1.0f/0.0f));
+	BoxF2 box_max_min(VectorF2(+1.0f/0.0f), VectorF2(+1.0f/0.0f));
+	BoxF2 box_max_max(VectorF2(-1.0f/0.0f), VectorF2(-1.0f/0.0f));
+
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
-		if (!Children[i] -> IsThisVisible()) { continue; }
-		float v = Children[i] -> MarginBox_Get_Y_Min_Max();
-		if (v > val) { val = v; }
+		const Control & control = *Children[i];
+		if (!control.IsThisVisible()) { continue; }
+
+		BoxF2 box_min_temp;
+		BoxF2 box_max_temp;
+
+		box_min_temp.Min.X = control.MarginBox_Get_X_Min_Min();
+		box_min_temp.Min.Y = control.MarginBox_Get_Y_Min_Min();
+		box_min_temp.Max.X = control.MarginBox_Get_X_Max_Min();
+		box_min_temp.Max.Y = control.MarginBox_Get_Y_Max_Min();
+
+		box_max_temp.Min.X = control.MarginBox_Get_X_Min_Max();
+		box_max_temp.Min.Y = control.MarginBox_Get_Y_Min_Max();
+		box_max_temp.Max.X = control.MarginBox_Get_X_Max_Max();
+		box_max_temp.Max.Y = control.MarginBox_Get_Y_Max_Max();
+
+		box_min_min.Min = box_min_min.Min.Min(box_min_temp.Min);
+		box_min_min.Max = box_min_min.Max.Min(box_min_temp.Max);
+		box_min_max.Min = box_min_max.Min.Max(box_min_temp.Min);
+		box_min_max.Max = box_min_max.Max.Max(box_min_temp.Max);
+
+		box_max_min.Min = box_max_min.Min.Min(box_max_temp.Min);
+		box_max_min.Max = box_max_min.Max.Min(box_max_temp.Max);
+		box_max_max.Min = box_max_max.Min.Max(box_max_temp.Min);
+		box_max_max.Max = box_max_max.Max.Max(box_max_temp.Max);
 	}
-	PaddingBox_Set_Y_Size(val);
+
+	//std::cout << "Min_Min.Min.X: " << box_min_min.Min.X << '\n';
+	//std::cout << "Min_Min.Min.Y: " << box_min_min.Min.Y << '\n';
+	//std::cout << "Min_Min.Max.X: " << box_min_min.Max.X << '\n';
+	//std::cout << "Min_Min.Max.Y: " << box_min_min.Max.Y << '\n';
+	//std::cout << '\n';
+
+	//std::cout << "Min_Max.Min.X: " << box_min_max.Min.X << '\n';
+	//std::cout << "Min_Max.Min.Y: " << box_min_max.Min.Y << '\n';
+	//std::cout << "Min_Max.Max.X: " << box_min_max.Max.X << '\n';
+	//std::cout << "Min_Max.Max.Y: " << box_min_max.Max.Y << '\n';
+	//std::cout << '\n';
+
+	//std::cout << "Max_Min.Min.X: " << box_max_min.Min.X << '\n';
+	//std::cout << "Max_Min.Min.Y: " << box_max_min.Min.Y << '\n';
+	//std::cout << "Max_Min.Max.X: " << box_max_min.Max.X << '\n';
+	//std::cout << "Max_Min.Max.Y: " << box_max_min.Max.Y << '\n';
+	//std::cout << '\n';
+
+	//std::cout << "Max_Max.Min.X: " << box_max_max.Min.X << '\n';
+	//std::cout << "Max_Max.Min.Y: " << box_max_max.Min.Y << '\n';
+	//std::cout << "Max_Max.Max.X: " << box_max_max.Max.X << '\n';
+	//std::cout << "Max_Max.Max.Y: " << box_max_max.Max.Y << '\n';
+	//std::cout << '\n';
+
+	std::cout << "Min_Min: " << box_min_min << '\n';
+	std::cout << "Min_Max: " << box_min_max << '\n';
+	std::cout << "Max_Min: " << box_max_min << '\n';
+	std::cout << "Max_Max: " << box_max_max << '\n';
+
+	std::cout << '\n';
+	PaddingBox_Set_Y_Size(box_max_max.Min.Y);
 	AnchorUpdateRequest();
 }
 
 
 
-
 #include "UIManager.hpp"
 #include "Control/Graphics/Inst/Data.hpp"
+BoxF2 UI::Control::DisplayBoxBoarderMeta() const
+{
+	if (Parent() != nullptr)  { return BoxBoarder().InnerBox(Parent() -> DisplayBoxBoarderMeta()); }
+	if (_Window() != nullptr) { return BoxBoarder().InnerBox(_Window() -> Box()); }
+	return BoxBoarder();
+}
+BoxF2 UI::Control::DisplayBoxBoarder() const
+{
+	if (Parent() != nullptr)  { return Parent() -> DisplayBoxBoarderMeta(); }
+	if (_Window() != nullptr) { return _Window() -> Box(); }
+	return BoxF2();
+}
 void UI::Control::DisplayPut() const
 {
 	if (_Manager() != nullptr && MetaIs() && IsOpaque())
@@ -202,7 +289,7 @@ void UI::Control::DisplayPut() const
 		data.Layer = -Depth();
 		data.Box = BoxDisplay();
 		data.Color = Color();
-		data.Bound = MetaBoxBoarder();
+		data.Bound = DisplayBoxBoarder();
 		_Manager() -> ControlManager.InstancePut(data);
 	}
 }
@@ -224,7 +311,7 @@ void UI::Control::DisplayUpdate()
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
 		Children[i] -> DisplayUpdateRequest();
-		// AutoAnchorUpdateRequest() ?
+		// StackUpdateRequest() ?
 	}
 }
 

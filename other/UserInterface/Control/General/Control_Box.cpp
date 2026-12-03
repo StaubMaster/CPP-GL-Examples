@@ -178,29 +178,32 @@ BoxF2 UI::Control_Box::BoxContent() const
 
 
 
-void UI::Control_Box::AutoAnchorUpdateRequest()
+void UI::Control_Box::StackUpdateRequest()
 {
-	AutoAnchorUpdateIsRequested = true;
+	StackUpdateIsRequested = true;
 }
-void UI::Control_Box::AutoAnchorUpdate()
+void UI::Control_Box::StackUpdate()
 {
 	//if (!IsVisible()) { return; } // why is this check here ?
 
-	switch (AutoAnchorXType)
+	switch (StackXType)
 	{
-		case EAutoAnchorType::None: break;
+		case EStackType::None: break;
 		default: break;
 	}
 
-	switch (AutoAnchorYType)
+	switch (StackYType)
 	{
-		case EAutoAnchorType::None: break;
-		case EAutoAnchorType::StackMin:			AutoAnchorUpdate_Y_StackMin(); break;
-		//case EAutoAnchorType::StackMinFit:	AutoAnchorUpdate_Y_StackMinFit(); break;
+		case EStackType::None: break;
+		case EStackType::Min: StackUpdate_Y_Min(); break;
 		default: break;
 	}
 
-	AutoAnchorUpdateIsRequested = false;
+	StackDist = BoxF2(VectorF2(1.0f / 0.0f), VectorF2(1.0f / 0.0f));
+	StackUpdate_StackBox();
+	//StackSize
+
+	StackUpdateIsRequested = false;
 }
 
 

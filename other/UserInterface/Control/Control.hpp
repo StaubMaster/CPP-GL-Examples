@@ -37,7 +37,7 @@ class Control : public Control_Container, public Control_Display, public Control
 	bool				Check(const DisplayPosition & display_pos) const override;
 	UI::Control *		Find(const DisplayPosition & display_pos) override;
 
-	protected:
+	protected: public:
 	bool	IsHovering() const;
 
 	public:
@@ -57,23 +57,16 @@ class Control : public Control_Container, public Control_Display, public Control
 
 	protected:
 	bool	MetaIs() const override;
+	public:
 	BoxF2	MetaBoxBoarder() const override;
 	BoxF2	MetaBoxContent() const override;
 
-	/* Changing Parent
-		Fit it needed for Editor3D
-		how to prevent recursive loop
-		{
-AutoFitMinY()
-	does not change this.Dist
-	does     change this.Size
-	needs Children.Dist and Children.Size
-		}
-		rename AutoAnchor to AutoArranger
-	*/
-	private:			void	AutoAnchorUpdate_Y_StackMin() override;
+	private:			void	StackUpdate_StackBox() override;
+	private:			void	StackUpdate_Y_Min() override;
 	public:				void	AutoFitMinY() override;
 
+	protected:	virtual	BoxF2	DisplayBoxBoarderMeta() const override;
+	protected:	virtual	BoxF2	DisplayBoxBoarder() const override;
 	protected:	virtual	void	DisplayPut() const override;
 	public:				void	DisplayPutRecursive() const override;
 

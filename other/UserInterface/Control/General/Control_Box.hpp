@@ -20,6 +20,11 @@ class Control_Box
 	//VectorF2	AnchorOffset; ?
 	protected: public:
 	Anchor2D	Anchor;
+	/* Size Limits ?
+		should the Fit Size (Size needed to fil all Children) be the Min or Max Size ?
+		this depends on what the User wants, so it should not be hardcoded,
+		but I currently want Fit Size to be both Min and Max
+	*/
 
 	private: public:
 	float	PaddingBox_Get_X_Size() const;
@@ -90,22 +95,37 @@ class Control_Box
 
 
 
-	public:
-	enum class EAutoAnchorType
+	/* rename to AutoStacker, because that is what it is used for
+		also calculate StackSize, the Size needed to Fit all Children, including Margins
+		recalculate StackSize after stacking Children
+	*/
+	/* StackSize
+		what to do with this ?
+		flags for if it should be used for the actual Size
+
+		if so, then override normal Anchor Behaviour
+		only need to override BoxDisplay, since the others depend on it
+		this would require different Behaviour depending on which side the Anchor is attached to
+		maybe override AnchorSize, then recalculate AnchorDist ?
+	*/
+	protected: public:
+	enum class EStackType // AutoStacker
 	{
 		None,
-		StackMin,		//next.MinDist = prev.MinSize
-		//StackMinFit,	//next.MinDist = prev.MinSize but this.Size is made to Fit
+		Min,
 	};
-	EAutoAnchorType		AutoAnchorXType = EAutoAnchorType::None;
-	EAutoAnchorType		AutoAnchorYType = EAutoAnchorType::None;
+	EStackType		StackXType = EStackType::None;
+	EStackType		StackYType = EStackType::None;
+	protected: public:
+	BoxF2			StackDist;
+	VectorF2		StackSize;
 
-	private: protected:		bool	AutoAnchorUpdateIsRequested = false;
-	public:			void	AutoAnchorUpdateRequest();
-	public:	virtual	void	AutoAnchorUpdate();
+	protected:		bool	StackUpdateIsRequested = false;
+	public:			void	StackUpdateRequest();
+	public:	virtual	void	StackUpdate();
 
-	private:	virtual	void	AutoAnchorUpdate_Y_StackMin() = 0;
-//	private:			void	AutoAnchorUpdate_Y_StackMinFit();
+	private:	virtual	void	StackUpdate_StackBox() = 0;
+	private:	virtual	void	StackUpdate_Y_Min() = 0;
 
 	/* should Children be able to effect Parent ?
 		normal Controls dont do that ?

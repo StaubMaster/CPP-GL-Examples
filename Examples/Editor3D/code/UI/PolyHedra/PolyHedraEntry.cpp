@@ -8,7 +8,7 @@ UI::PolyHedraEntry::PolyHedraEntry()
 	: NestedProperty("PolyHedraEntry")
 	, File()
 {
-	AutoAnchorYType = EAutoAnchorType::StackMin;
+	StackYType = EStackType::Min;
 	Make_Anchor_X_Both(nullptr, nullptr);
 	Make_Anchor_Y_Both(nullptr, nullptr);
 

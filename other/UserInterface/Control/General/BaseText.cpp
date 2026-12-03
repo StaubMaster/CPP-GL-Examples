@@ -79,11 +79,9 @@ void UI::Control_::BaseText::AnchorUpdate()
 
 	AlignmentUpdateRequest();
 
-	//if (Parent_ != nullptr)
 	if (MetaIs())
 	{
-		//TextObjectData.Bound = Parent_ -> BoxBoarder().InnerBox(BoxContent());
-		TextObjectData.Bound = MetaBoxBoarder().InnerBox(BoxContent());
+		TextObjectData.Bound = BoxBoarder().InnerBox(DisplayBoxBoarder());
 	}
 	else
 	{

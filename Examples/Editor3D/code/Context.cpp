@@ -27,454 +27,38 @@
 
 
 
-// NewPolyHedra
-#include "NewPolyHedra/Init/Basic3D.hpp"
-#include "NewPolyHedra/Init/TransScaleColor3D.hpp"
-#include "NewPolyHedra/UserInterface/Init.hpp"
-
-#include "Special/TransScaleColor3D/Display/Object.hpp"
-#include "NewPolyHedra/UserInterface/Object.hpp"
-
-void Light3DContext::PolyHedra_ChangeMedia()
+// ++++ ToStringStream ++++
+__attribute__((unused)) static void ToStringStream(const Container::Array<FileInfo> & files)
 {
-	NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerBasic.DisplayManager());
-	TransScaleColor3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerTSC.DisplayManager());
-	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerUI.DisplayManager());
+	std::cout << "[\n";
+	for (unsigned int i = 0; i < files.Length(); i++)
+	{
+		std::cout << "  " << files[i] << '\n';
+	}
+	std::cout << "]\n";
 }
-
-
-
-bool Light3DContext::IsHoveringControl() const
-{
-	//return (UIManager.Hovering() != nullptr && UIManager.Hovering() != &UIManager.Window);
-	return (UIManager.Window.Hovering() != nullptr);
-}
-
-
-
-GL::BlockBinding Light3DContext::LightBinding = 3;
-
-void Light3DContext::InitLights()
-{
-	DirectoryInfo dir(MediaDirectory.Directory("YMT/Light"));
-	if (SceneObject_LightDirection::DisplayObject == nullptr)
-	{
-		SceneObject_LightDirection::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
-			NewPolyHedraPalletManager.Take(
-				*PolyHedraGenerate::RegularHexaHedron()
-			)
-		);
-	}
-	if (SceneObject_LightSpot::DisplayObject == nullptr)
-	{
-		SceneObject_LightSpot::DisplayObject = &NewPolyHedraManagerBasic.TakeDisplayObject(
-			NewPolyHedraPalletManager.Take(
-				*PolyHedraManager.Take_Data(
-					dir.File("Stage_Light.polyhedra")
-				)
-			)
-		);
-	}
-	if (SceneObject_LightAmbient::DisplayObject == nullptr)
-	{
-		SceneObject_LightAmbient::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
-			NewPolyHedraPalletManager.Take(
-				*PolyHedraManager.Take_Data(
-					dir.File("LightBulb.polyhedra")
-				)
-			)
-		);
-	}
-	if (SceneObject_LightPoint::DisplayObject == nullptr)
-	{
-		SceneObject_LightPoint::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(
-			NewPolyHedraPalletManager.Take(
-				*PolyHedraManager.Take_Data(
-					dir.File("LightBulb.polyhedra")
-				)
-			)
-		);
-	}
-
-	/* Light Indicators
-		Ambient
-		Direction
-			Indicator should point in Direction
-		Point
-			Light Bulb
-		Spot
-			Stage Light
-			make shorter
-			make it ignore Lighting, like other Indicators
-			put Lines that display the Cone
-			Line to display Center of Cone
-		change color of Indicators based on Color
-			have a seperate Texture Material
-			put other Color / Interpolate based on that other Material
-	*/
-}
-
-
-
-void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
-{
-	if (obj != nullptr)
-	{
-		UserChange.IndicatorsShow();
-		UserChange.Set(obj -> GetTrans());
-	}
-	else
-	{
-		UserChange.MakeNone();
-		UserChange.IndicatorsHide();
-	}
-}
-
-
-
-void Light3DContext::PolyHedraPalletChangeFunc(ClickArgs args)
-{
-	if (args.Action == Action::Press)
-	{
-		DoPolyHedraPalletChange = true;
-		{
-			UIPolyHedraPalletList.Show();
-			UIPolyHedraPalletList.List.ItemsClear();
-			UIPolyHedraPalletList.Object = nullptr;
-			// use PolyHedraManager instead of PalletManager
-			for (unsigned int i = 0; i < NewPolyHedraPalletManager.Pallets.Count(); i++)
-			{
-				NewPolyHedra::Pallet * pallet = NewPolyHedraPalletManager.Pallets[i];
-				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.ToString(), pallet);
-				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.Name(), pallet);
-				//FIX: FILE NOW IN ENTRY
-				(void)pallet;
-			}
-			//UIPolyHedraPalletList.UpdateAutoAnchor();
-		}
-		//UIPolyHedraPalletList.Change(PolyHedraManager);
-	}
-}
-void Light3DContext::PolyHedraPalletUpdate()
-{
-	/*if (DoPolyHedraPalletChange)
-	{
-		if (!UIPolyHedraPalletList.IsVisible())
-		{
-			SceneObject_PolyHedraObject * obj = dynamic_cast<SceneObject_PolyHedraObject*>(SceneObject_Manager.Selected);
-			if (UIPolyHedraPalletList.Object != nullptr && obj != nullptr)
-			{
-				obj -> Data.DisplayObject = &NewPolyHedraManagerBasic.TakeDisplayObject(*((NewPolyHedra::Pallet *)UIPolyHedraPalletList.Object));
-			}
-			DoPolyHedraPalletChange = false;
-		}
-	}*/
-}
-
-
 
 #include "PolyHedra/Placement.hpp"
 #include "PolyHedra/Arrangement.hpp"
-
-__attribute__((unused)) static void Placement_ToStringStream(const PolyHedraPlacement & placement, std::string padding)
+__attribute__((unused)) static void ToStringStream(const PolyHedraPlacement & placement, std::string padding)
 {
 	std::cout << padding << "{ " << placement.File << " : " << placement.Trans << " }" << '\n';
 }
-__attribute__((unused)) static void Arrangement_ToStringStream(const PolyHedraArrangement & arrangement, std::string padding)
+__attribute__((unused)) static void ToStringStream(const PolyHedraArrangement & arrangement, std::string padding)
 {
 	std::cout << padding << "[\n";
 	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
 	{
-		Placement_ToStringStream(arrangement.Placements[i], padding + "  ");
+		ToStringStream(arrangement.Placements[i], padding + "  ");
 	}
 	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
 	{
-		Arrangement_ToStringStream(*arrangement.Children[i], padding + "  ");
+		ToStringStream(*arrangement.Children[i], padding + "  ");
 	}
 	std::cout << padding << "]\n";
 }
 
-void Light3DContext::Placement_ToSceneObjects(const PolyHedraPlacement & placement)
-{
-	PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
-	if (polyhedra == nullptr) { return; }
-	NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
-	NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
-	SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
-	SceneObject_Manager.Collection.Objects.Insert(obj);
-}
-void Light3DContext::Arrangement_ToSceneObjects(const PolyHedraArrangement & arrangement)
-{
-	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
-	{
-		Placement_ToSceneObjects(arrangement.Placements[i]);
-	}
-	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
-	{
-		Arrangement_ToSceneObjects(*arrangement.Children[i]);
-	}
-}
-
-
-
-void Light3DContext::SceneClear()
-{
-	SceneObject_Manager.Clear();
-
-	LightManager.Clear();
-	PolyHedraManager.Entrys.Clear(); // this does not delete
-
-	UserChange.MakeNone();
-
-	InitLights();
-}
-
-#include "SceneObject/General/Parsing.hpp"
-#include "FileParsing/TextCommand/ArgsStream.hpp"
-void Light3DContext::SceneLoad(FileInfo file)
-{
-	PolyHedraArrangement arrangement;
-
-	SceneParsingData parser(SceneObject_Manager, *this);
-	parser.Arrangement = &arrangement;
-	parser.ParseFile(file);
-
-	std::cout << "PolyHedraArrangement\n";
-	Arrangement_ToStringStream(arrangement, "");
-	Arrangement_ToSceneObjects(arrangement);
-}
-void Light3DContext::SceneSave(FileInfo file)
-{
-	std::stringstream ss;
-	file.SaveText(ss.str());
-}
-
-#include "FileParsing/StringHelp/.hpp"
-void Light3DContext::SceneReMake()
-{
-	std::cout << "Scene ReMake ....\n";
-	SceneClear();
-	InitLights();
-	std::cout << "ArgumentFiles\n";
-	std::cout << "[\n";
-	for (unsigned int i = 0; i < ArgumentFiles.Length(); i++)
-	{
-		std::cout << "  " << ArgumentFiles[i] << '\n';
-	}
-	std::cout << "]\n";
-	for (unsigned int i = 0; i < ArgumentFiles.Length(); i++)
-	{
-		const FileInfo & file = ArgumentFiles[i];
-		std::string type = file.Extension();
-		if (type == ".scene")
-		{
-			SceneLoad(file);
-		}
-		if (type == ".polyhedra") { }
-	}
-	std::cout << "Scene ReMake done\n";
-	PolyHedraManager.ToInfo(std::cout);
-	StringHelp::Test();
-}
-
-
-
-Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
-	: ContextBase()
-	, ArgumentFiles(files)
-	, LightBuffer(GL::BufferDataUsage::StreamDraw)
-{
-	MediaDirectory = DirectoryInfo("../../media/"); // Set Media Directory with MakeFile Macro ?
-
-	NewPolyHedraManager.PalletManager = &NewPolyHedraPalletManager;
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerBasic);
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerTSC);
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerUI);
-
-	SceneObject_Manager.DisplayMode.Indicators = SceneObject_DisplayMode::EIndicators::Show;
-	SceneObject_Manager.DisplayMode.Objects = SceneObject_DisplayMode::EObjects::Full;
-}
-
-
-
-#include "UI/PolyHedra/PolyHedraEntry.hpp"
-void Light3DContext::ChangeMedia()
-{
-	std::cout << "Light3DContext::ChangeMedia ....\n";
-
-	// MultiformLayout.Clear()
-
-	PolyHedra_ChangeMedia();
-
-	UIManager.ChangeMedia(MediaDirectory, window.glfw_window);
-	Container::Array<Uniform::Layout*> layouts({
-		&UIManager.ControlManager.ShaderLayout,
-		&UIManager.TextManager.ShaderLayout,
-		&UIManager.GraphManager.ShaderLayout,
-	});
-	LayoutMultiform.Find(layouts);
-
-	std::cout << "Light3DContext::ChangeMedia done\n";
-}
-
-void Light3DContext::GraphicsCreate()
-{
-	std::cout << "Light3DContext::GraphicsCreate ....\n";
-
-	UIManager.GraphicsCreate();
-
-	LightBuffer.Create();
-
-	NewPolyHedraManager.GraphicsCreate();
-
-	std::cout << "Light3DContext::GraphicsCreate done\n";
-}
-void Light3DContext::GraphicsDelete()
-{
-	std::cout << "Light3DContext::GraphicsDelete ....\n";
-
-	UIManager.GraphicsDelete();
-
-	LightBuffer.Delete();
-
-	NewPolyHedraManager.GraphicsDelete();
-
-	std::cout << "Light3DContext::GraphicsDelete done\n";
-}
-
-
-
-void Light3DContext::Make()
-{
-	std::cout << "Light3DContext::Make() ....\n";
-
-	//window.DefaultColor = ColorF4(1.0f, 1.0f, 1.0f);
-	window.DefaultColor = ColorF4(0.1f, 0.1f, 0.1f);
-
-	View.Depth.Color = window.DefaultColor;
-	View.Depth.Factors.SetFar(400);
-	View.Depth.Range.SetMax(1.0f);
-	View.Depth.Range.SetMin(0.0f);
-	//View.Depth.Factors.SetFar(5000);
-//	View.Trans = Trans3D(VectorF3(0, 64, -2), EulerAngle3D());
-//	View.Trans = Trans3D(VectorF3(0, 430, -24), EulerAngle3D());
-	View.Trans = Trans3D(VectorF3(0, 0, -24), EulerAngle3D());
-
-	LayoutMultiform.Depth.ChangeData(View.Depth);
-	LayoutMultiform.FOV.ChangeData(View.FOV);
-
-	{
-		DirectoryInfo dir(MediaDirectory.Directory("YMT/Meta/"));
-		Change3D::VectorF3::MoveAxisX_DisplayObject     = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisX.polyhedra"))));
-		Change3D::VectorF3::MoveAxisY_DisplayObject     = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisY.polyhedra"))));
-		Change3D::VectorF3::MoveAxisZ_DisplayObject     = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisZ.polyhedra"))));
-		Change3D::EulerAngle3D::SpinRingX_DisplayObject = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingX.polyhedra"))));
-		Change3D::EulerAngle3D::SpinRingY_DisplayObject = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingY.polyhedra"))));
-		Change3D::EulerAngle3D::SpinRingZ_DisplayObject = &NewPolyHedraManagerTSC.DisplayManager().Take(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingZ.polyhedra"))));
-	}
-
-	SceneReMake();
-
-	UIManager.Window.ChildInsert(UISceneObject);
-	UIManager.Window.ChildInsert(UIPolyHedraPalletList);
-
-	UISceneObject.Hide();
-	UIPolyHedraPalletList.Hide();
-
-	//UISceneObject.PolyHedraObject.PalletChange.ClickFunc.Assign(this, &Light3DContext::PolyHedraPalletChangeFunc);
-
-	Shader::Base::BindNone();
-	LightBuffer.BindBase(LightBinding);
-
-	LayoutMultiform.Lights.ChangeData(LightBinding);
-
-	std::cout << "Light3DContext::Make() done\n";
-}
-
-void Light3DContext::Init()
-{
-	ChangeMedia();
-
-	std::cout << "Light3DContext::Init() ....\n";
-
-	GraphicsCreate();
-
-	UIManager.GraphicsInit();
-
-	std::cout << "Light3DContext::Init() done\n";
-
-	Make();
-}
-void Light3DContext::Free()
-{
-	std::cout << "Light3DContext::Free() ....\n";
-
-	GraphicsDelete();
-
-	std::cout << "Light3DContext::Free() done\n";
-}
-
-
-
-// Scrolling to change move Speed
-// View Distance from View Center ?
-void Light3DContext::User(FrameTime frame_time)
-{
-	if (window.KeyBoardManager[Keys::Tab].State == State::Press) { window.MouseManager.CursorModeToggle(); }
-	if (window.MouseManager.CursorModeIsLocked())
-	{
-		Trans3D trans = window.MoveSpinFromKeysCursor();
-
-		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down) { trans.Position *= 10; }
-		trans.Position *= 20;
-		trans.Rotation *= View.FOV.ToRadians() * 0.05f;
-
-		trans.Position *= frame_time.Delta;
-		trans.Rotation *= frame_time.Delta;
-
-		View.ChangeAbsoluteFlatY(trans);
-	}
-
-	UIManager.UpdateMouse(window.MouseManager.CursorPosition());
-	UIManager.Update();
-
-	if (window[Keys::Enter] == State::Press)
-	{
-		if (UISceneObject.IsVisible())
-		{
-			std::cout << "UISceneObject.Hide();\n";
-			UISceneObject.Hide();
-		}
-		else
-		{
-			std::cout << "UISceneObject.Show();\n";
-			UISceneObject.Show();
-		}
-	}
-
-	if (window[Keys::Delete] == State::Press)
-	{
-		SceneObject_Manager.SelectedRemove();
-		UserChange_ChangeObject(SceneObject_Manager.Selected);
-	}
-
-	/*if (window[Keys::Insert] == State::Press)
-	{
-		NewPolyHedra::Basic3D::DisplayObject * manager = &NewPolyHedraManagerBasic.TakeDisplayObject(NewPolyHedraPalletManager.Take(*Cube));
-		Collection.Objects.Insert(new SceneObject_PolyHedraObject(manager, Trans3D()));
-	}*/
-
-	if (window[Keys::D1] == State::Press) { SceneObject_Manager.DisplayMode.ObjectsCycle(); }
-	if (window[Keys::D2] == State::Press) { SceneObject_Manager.DisplayMode.IndicatorsCycle(); }
-
-	if (window[Keys::F5] == State::Press)
-	{
-		SceneReMake();
-	}
-}
-
 #include "ValueType/_Show.hpp"
-
 __attribute__((unused)) static void ToStringStream(const NewPolyHedra::BaseManager & manager)
 {
 	{
@@ -535,9 +119,420 @@ __attribute__((unused)) static void ToStringStream(const TransScaleColor3D::Mana
 	std::cout << '\n';
 }
 
+#include "Control/General/BaseText.hpp"
+#include "Control/Controls/TextBox.hpp"
+#include "Control/Controls/GroupBox.hpp"
+#include "Control/Controls/Label.hpp"
+/*__attribute__((unused)) static void Control_Tree_ToText(const UI::Control & control, std::string padding)
+{
+	std::cout << padding;
+	std::cout << "{ ";
+	{
+		std::cout << "Type:";
+		if (dynamic_cast<const UI::Control_::Button *>(&control) != nullptr) { std::cout << "Button"; }
+		else if (dynamic_cast<const UI::Control_::GroupBox *>(&control) != nullptr) { std::cout << "GroupBox"; }
+		else if (dynamic_cast<const UI::Control_::Label *>(&control) != nullptr) { std::cout << "Label"; }
+		else if (dynamic_cast<const UI::Control_::TextBox *>(&control) != nullptr) { std::cout << "TextBox"; }
+		else { std::cout << "Unknown"; }
+		std::cout << ", ";
+	}
+	std::cout << "Vis:" << control.IsThisVisible();
+	std::cout << ", ";
+	{
+		const UI::Control_::BaseText * text = dynamic_cast<const UI::Control_::BaseText *>(&control);
+		if (text != nullptr)
+		{
+			std::cout << "Text:" << '"' << (text -> GetText()) << '"';
+			std::cout << ", ";
+		}
+	}
+	std::cout << "Children:";
+	if (control.Children.Count() == 0)
+	{
+		std::cout << "[]";
+	}
+	else
+	{
+		std::cout << "[\n";
+		for (unsigned int i = 0; i < control.Children.Count(); i++)
+		{
+			const UI::Control * c = control.Children[i];
+			if (c == nullptr)
+			{
+				std::cout << padding << "  " << "null\n";
+			}
+			else
+			{
+				Control_Tree_ToText(*c, padding + "  ");
+			}
+		}
+		std::cout << padding << "]";
+	}
+	std::cout << " }";
+	std::cout << '\n';
+}*/
+__attribute__((unused)) static void Control_Tree_ToText(const UI::Control & control, std::string padding)
+{
+	std::cout << padding;
+	std::cout << "{";
+	std::cout << '\n';
+
+	{
+		std::cout << padding << "  ";
+		std::cout << "Type:";
+		if (dynamic_cast<const UI::Control_::Button *>(&control) != nullptr) { std::cout << "Button"; }
+		else if (dynamic_cast<const UI::Control_::GroupBox *>(&control) != nullptr) { std::cout << "GroupBox"; }
+		else if (dynamic_cast<const UI::Control_::Label *>(&control) != nullptr) { std::cout << "Label"; }
+		else if (dynamic_cast<const UI::Control_::TextBox *>(&control) != nullptr) { std::cout << "TextBox"; }
+		else { std::cout << "Unknown"; }
+		std::cout << ',';
+		std::cout << '\n';
+	}
+
+	std::cout << padding << "  " << "Vis:" << control.IsThisVisible() << ',' << '\n';
+	std::cout << padding << "  " << "Hovering:" << control.IsHovering() << ',' << '\n';
+
+	{
+		const UI::Control_::BaseText * text = dynamic_cast<const UI::Control_::BaseText *>(&control);
+		if (text != nullptr)
+		{
+			std::cout << padding << "  ";
+			std::cout << "Text:" << '"' << (text -> GetText()) << '"';
+			std::cout << ',';
+			std::cout << '\n';
+		}
+	}
+
+	std::cout << padding << "  " << "MetaBoxBoarder:" << control.MetaBoxBoarder() << ',' << '\n';
+	std::cout << padding << "  " << "MetaBoxContent:" << control.MetaBoxContent() << ',' << '\n';
+	std::cout << padding << "  " << "BoxDisplay:" << control.BoxDisplay() << ',' << '\n';
+	std::cout << padding << "  " << "BoxBoarder:" << control.BoxBoarder() << ',' << '\n';
+	std::cout << padding << "  " << "BoxContent:" << control.BoxContent() << ',' << '\n';
+
+	std::cout << padding << "  ";
+	std::cout << "Children:";
+	if (control.Children.Count() == 0)
+	{
+		std::cout << "[]";
+	}
+	else
+	{
+		std::cout << "[\n";
+		for (unsigned int i = 0; i < control.Children.Count(); i++)
+		{
+			const UI::Control * c = control.Children[i];
+			if (c == nullptr)
+			{
+				std::cout << padding << "  " << "null\n";
+			}
+			else
+			{
+				Control_Tree_ToText(*c, padding + "  ");
+			}
+		}
+		std::cout << padding << "]";
+	}
+	std::cout << ',';
+	std::cout << '\n';
+
+	std::cout << padding;
+	std::cout << "}";
+	std::cout << '\n';
+}
+// ---- ToStringStream ----
+
+
+
+bool Light3DContext::IsHoveringControl() const
+{
+	//return (UIManager.Hovering() != nullptr && UIManager.Hovering() != &UIManager.Window);
+	return (UIManager.Window.Hovering() != nullptr);
+}
+
+
+
+GL::BlockBinding Light3DContext::LightBinding = 3;
+
+/* Light Indicators
+	Ambient
+	Direction
+		Indicator should point in Direction
+	Point
+		Light Bulb
+	Spot
+		Stage Light
+		make shorter
+		make it ignore Lighting, like other Indicators
+		put Lines that display the Cone
+		Line to display Center of Cone
+	change color of Indicators based on Color
+		have a seperate Texture Material
+		put other Color / Interpolate based on that other Material
+*/
+void Light3DContext::Light_Init()
+{
+	DirectoryInfo dir(MediaDirectory.Directory("YMT/Light"));
+	SceneObject_LightDirection::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraGenerate::RegularHexaHedron()));
+	SceneObject_LightSpot::DisplayObject      = &NewPolyHedraManagerBasic.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("Stage_Light.polyhedra"))));
+	SceneObject_LightAmbient::DisplayObject   = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("LightBulb.polyhedra"))));
+	SceneObject_LightPoint::DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("LightBulb.polyhedra"))));
+}
+void Light3DContext::Light_Free()
+{
+	LightManager.Clear();
+}
+
+
+
+void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
+{
+	if (obj != nullptr)
+	{
+		UserChange.IndicatorsShow();
+		UserChange.Set(obj -> GetTrans());
+	}
+	else
+	{
+		UserChange.MakeNone();
+		UserChange.IndicatorsHide();
+	}
+}
+void Light3DContext::UserChange_Init()
+{
+	DirectoryInfo dir(MediaDirectory.Directory("YMT/Meta/"));
+	Change3D::VectorF3::MoveAxisX_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisX.polyhedra"))));
+	Change3D::VectorF3::MoveAxisY_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisY.polyhedra"))));
+	Change3D::VectorF3::MoveAxisZ_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisZ.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingX_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingX.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingY_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingY.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingZ_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingZ.polyhedra"))));
+}
+void Light3DContext::UserChange_Free()
+{
+	UserChange.MakeNone();
+}
+
+
+
+// UI List for changing PolyHedra Pallet
+/*void Light3DContext::PolyHedraPalletChangeFunc(ClickArgs args)
+{
+	if (args.Action == Action::Press)
+	{
+		DoPolyHedraPalletChange = true;
+		{
+			UIPolyHedraPalletList.Show();
+			UIPolyHedraPalletList.List.ItemsClear();
+			UIPolyHedraPalletList.Object = nullptr;
+			// use PolyHedraManager instead of PalletManager
+			for (unsigned int i = 0; i < NewPolyHedraPalletManager.Pallets.Count(); i++)
+			{
+				NewPolyHedra::Pallet * pallet = NewPolyHedraPalletManager.Pallets[i];
+				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.ToString(), pallet);
+				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.Name(), pallet);
+				//FIX: FILE NOW IN ENTRY
+				(void)pallet;
+			}
+			//UIPolyHedraPalletList.UpdateStack();
+		}
+		//UIPolyHedraPalletList.Change(PolyHedraManager);
+	}
+}*/
+/*void Light3DContext::PolyHedraPalletUpdate()
+{
+	if (DoPolyHedraPalletChange)
+	{
+		if (!UIPolyHedraPalletList.IsVisible())
+		{
+			SceneObject_PolyHedraObject * obj = dynamic_cast<SceneObject_PolyHedraObject*>(SceneObject_Manager.Selected);
+			if (UIPolyHedraPalletList.Object != nullptr && obj != nullptr)
+			{
+				obj -> Data.DisplayObject = &NewPolyHedraManagerBasic.TakeDisplayObject(*((NewPolyHedra::Pallet *)UIPolyHedraPalletList.Object));
+			}
+			DoPolyHedraPalletChange = false;
+		}
+	}
+}*/
+
+
+
+void Light3DContext::ToSceneObjects(const PolyHedraPlacement & placement)
+{
+	PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
+	if (polyhedra == nullptr) { return; }
+	NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
+	NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
+	SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
+	SceneObject_Manager.Collection.Objects.Insert(obj);
+}
+void Light3DContext::ToSceneObjects(const PolyHedraArrangement & arrangement)
+{
+	for (unsigned int i = 0; i < arrangement.Placements.Count(); i++)
+	{
+		ToSceneObjects(arrangement.Placements[i]);
+	}
+	for (unsigned int i = 0; i < arrangement.Children.Count(); i++)
+	{
+		ToSceneObjects(*arrangement.Children[i]);
+	}
+}
+
+#include "SceneObject/General/Parsing.hpp"
+#include "FileParsing/TextCommand/ArgsStream.hpp"
+void Light3DContext::SceneLoad(FileInfo file)
+{
+	PolyHedraArrangement arrangement;
+
+	SceneParsingData parser(SceneObject_Manager, *this);
+	parser.Arrangement = &arrangement;
+	parser.ParseFile(file);
+
+	std::cout << "PolyHedraArrangement\n";
+	ToStringStream(arrangement, "");
+	ToSceneObjects(arrangement);
+}
+void Light3DContext::SceneSave(FileInfo file)
+{
+	std::stringstream ss;
+	file.SaveText(ss.str());
+}
+
+static SceneObject * TestSceneObject = nullptr;
+//#include "FileParsing/StringHelp/.hpp"
+#include "PolyHedra/Entry.hpp"
+void Light3DContext::SceneReMake()
+{
+	{
+		TestSceneObject = new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(
+			NewPolyHedraPalletManager.Take(
+				*PolyHedraManager.Take_Data(
+					MediaDirectory.File("YMT/Light/LightBulb.polyhedra")
+				)
+			)
+		), Trans3D());
+		UISceneObject.Change(TestSceneObject);
+		return;
+	}
+
+	std::cout << "Scene ReMake ....\n";
+
+	SceneObject_Manager.Clear();
+	{
+		for (unsigned int i = 0; i < PolyHedraManager.Entrys.Count(); i++)
+		{
+			PolyHedraEntry * entry = PolyHedraManager.Entrys[i];
+			delete entry -> Data;
+			delete entry;
+		}
+		PolyHedraManager.Entrys.Clear();
+		Light_Free();
+		UserChange_Free();
+	}
+	{
+		Light_Init();
+		UserChange_Init();
+	}
+
+	std::cout << "ArgumentFiles:\n";
+	ToStringStream(ArgumentFiles);
+
+	for (unsigned int i = 0; i < ArgumentFiles.Length(); i++)
+	{
+		const FileInfo & file = ArgumentFiles[i];
+		std::string type = file.Extension();
+		if (type == ".scene")
+		{
+			SceneLoad(file);
+		}
+		if (type == ".polyhedra") { }
+	}
+
+	std::cout << "Scene ReMake done\n";
+
+	//PolyHedraManager.ToInfo(std::cout);
+	//StringHelp::Test();
+}
+
+
+
+Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
+	: ContextBase()
+	, ArgumentFiles(files)
+	, LightBuffer(GL::BufferDataUsage::StreamDraw)
+{
+	MediaDirectory = DirectoryInfo("../../media/"); // Set Media Directory with MakeFile Macro ?
+
+	NewPolyHedraManager.PalletManager = &NewPolyHedraPalletManager;
+	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerBasic);
+	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerTSC);
+	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerUI);
+
+	UIManager.Window.ChildInsert(UISceneObject);
+	//UIManager.Window.ChildInsert(UIPolyHedraPalletList);
+
+	SceneObject_Manager.DisplayMode.Indicators = SceneObject_DisplayMode::EIndicators::Show;
+	SceneObject_Manager.DisplayMode.Objects = SceneObject_DisplayMode::EObjects::Full;
+}
+
+
+
+// NewPolyHedra ChangeMedia
+#include "NewPolyHedra/Init/Basic3D.hpp"
+#include "NewPolyHedra/Init/TransScaleColor3D.hpp"
+#include "NewPolyHedra/UserInterface/Init.hpp"
+
+//#include "Special/TransScaleColor3D/Display/Object.hpp"
+//#include "UI/PolyHedra/PolyHedraEntry.hpp"
+
+void Light3DContext::GraphicsMediaInit()
+{
+	std::cout << "Light3DContext::ChangeMedia ....\n";
+
+	// MultiformLayout.Clear()
+
+	NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerBasic.DisplayManager());
+	TransScaleColor3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerTSC.DisplayManager());
+	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerUI.DisplayManager());
+
+	UIManager.ChangeMedia(MediaDirectory, window.glfw_window);
+	Container::Array<Uniform::Layout*> layouts({
+		&UIManager.ControlManager.ShaderLayout,
+		&UIManager.TextManager.ShaderLayout,
+		&UIManager.GraphManager.ShaderLayout,
+	});
+	LayoutMultiform.Find(layouts);
+
+	std::cout << "Light3DContext::ChangeMedia done\n";
+}
+
+void Light3DContext::GraphicsCreate()
+{
+	std::cout << "Light3DContext::GraphicsCreate ....\n";
+
+	UIManager.GraphicsCreate();
+
+	LightBuffer.Create();
+
+	NewPolyHedraManager.GraphicsCreate();
+
+	std::cout << "Light3DContext::GraphicsCreate done\n";
+}
+void Light3DContext::GraphicsDelete()
+{
+	std::cout << "Light3DContext::GraphicsDelete ....\n";
+
+	UIManager.GraphicsDelete();
+
+	LightBuffer.Delete();
+
+	NewPolyHedraManager.GraphicsDelete();
+
+	std::cout << "Light3DContext::GraphicsDelete done\n";
+}
+
 #include "Light/BufferData.hpp"
 
-void Light3DContext::Draw()
+void Light3DContext::GraphicsMake()
 {
 	// Uniforms
 
@@ -559,9 +554,9 @@ void Light3DContext::Draw()
 	//ToStringStream(ObjectManagerBasic);
 	//ToStringStream(ObjectManagerTSC);
 	//std::cout << '\n';
-
-
-
+}
+void Light3DContext::GraphicsDraw()
+{
 	// Draw
 
 	GL::Enable(GL::Capability::DepthTest);
@@ -590,12 +585,124 @@ void Light3DContext::Draw()
 
 	NewPolyHedraManagerUI.GraphicsDrawFull();
 	NewPolyHedraManagerUI.GraphicsDrawWire();
+}
 
 
 
-	// Remove
+void Light3DContext::Make()
+{
+	std::cout << "Light3DContext::Make() ....\n";
 
-	NewPolyHedraManager.CleanObjects();
+	//window.DefaultColor = ColorF4(1.0f, 1.0f, 1.0f);
+	window.DefaultColor = ColorF4(0.1f, 0.1f, 0.1f);
+
+	// Color and Depth Values should be gotten from .scene
+	// maybe ViewPosition too
+	// but the Editor should not have DepthRange ?
+	View.Depth.Color = window.DefaultColor;
+	View.Depth.Factors.SetFar(400);
+	View.Depth.Range.SetMax(1.0f);
+	View.Depth.Range.SetMin(0.0f);
+	//View.Depth.Factors.SetFar(5000);
+//	View.Trans = Trans3D(VectorF3(0, 64, -2), EulerAngle3D());
+//	View.Trans = Trans3D(VectorF3(0, 430, -24), EulerAngle3D());
+	View.Trans = Trans3D(VectorF3(0, 0, -24), EulerAngle3D());
+
+	LayoutMultiform.Depth.ChangeData(View.Depth);
+	LayoutMultiform.FOV.ChangeData(View.FOV);
+
+	SceneReMake();
+
+	//UISceneObject.Hide();
+	//UIPolyHedraPalletList.Hide();
+
+	//UISceneObject.PolyHedraObject.PalletChange.ClickFunc.Assign(this, &Light3DContext::PolyHedraPalletChangeFunc);
+
+	Shader::Base::BindNone();
+	LightBuffer.BindBase(LightBinding);
+
+	LayoutMultiform.Lights.ChangeData(LightBinding);
+
+	std::cout << "Light3DContext::Make() done\n";
+}
+
+void Light3DContext::Init()
+{
+	GraphicsMediaInit();
+
+	std::cout << "Light3DContext::Init() ....\n";
+
+	GraphicsCreate();
+
+	UIManager.GraphicsInit();
+
+	std::cout << "Light3DContext::Init() done\n";
+
+	Make();
+}
+void Light3DContext::Free()
+{
+	std::cout << "Light3DContext::Free() ....\n";
+
+	GraphicsDelete();
+
+	std::cout << "Light3DContext::Free() done\n";
+}
+
+
+
+// Scrolling to change move Speed
+// View Distance from View Center ?
+void Light3DContext::User(FrameTime frame_time)
+{
+	if (window.KeyBoardManager[Keys::Tab].State == State::Press) { window.MouseManager.CursorModeToggle(); }
+	if (window.MouseManager.CursorModeIsLocked())
+	{
+		Trans3D trans = window.MoveSpinFromKeysCursor();
+
+		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down) { trans.Position *= 10; }
+		trans.Position *= 20;
+		trans.Rotation *= View.FOV.ToRadians() * 0.05f;
+
+		trans.Position *= frame_time.Delta;
+		trans.Rotation *= frame_time.Delta;
+
+		View.ChangeAbsoluteFlatY(trans);
+	}
+	// update ViewRay here
+
+	UIManager.UpdateMouse(window.MouseManager.CursorPosition());
+	UIManager.Update();
+
+	if (window[Keys::Enter] == State::Press)
+	{
+		if (UISceneObject.IsVisible())
+		{ UISceneObject.Hide(); }
+		else
+		{ UISceneObject.Show(); }
+	}
+
+	if (window[Keys::Delete] == State::Press)
+	{
+		SceneObject_Manager.SelectedRemove();
+		UserChange_ChangeObject(SceneObject_Manager.Selected);
+	}
+
+	/*if (window[Keys::Insert] == State::Press)
+	{
+		NewPolyHedra::Basic3D::DisplayObject * manager = &NewPolyHedraManagerBasic.TakeDisplayObject(NewPolyHedraPalletManager.Take(*Cube));
+		Collection.Objects.Insert(new SceneObject_PolyHedraObject(manager, Trans3D()));
+	}*/
+
+	if (window[Keys::D1] == State::Press) { SceneObject_Manager.DisplayMode.ObjectsCycle(); }
+	if (window[Keys::D2] == State::Press) { SceneObject_Manager.DisplayMode.IndicatorsCycle(); }
+
+	if (window[Keys::F5] == State::Press)
+	{
+		SceneReMake();
+	}
+
+	// do Hover and Select in this function as well ?
 }
 
 
@@ -704,65 +811,9 @@ void Light3DContext::ViewFunc()
 
 
 
-/* Control_Tree_ToString
-	[
-		{ Type:"", Vis:0, Text:"", Children:[
-		] }
-	]
-*/
-#include "Control/General/BaseText.hpp"
-#include "Control/Controls/TextBox.hpp"
-__attribute__((unused)) static void Control_Tree_ToText(const UI::Control & control, std::string padding)
-{
-	std::cout << padding;
-	std::cout << "{ ";
-	{
-		std::cout << "Type:";
-		if (dynamic_cast<const UI::Control_::Button *>(&control) != nullptr) { std::cout << "Button"; }
-		else if (dynamic_cast<const UI::Control_::GroupBox *>(&control) != nullptr) { std::cout << "GroupBox"; }
-		else if (dynamic_cast<const UI::Control_::Label *>(&control) != nullptr) { std::cout << "Label"; }
-		else if (dynamic_cast<const UI::Control_::TextBox *>(&control) != nullptr) { std::cout << "TextBox"; }
-		else { std::cout << "Unknown"; }
-		std::cout << ", ";
-	}
-	std::cout << "Vis:" << control.IsThisVisible();
-	std::cout << ", ";
-	{
-		const UI::Control_::BaseText * text = dynamic_cast<const UI::Control_::BaseText *>(&control);
-		if (text != nullptr)
-		{
-			std::cout << "Text:" << '"' << (text -> GetText()) << '"';
-			std::cout << ", ";
-		}
-	}
-	std::cout << "Children:";
-	if (control.Children.Count() == 0)
-	{
-		std::cout << "[]";
-	}
-	else
-	{
-		std::cout << "[\n";
-		for (unsigned int i = 0; i < control.Children.Count(); i++)
-		{
-			const UI::Control * c = control.Children[i];
-			if (c == nullptr)
-			{
-				std::cout << padding << "  " << "null\n";
-			}
-			else
-			{
-				Control_Tree_ToText(*c, padding + "  ");
-			}
-		}
-		std::cout << padding << "]";
-	}
-	std::cout << " }";
-	std::cout << '\n';
-}
-
+//#include "NewPolyHedra/UserInterface/Object.hpp"
 //static unsigned int DisplayTestIndex = 0;
-__attribute__((unused)) static void DisplayTest(const DisplaySize & display_size, const View3D & view, PolyHedra & polyHedra, const Trans3D & trans)
+/*__attribute__((unused)) static void DisplayTest(const DisplaySize & display_size, const View3D & view, PolyHedra & polyHedra, const Trans3D & trans)
 {
 	NewPolyHedra::UserInterface::Object obj(polyHedra);
 	obj.Data().Size = VectorF2(20, 20);
@@ -799,44 +850,45 @@ __attribute__((unused)) static void DisplayTest(const DisplaySize & display_size
 	rot = rot.reverse(trans.Rotation);
 
 	obj.Data().Rot = rot;
-}
+}*/
+////DisplayProjectTestCode. put this in Frame()
+//{
+//	//if (window[Keys::PageUp  ] == State::Press) { DisplayTestIndex++; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
+//	//if (window[Keys::PageDown] == State::Press) { DisplayTestIndex--; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
+//	//{
+//	//	static Trans3D trans(VectorF3(0, 0, 0), EulerAngle3D::Degrees(60, 15, 30));
+//	//	//trans.Rotation.Y2 += Angle::Degrees(15) * frame_time.Delta;
+//	//	//trans.Rotation.X1 += Angle::Degrees(20) * frame_time.Delta;
+//	//	//trans.Rotation.Z0 += Angle::Degrees(25) * frame_time.Delta;
+//	//	TransScaleColor3D::Object obj(*Cube);
+//	//	obj.Data().Trans = trans;
+//	//	obj.Data().Scale = 8;
+//	//	obj.ShowWire();
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, -8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, -8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, -8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, -8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, +8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, +8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, +8))));
+//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, +8))));
+//	//}
+//}
 
 void Light3DContext::Frame(FrameTime frame_time)
 {
-	static float frameSum = 0;
-	frameSum += frame_time.Delta;
-
 	User(frame_time);
 
-	PolyHedraPalletUpdate();
+	//PolyHedraPalletUpdate();
 	SceneObject_Manager.Update();
 
 	ViewFunc();
 
-	//if (window[Keys::PageUp  ] == State::Press) { DisplayTestIndex++; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
-	//if (window[Keys::PageDown] == State::Press) { DisplayTestIndex--; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
-	/*{
-		static Trans3D trans(VectorF3(0, 0, 0), EulerAngle3D::Degrees(60, 15, 30));
-		//trans.Rotation.Y2 += Angle::Degrees(15) * frame_time.Delta;
-		//trans.Rotation.X1 += Angle::Degrees(20) * frame_time.Delta;
-		//trans.Rotation.Z0 += Angle::Degrees(25) * frame_time.Delta;
-		TransScaleColor3D::Object obj(*Cube);
-		obj.Data().Trans = trans;
-		obj.Data().Scale = 8;
-		obj.ShowWire();
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, -8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, -8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, -8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, -8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, +8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, +8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, +8))));
-		DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, +8))));
-	}*/
-
 	if (window[Keys::Menu] == State::Press) { Control_Tree_ToText(UISceneObject, ""); }
 
-	Draw();
+	GraphicsMake();
+	GraphicsDraw();
+	NewPolyHedraManager.CleanObjects();
 }
 
 void Light3DContext::Resize(DisplaySize display_size)

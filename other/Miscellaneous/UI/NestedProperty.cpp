@@ -6,8 +6,7 @@ UI::NestedProperty::NestedProperty(const char * name)
 	: UI::Control_::GroupBox()
 	, Toggle()
 {
-//	AutoAnchorYType = EAutoAnchorType::StackMinFit;
-	AutoAnchorYType = EAutoAnchorType::StackMin;
+	StackYType = EStackType::Min;
 
 	//Toggle.Anchor.X.AnchorBoth(0, 0);
 	Toggle.Make_Anchor_X_Both(nullptr, nullptr);
@@ -44,9 +43,9 @@ void UI::NestedProperty::Minimize()
 }
 void UI::NestedProperty::ExpansionChanged()
 {
-	AutoAnchorUpdate();
+	StackUpdate();
 	AutoFitMinY();
-	// make a seperate AutoAnchor function for this stuff ?
+	// make a seperate Stack function for this stuff ?
 
 	NestedProperty * control = dynamic_cast<NestedProperty *>(Parent());
 	if (control != nullptr)

@@ -47,13 +47,13 @@ void UI::Control_::ScrollContent::AnchorUpdate()
 	Box.ScrollCalc();
 }
 
-void UI::Control_::ScrollContent::AutoAnchorUpdate()
+void UI::Control_::ScrollContent::StackUpdate()
 {
-//	std::cout << "==== AutoAnchorUpdate base\n";
-	Control::AutoAnchorUpdate();
-//	std::cout << "==== AutoAnchorUpdate ....\n";
+//	std::cout << "==== StackUpdate base\n";
+	Control::StackUpdate();
+//	std::cout << "==== StackUpdate ....\n";
 	Box.ScrollCalc();
-//	std::cout << "==== AutoAnchorUpdate done\n";
+//	std::cout << "==== StackUpdate done\n";
 }
 
 
@@ -81,7 +81,7 @@ UI::Control_::ScrollBox::ScrollBox()
 	//Content.Anchor.Y.AnchorMarginBoth(0, 0); // Content Y is not determined by Anchor ?
 	Content.Make_Anchor_X_Both(nullptr, &ScrollBar);
 	Content.Make_Anchor_Y_Both(nullptr, nullptr);
-	Content.AutoAnchorYType = Control::EAutoAnchorType::StackMin;
+	Content.StackYType = Control::EStackType::Min;
 
 	Control::ChildInsert(Content);
 	Control::ChildInsert(ScrollBar);
@@ -93,17 +93,17 @@ UI::Control_::ScrollBox::ScrollBox()
 void UI::Control_::ScrollBox::ChildInsert(Control & control)
 {
 	Content.ChildInsert(control);
-	Content.AutoAnchorUpdateRequest();
+	Content.StackUpdateRequest();
 }
 void UI::Control_::ScrollBox::ChildRemove(Control & control)
 {
 	Content.ChildRemove(control);
-	Content.AutoAnchorUpdateRequest();
+	Content.StackUpdateRequest();
 }
 void UI::Control_::ScrollBox::ChildClear()
 {
 	Content.ChildClear();
-	Content.AutoAnchorUpdate();
+	Content.StackUpdate();
 }
 
 

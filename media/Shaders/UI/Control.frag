@@ -54,10 +54,15 @@ const vec4 col_min_y = vec4(1, 0, 0, 1);
 const vec4 col_max_x = vec4(0, 1, 0, 1);
 const vec4 col_max_y = vec4(0, 0, 1, 1);
 
-const float factor_min_x = 1.0 + 0.05;
-const float factor_min_y = 1.0 + 0.10;
-const float factor_max_x = 1.0 - 0.05;
-const float factor_max_y = 1.0 - 0.10;
+//const float factor_min_x = 1.0 + 0.05;
+//const float factor_min_y = 1.0 + 0.10;
+//const float factor_max_x = 1.0 - 0.05;
+//const float factor_max_y = 1.0 - 0.10;
+
+const float factor_min_x = 0.0;
+const float factor_min_y = 0.0;
+const float factor_max_x = 0.0;
+const float factor_max_y = 0.0;
 
 void main()
 {

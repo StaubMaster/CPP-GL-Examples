@@ -86,8 +86,8 @@ TestSelector::TestSelector()
 	ChildInsert(TestListButton);
 	ChildInsert(DirectoryNavigatorButton);
 
-	//AutoAnchorYType = EAutoAnchorType::StackMinFit;
-	AutoAnchorYType = EAutoAnchorType::StackMin;
+	//StackYType = EStackType::StackMinFit;
+	StackYType = EStackType::StackMin;
 }
 
 #include "new.hpp"
