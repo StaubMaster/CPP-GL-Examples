@@ -111,14 +111,22 @@ class Control_Box
 	protected: public:
 	enum class EStackType // AutoStacker
 	{
-		None,
-		Min,
+		None, // dont Stack Children
+		Min, // Stack Children from Min while keeping Child Size
 	};
 	EStackType		StackXType = EStackType::None;
 	EStackType		StackYType = EStackType::None;
 	protected: public:
-	BoxF2			StackDist;
-	VectorF2		StackSize;
+	enum class EStackSizeType // AutoStacker
+	{
+		None, // ignore StackSize for Size
+		//Min, // use StackSize as Min of Size
+		//Max, // use StackSize as Max of Size
+		Both, // use StackSize as Size
+	};
+	EStackSizeType		StackSizeXType = EStackSizeType::None;
+	EStackSizeType		StackSizeYType = EStackSizeType::None;
+	VectorF2			StackSize;
 
 	protected:		bool	StackUpdateIsRequested = false;
 	public:			void	StackUpdateRequest();
@@ -127,28 +135,7 @@ class Control_Box
 	private:	virtual	void	StackUpdate_StackBox() = 0;
 	private:	virtual	void	StackUpdate_Y_Min() = 0;
 
-	/* should Children be able to effect Parent ?
-		normal Controls dont do that ?
-		the only ones I can think of are HTML
-		HTML is very complex
-		Controls can have Maximum and Minimum Sizes
-		they also auto arange themselves
-		which is what I want
-		changing Children to is easy
-		maybe make another to automatically make all Children use the "Both" Anchor
-		making the Parent fit the Children is not really needed
-	*/
-	public:		virtual	void	AutoFitMinY() = 0;
-	/* replace Fit
-		make FitX() and FitY() functions
-		changes Size to fit the highest / lowest Children
-		checking for lowest child only makes sense if they are stacked from highest
-		Make_Anchor_X_Fit_Min()
-		{
-			finds Max Child
-			chanes Size to fit that
-		}
-	*/
+
 
 	public:
 	virtual ~Control_Box() = default;

@@ -63,7 +63,6 @@ class Control : public Control_Container, public Control_Display, public Control
 
 	private:			void	StackUpdate_StackBox() override;
 	private:			void	StackUpdate_Y_Min() override;
-	public:				void	AutoFitMinY() override;
 
 	protected:	virtual	BoxF2	DisplayBoxBoarderMeta() const override;
 	protected:	virtual	BoxF2	DisplayBoxBoarder() const override;

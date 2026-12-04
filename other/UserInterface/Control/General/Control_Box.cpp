@@ -199,9 +199,20 @@ void UI::Control_Box::StackUpdate()
 		default: break;
 	}
 
-	StackDist = BoxF2(VectorF2(1.0f / 0.0f), VectorF2(1.0f / 0.0f));
 	StackUpdate_StackBox();
-	//StackSize
+
+	switch (StackSizeXType)
+	{
+		case EStackSizeType::None: break;
+		default: break;
+	}
+
+	switch (StackSizeYType)
+	{
+		case EStackSizeType::None: break;
+		case EStackSizeType::Both: PaddingBox_Set_Y_Size(StackSize.Y); AnchorUpdateRequest(); break;
+		default: break;
+	}
 
 	StackUpdateIsRequested = false;
 }
