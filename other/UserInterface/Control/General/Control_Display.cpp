@@ -46,16 +46,9 @@ void UI::Control_Display::RelayHide() { }
 
 void UI::Control_Display::Update()
 {
-	//StackUpdateResolve();
 	if (StackUpdateIsRequested)			{ StackUpdate(); }
-
-	//BoxUpdateResolve();
-
-	//AnchorUpdateResolve();
+	if (SizeLimitUpdateIsRequested)		{ SizeLimitUpdate(); }
 	if (AnchorUpdateIsRequested)		{ AnchorUpdate(); }
 
-	//ColorUpdateResolve();
-
-	//DisplayUpdateResolve();
 	if (DisplayUpdateIsRequested)		{ DisplayUpdate(); }
 }

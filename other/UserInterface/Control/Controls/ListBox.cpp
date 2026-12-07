@@ -38,7 +38,7 @@ UI::Control_::ListBox::Item::Item(UI::Control_::ListBox & listBox, unsigned int 
 
 
 
-//	SizeMargin = BoxF2(VectorF2(0.0f), VectorF2(0.0f));
+//	BoxMargin = BoxF2(VectorF2(0.0f), VectorF2(0.0f));
 	//AnchorXTypeMarginBoth(0, 0);
 	Make_Anchor_X_Both(nullptr, nullptr); // ?
 

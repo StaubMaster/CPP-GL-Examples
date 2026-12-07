@@ -28,7 +28,7 @@ UI::Control_::TextBox::TextBox()
 	AnchorSize = VectorF2(50, 25);
 
 	float padding = 0;
-	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	BoxPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(1.0f, 1.0f, 1.0f);
 	ColorHover = ColorF4(0.875f, 0.875f, 0.875f);

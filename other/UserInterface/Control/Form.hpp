@@ -10,8 +10,8 @@
 
 	make Optional ?
 	area for Children should not include Bar
-	SizeBoarder is different not default
-	BoxContent is determined calculated from SizeBoarder
+	BoxBoarder is different not default
+	BoxContent is determined calculated from BoxBoarder
 	override BoxUpdate
 */
 

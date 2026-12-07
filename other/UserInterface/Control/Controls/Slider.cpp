@@ -127,7 +127,7 @@ UI::Control_::Slider::Slider()
 	AnchorSize = VectorF2(75, 20);
 
 	float padding = 0;
-	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	BoxPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(0.375f, 0.375f, 0.375f);
 	ColorHover = ColorF4(0.25f, 0.25f, 0.25f);

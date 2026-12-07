@@ -28,7 +28,7 @@ UI::Control_::Button::Button()
 	AnchorSize = VectorF2(75, 20);
 
 	float padding = 0;
-	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	BoxPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(0.625f, 0.625f, 0.625f);
 	ColorHover = ColorF4(0.5f, 0.5f, 0.5f);

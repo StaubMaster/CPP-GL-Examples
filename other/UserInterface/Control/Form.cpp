@@ -44,14 +44,14 @@ UI::Control_::Form::Form()
 
 UI::Control_::Form::EBoxChangeType UI::Control_::Form::FindChangingArea(VectorF2 mouse) const
 {
-	BoxF2 SizeBoarder;
-	SizeBoarder.Min = BoxDisplay().Min + 10.0f;
-	SizeBoarder.Max = BoxDisplay().Max - 10.0f;
+	BoxF2 BoxBoarder;
+	BoxBoarder.Min = BoxDisplay().Min + 10.0f;
+	BoxBoarder.Max = BoxDisplay().Max - 10.0f;
 
-	BoxF2 MinX_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(SizeBoarder  .Min.X, BoxDisplay().Max.Y));
-	BoxF2 MaxX_Box(VectorF2(SizeBoarder  .Max.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
-	BoxF2 MinY_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, SizeBoarder  .Min.Y));
-	BoxF2 MaxY_Box(VectorF2(BoxDisplay().Min.X, SizeBoarder  .Max.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
+	BoxF2 MinX_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxBoarder  .Min.X, BoxDisplay().Max.Y));
+	BoxF2 MaxX_Box(VectorF2(BoxBoarder  .Max.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
+	BoxF2 MinY_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxBoarder  .Min.Y));
+	BoxF2 MaxY_Box(VectorF2(BoxDisplay().Min.X, BoxBoarder  .Max.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
 
 	bool MinX_Hovering = MinX_Box.ContainsExclusive(mouse).All(true);
 	bool MinY_Hovering = MinY_Box.ContainsExclusive(mouse).All(true);
@@ -94,8 +94,8 @@ void UI::Control_::Form::ChangeAnchorBox(BoxF2 box, EBoxChangeType type)
 		BoxF2 meta_box = Window_ -> Box();
 
 		BoxF2 margin_box;
-		margin_box.Min = meta_box.Min + SizeMargin.Min;
-		margin_box.Max = meta_box.Max - SizeMargin.Max;
+		margin_box.Min = meta_box.Min + BoxMargin.Min;
+		margin_box.Max = meta_box.Max - BoxMargin.Max;
 
 		Bool2 limit_min = box.Min <= margin_box.Min;
 		Bool2 limit_max = box.Max >= margin_box.Max;

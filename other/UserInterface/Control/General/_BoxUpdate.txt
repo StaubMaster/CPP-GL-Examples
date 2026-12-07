@@ -1,50 +1,45 @@
-organize Box Update stuff better,
-	combine Stack into Box Update
+
+Stack()
+	Stack only changes Children
+	it does not change this
+	it does not need this
+
+StackSize()
+	only needs children
+	it does not need this
+	it only changes StackSize, which is a Cache Value
+	it is also done by Stack() automatically
+
+SizeLimit
+	should be enforeced whenever Size is changed ?
+	Anchor==Both should be able to override SizeLimit
+
+Anchor
+	changed
+		Dist
+			this is eighter calculated in AnchorUpdate
+			of changed by MarginBox_Set_...
+			which are used in Make_Anchor_...
+			which are used by Stack
+			however
+			these also set the Anchor, so the Dist (and Size) are the Values that are "constant" to the Anchor
+		Size
+			this can be set automatically be Stack, or by the User
+			or calculated in AnchorUpdate
+	needed
+		Dist
+			this is needed for BoxDisplay (and derived Box... functions)
+		Size
+			this is used in AnchorUpdate to calculate the missing Dist
+			besides that it is not needed anywhere else ?
+		the Box... functions could be rewritten to only ever use the "constant" Anchor Values, at that point the other Anchor Values would only be needed when changing Anchor
+		but keeping them up to date would be best
+		change AnchorUpdate to not rely on Parent.Dist to calculate own stuff
+		so that AnchorUpdate could be done out of order
 
 
 
-
-
-changes to Visibility : effects Parent Stack
-changes to Stack : effects StackSize
-changes to StackSize : effects Parent AnchorSize (sometimes)
-changes to AnchorSize : effects Parent Stack
-
-changes to AnchorDist : effects AnchorSize & Children AnchorSize
-
-
-
-Changing:
-	Visibility (effects Box but is itself not effected by it)
-	AnchorDist
-	AnchorSize
-	AnchorNormal (not really used)
-	Stack (Children AnchorDist , AnchorSize)
-	StackSize
-
-
-
-AnchorDist:
-	Parent Box
-
-AnchorSize:
-	StackSize
-	Parent (AnchorType Both)
-	fixed (AnchorType Min , Max)
-
-
-
-
-
-Idea:
-BoxUpdate_Recursive()
-{
-	BoxUpdate0();
-	for (Children)
-	{
-		Children.BoxUpdate_Recursive();
-	}
-	BoxUpdate1();
-}
-stuff that might effect Children is done in BoxUpdate0()
-stuff that might be effected by Children is done in BoxUpdate1()
+do Children on Stack need to update Anchor ?
+	Dist.Min is set by Stack, and "constant" after that
+	Size is "constant"
+	Dist.Max, requires Parent.Size

@@ -7,7 +7,7 @@ UI::Control_::BaseText::BaseText()
 	: Control()
 {
 	float padding = 0;
-	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	BoxPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	TextObjectData.Display = true;
 

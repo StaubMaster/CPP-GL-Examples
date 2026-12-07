@@ -7,7 +7,7 @@ UI::NestedProperty::NestedProperty(const char * name)
 	, Toggle()
 {
 	StackYType = EStackType::Min;
-	StackSizeYType = EStackSizeType::Both;
+	SizeLimitYType = ESizeLimitType::Both;
 
 	//Toggle.AnchorXTypeBoth(0, 0);
 	Toggle.Make_Anchor_X_Both(nullptr, nullptr);
@@ -44,7 +44,7 @@ void UI::NestedProperty::Minimize()
 }
 void UI::NestedProperty::ExpansionChanged()
 {
-	StackUpdate();
+	StackUpdate(); // try to get rid of this. this should be done internally
 
 	NestedProperty * control = dynamic_cast<NestedProperty *>(Parent());
 	if (control != nullptr)

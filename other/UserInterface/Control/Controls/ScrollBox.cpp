@@ -144,8 +144,8 @@ void UI::Control_::ScrollBox::ScrollCalc()
 }
 void UI::Control_::ScrollBox::ScrollFunc(float val)
 {
-	Content.SizePadding.Min.Y = 5.0f - val;
-	Content.SizePadding.Max.Y = 5.0f + val;
+	Content.BoxPadding.Min.Y = 5.0f - val;
+	Content.BoxPadding.Max.Y = 5.0f + val;
 	//Content.BoxUpdateRequestRecursive();
 	Content.AnchorUpdateRequest();
 }

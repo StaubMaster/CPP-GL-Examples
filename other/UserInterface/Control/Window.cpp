@@ -253,16 +253,7 @@ void UI::Control_::Window::Update()
 
 
 
-UI::Control_::Window::Window()
-{
-//	AnchorXType = EAnchorType::Both;
-//	AnchorYType = EAnchorType::Both;
-//	AnchorDist.Min = VectorF2(0, 0);
-//	AnchorDist.Max = VectorF2(0, 0);
-//	ColorDefault = ColorF4(0, 0, 0);
-//	ColorHover = ColorF4(0, 0, 0);
-//	MakeTransparent();
-}
+UI::Control_::Window::Window() { }
 
 
 
