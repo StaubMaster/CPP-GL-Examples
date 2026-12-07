@@ -1,6 +1,6 @@
 #include "Control/Controls/TextBox.hpp"
 #include "Control/Graphics/Manager.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 
 #include "Text/Manager.hpp"
 #include <math.h>
@@ -23,12 +23,12 @@ ColorF4 UI::Control_::TextBox::Color() const
 
 UI::Control_::TextBox::TextBox()
 {
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	AnchorSize = VectorF2(50, 25);
 
 	float padding = 0;
-	AnchorPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(1.0f, 1.0f, 1.0f);
 	ColorHover = ColorF4(0.875f, 0.875f, 0.875f);

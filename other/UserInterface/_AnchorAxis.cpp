@@ -1,5 +1,5 @@
 #include "AnchorAxis.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 #include "ValueType/Box/F1.hpp"
 
 
@@ -36,22 +36,22 @@ void AnchorAxis::ChangeBox(
 
 void AnchorAxis::Update(float size)
 {
-	if (Anchor == AnchorType::Both)
+	if (Anchor == EAnchorType::Both)
 	{
 		Size = size - (DistMin + DistMax);
 		NormalCenter = (DistMin + (Size / 2)) / size;
 	}
-	else if (Anchor == AnchorType::Min)
+	else if (Anchor == EAnchorType::Min)
 	{
 		DistMax = size - (DistMin + Size);
 		NormalCenter = (DistMin + (Size / 2)) / size;
 	}
-	else if (Anchor == AnchorType::Max)
+	else if (Anchor == EAnchorType::Max)
 	{
 		DistMin = size - (DistMax + Size);
 		NormalCenter = (DistMin + (Size / 2)) / size;
 	}
-	else if (Anchor == AnchorType::None)
+	else if (Anchor == EAnchorType::None)
 	{
 		DistMin = (size * NormalCenter) - (Size / 2);
 		DistMax = size - (DistMin + Size);

@@ -5,9 +5,17 @@
 
 SceneObjectUI::SceneObjectUI()
 	: Form()
+	, Content()
 {
 	Make_Anchor_X_Min(nullptr, 400);
 	Make_Anchor_Y_Min(nullptr, 400);
+
+	Content.Make_Anchor_X_Both(nullptr, nullptr);
+	Content.Make_Anchor_Y_Both(nullptr, nullptr);
+	Content.StackUpdate();
+	ChildInsert(&Content);
+
+	StackUpdate();
 }
 
 #include "SceneObject/PolyHedraObject.hpp"
@@ -23,11 +31,15 @@ SceneObjectUI::SceneObjectUI()
 
 void SceneObjectUI::Change(::SceneObject * obj)
 {
-	ChildRemove(ObjectUI);
-	delete ObjectUI;
-	ObjectUI = nullptr;
+	if (ObjectUI != nullptr)
+	{
+		Content.ChildRemove(ObjectUI);
+		delete ObjectUI;
+		ObjectUI = nullptr;
+	}
 
 	Object = obj;
+
 	if (ObjectUI == nullptr)
 	{
 		SceneObject_PolyHedraObject * cast = dynamic_cast<SceneObject_PolyHedraObject*>(obj);
@@ -36,7 +48,6 @@ void SceneObjectUI::Change(::SceneObject * obj)
 			UI::LogicalObject * obj_ui = new UI::LogicalObject();
 			obj_ui -> Change(&(cast -> Data));
 			ObjectUI = obj_ui;
-			ChildInsert(obj_ui);
 		}
 	}
 
@@ -48,7 +59,6 @@ void SceneObjectUI::Change(::SceneObject * obj)
 			UI::LightBase * obj_ui = new UI::LightBase("LightAmbient");
 			obj_ui -> Change(cast -> Light);
 			ObjectUI = obj_ui;
-			ChildInsert(obj_ui);
 		}
 	}
 
@@ -60,7 +70,6 @@ void SceneObjectUI::Change(::SceneObject * obj)
 			UI::LightDirection * obj_ui = new UI::LightDirection("LightSolar");
 			obj_ui -> Change(cast -> Light);
 			ObjectUI = obj_ui;
-			ChildInsert(obj_ui);
 		}
 	}
 
@@ -72,12 +81,12 @@ void SceneObjectUI::Change(::SceneObject * obj)
 			UI::LightSpot * obj_ui = new UI::LightSpot("LightSpot");
 			obj_ui -> Change(cast -> Light);
 			ObjectUI = obj_ui;
-			ChildInsert(obj_ui);
 		}
 	}
 
 	if (ObjectUI != nullptr)
 	{
+		Content.ChildInsert(ObjectUI);
 		ObjectUI -> Make_Anchor_X_Both(nullptr, nullptr);
 		ObjectUI -> Make_Anchor_Y_Both(nullptr, nullptr);
 	}

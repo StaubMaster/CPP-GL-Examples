@@ -1,5 +1,5 @@
 #include "Control/Controls/Button.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 #include "User/MouseArgs.hpp"
 #include "Text/Manager.hpp"
 #include <math.h>
@@ -23,12 +23,12 @@ ColorF4 UI::Control_::Button::Color() const
 UI::Control_::Button::Button()
 	: BaseText()
 {
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	AnchorSize = VectorF2(75, 20);
 
 	float padding = 0;
-	AnchorPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(0.625f, 0.625f, 0.625f);
 	ColorHover = ColorF4(0.5f, 0.5f, 0.5f);

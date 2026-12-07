@@ -9,7 +9,7 @@ UI::NestedProperty::NestedProperty(const char * name)
 	StackYType = EStackType::Min;
 	StackSizeYType = EStackSizeType::Both;
 
-	//Toggle.Anchor.X.AnchorBoth(0, 0);
+	//Toggle.AnchorXTypeBoth(0, 0);
 	Toggle.Make_Anchor_X_Both(nullptr, nullptr);
 	Toggle.SetText(name);
 	Toggle.ClickFunc.Assign(this, &NestedProperty::ToggleFunc);
@@ -45,8 +45,6 @@ void UI::NestedProperty::Minimize()
 void UI::NestedProperty::ExpansionChanged()
 {
 	StackUpdate();
-	//AutoFitMinY();
-	// make a seperate Stack function for this stuff ?
 
 	NestedProperty * control = dynamic_cast<NestedProperty *>(Parent());
 	if (control != nullptr)

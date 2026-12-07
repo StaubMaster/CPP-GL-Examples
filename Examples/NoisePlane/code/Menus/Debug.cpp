@@ -6,11 +6,11 @@
 float CheckBoxText::Place(float y, const char * str)
 {
 	float x = 0.0f;
-	Check.Anchor.X.AnchorMax(0.0f);
-	Check.Anchor.Y.AnchorMin(y);
+	Check.AnchorXTypeMax(0.0f);
+	Check.AnchorYTypeMin(y);
 	x = Check.Anchor.X.GetMaxSize();
-	Label.Anchor.X.AnchorBoth(0.0f, x);
-	Label.Anchor.Y.AnchorMin(y);
+	Label.AnchorXTypeBoth(0.0f, x);
+	Label.AnchorYTypeMin(y);
 	Label.SetText(str);
 	return Label.Anchor.Y.GetMinSize();
 }
@@ -27,8 +27,8 @@ DebugMenu::DebugMenu(ContextNoisePlane & context)
 	: UI::Control::Form()
 	, Context(context)
 {
-	Anchor.X.AnchorMin(0, 360.0f);
-	Anchor.Y.AnchorBoth(0, 0);
+	AnchorXTypeMin(0, 360.0f);
+	AnchorYTypeBoth(0, 0);
 
 	float y = 0.0f;
 

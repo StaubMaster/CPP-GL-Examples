@@ -5,9 +5,6 @@ FANCY_NAME := UserInterface
 ################################################################
 
 FILES := \
-	AnchorAxis.cpp \
-	Anchor2D.cpp \
-\
 	Control/Graphics/Main/Data.cpp \
 	Control/Graphics/Main/Layout.cpp \
 	Control/Graphics/Inst/Data.cpp \

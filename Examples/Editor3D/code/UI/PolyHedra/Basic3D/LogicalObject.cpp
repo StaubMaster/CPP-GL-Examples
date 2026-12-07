@@ -20,6 +20,7 @@ UI::LogicalObject::LogicalObject()
 
 	Change(nullptr);
 
+	StackUpdate();
 	Minimize();
 }
 
@@ -41,13 +42,13 @@ void UI::LogicalObject::Change(::NewPolyHedra::Basic3D::LogicalObject * obj)
 
 	if (Object != nullptr)
 	{
-		Show();
+		//Show();
 		DisplayObject.Change(dynamic_cast<NewPolyHedra::Basic3D::DisplayObject*>(Object -> DisplayObject));
 		Trans.Change(&(Object -> Data.Trans));
 	}
 	else
 	{
-		Hide();
+		//Hide();
 		DisplayObject.Change(nullptr);
 		Trans.Change(nullptr);
 	}

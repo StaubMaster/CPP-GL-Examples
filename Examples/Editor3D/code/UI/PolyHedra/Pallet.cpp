@@ -21,6 +21,7 @@ UI::PolyHedraPallet::PolyHedraPallet()
 	ChildInsert(PolyHedraObject);
 	Change(nullptr);
 
+	StackUpdate();
 	Minimize();
 }
 
@@ -61,12 +62,12 @@ void UI::PolyHedraPallet::Change(::NewPolyHedra::Pallet * obj)
 
 	if (Object != nullptr)
 	{
-		Show();
+		//Show();
 		PolyHedraObject.Change(Object -> Object);
 	}
 	else
 	{
-		Hide();
+		//Hide();
 		PolyHedraObject.Change(nullptr);
 	}
 }

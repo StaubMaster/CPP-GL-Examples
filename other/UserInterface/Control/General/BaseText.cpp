@@ -7,7 +7,7 @@ UI::Control_::BaseText::BaseText()
 	: Control()
 {
 	float padding = 0;
-	AnchorPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	TextObjectData.Display = true;
 
@@ -81,7 +81,7 @@ void UI::Control_::BaseText::AnchorUpdate()
 
 	if (MetaIs())
 	{
-		TextObjectData.Bound = BoxBoarder().InnerBox(DisplayBoxBoarder());
+		TextObjectData.Bound = BoxCulling().InnerBox(DisplayBoxCulling());
 	}
 	else
 	{

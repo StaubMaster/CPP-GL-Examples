@@ -8,8 +8,8 @@ ListForm::ListForm()
 	: UI::Control_::Form()
 	, List()
 {
-	//List.Anchor.X.AnchorBoth(0, 0);
-	//List.Anchor.Y.AnchorBoth(0, 0);
+	//List.AnchorXTypeBoth(0, 0);
+	//List.AnchorYTypeBoth(0, 0);
 	List.Make_Anchor_X_Both(nullptr, nullptr);
 	List.Make_Anchor_Y_Both(nullptr, nullptr);
 	List.ItemFunc.Assign(this, &ListForm::ItemFunc);

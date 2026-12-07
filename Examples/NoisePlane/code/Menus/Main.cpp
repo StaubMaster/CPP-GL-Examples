@@ -11,13 +11,13 @@ MainMenu::MainMenu()
 	float y;
 	y = 0.0f;
 
-	ButtonPlay.Anchor.X.AnchorMin(0);
-	ButtonPlay.Anchor.Y.AnchorMin(y);
+	ButtonPlay.AnchorXTypeMin(0);
+	ButtonPlay.AnchorYTypeMin(y);
 	ChildInsert(ButtonPlay);
 
 	y = ButtonPlay.Anchor.Y.GetMinSize();
 
-	ButtonTerminate.Anchor.X.AnchorMin(0);
-	ButtonTerminate.Anchor.Y.AnchorMin(y);
+	ButtonTerminate.AnchorXTypeMin(0);
+	ButtonTerminate.AnchorYTypeMin(y);
 	ChildInsert(ButtonTerminate);
 }

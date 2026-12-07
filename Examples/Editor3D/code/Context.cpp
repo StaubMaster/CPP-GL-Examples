@@ -171,46 +171,79 @@ __attribute__((unused)) static void ToStringStream(const TransScaleColor3D::Mana
 	std::cout << " }";
 	std::cout << '\n';
 }*/
+template<typename Type>
+__attribute__((unused)) static bool ToStringStream_Type(const UI::Control & obj, std::string str)
+{
+	if (dynamic_cast<const Type *>(&obj) != nullptr)
+	{
+		std::cout << str;
+		return true;
+	}
+	return false;
+}
+#include "UI/PolyHedra/Basic3D/LogicalObject.hpp"
+#include "UI/PolyHedra/Basic3D/DisplayObject.hpp"
+#include "UI/PolyHedra/Pallet.hpp"
+#include "UI/PolyHedra/PolyHedraEntry.hpp"
+
+__attribute__((unused)) static const char * ANSI_Color_Clear  = "\e[m";
+__attribute__((unused)) static const char * ANSI_Color_Name   = "\e[38;2;127;127;127m";
+__attribute__((unused)) static const char * ANSI_Color_Value  = "\e[38;2;000;255;255m";
+__attribute__((unused)) static const char * ANSI_Color_String = "\e[38;2;255;127;000m";
+
 __attribute__((unused)) static void Control_Tree_ToText(const UI::Control & control, std::string padding)
 {
 	std::cout << padding;
-	std::cout << "{";
-	std::cout << '\n';
+	std::cout << "{ ";
+	//std::cout << '\n';
 
 	{
-		std::cout << padding << "  ";
-		std::cout << "Type:";
-		if (dynamic_cast<const UI::Control_::Button *>(&control) != nullptr) { std::cout << "Button"; }
-		else if (dynamic_cast<const UI::Control_::GroupBox *>(&control) != nullptr) { std::cout << "GroupBox"; }
-		else if (dynamic_cast<const UI::Control_::Label *>(&control) != nullptr) { std::cout << "Label"; }
-		else if (dynamic_cast<const UI::Control_::TextBox *>(&control) != nullptr) { std::cout << "TextBox"; }
+		//std::cout << padding << "  ";
+		std::cout << ANSI_Color_Name << "Type:" << ANSI_Color_Value;
+		if (false) { }
+		else if (ToStringStream_Type<SceneObjectUI         >(control, "SceneObjectUI")  ) {}
+		else if (ToStringStream_Type<UI::LogicalObject     >(control, "LogicalObject")  ) {}
+		else if (ToStringStream_Type<UI::DisplayObject     >(control, "DisplayObject")  ) {}
+		else if (ToStringStream_Type<UI::PolyHedraPallet   >(control, "PolyHedraPallet")) {}
+		else if (ToStringStream_Type<UI::PolyHedraEntry    >(control, "PolyHedraEntry ")) {}
+		else if (ToStringStream_Type<UI::NestedProperty    >(control, "NestedProperty") ) {}
+		else if (ToStringStream_Type<UI::Control_::Button  >(control, "Button")         ) {}
+		else if (ToStringStream_Type<UI::Control_::GroupBox>(control, "GroupBox")       ) {}
+		else if (ToStringStream_Type<UI::Control_::Label   >(control, "Label")          ) {}
+		else if (ToStringStream_Type<UI::Control_::TextBox >(control, "TextBox")        ) {}
 		else { std::cout << "Unknown"; }
+		std::cout << ANSI_Color_Clear;
 		std::cout << ',';
-		std::cout << '\n';
+		std::cout << ' ';
+		//std::cout << '\n';
 	}
 
-	std::cout << padding << "  " << "Vis:" << control.IsThisVisible() << ',' << '\n';
-	std::cout << padding << "  " << "Hovering:" << control.IsHovering() << ',' << '\n';
+	//std::cout << padding << "  " << "Vis:" << control.IsThisVisible() << ',' << '\n';
+	//std::cout << padding << "  " << "Hovering:" << control.IsHovering() << ',' << '\n';
+	std::cout << ANSI_Color_Name << "Vis:" << ANSI_Color_Value << control.IsThisVisible() << ANSI_Color_Clear << ',' << ' ';
+	std::cout << ANSI_Color_Name << "Hovering:" << ANSI_Color_Value << control.IsHovering() << ANSI_Color_Clear << ',' << ' ';
 
 	{
 		const UI::Control_::BaseText * text = dynamic_cast<const UI::Control_::BaseText *>(&control);
 		if (text != nullptr)
 		{
-			std::cout << padding << "  ";
-			std::cout << "Text:" << '"' << (text -> GetText()) << '"';
+			//std::cout << padding << "  ";
+			std::cout << ANSI_Color_Name << "Text:" << ANSI_Color_String << '"' << (text -> GetText()) << '"' << ANSI_Color_Clear;
 			std::cout << ',';
-			std::cout << '\n';
+			std::cout << ' ';
+			//std::cout << '\n';
 		}
 	}
 
-	std::cout << padding << "  " << "MetaBoxBoarder:" << control.MetaBoxBoarder() << ',' << '\n';
-	std::cout << padding << "  " << "MetaBoxContent:" << control.MetaBoxContent() << ',' << '\n';
-	std::cout << padding << "  " << "BoxDisplay:" << control.BoxDisplay() << ',' << '\n';
-	std::cout << padding << "  " << "BoxBoarder:" << control.BoxBoarder() << ',' << '\n';
-	std::cout << padding << "  " << "BoxContent:" << control.BoxContent() << ',' << '\n';
+	std::cout << ANSI_Color_Name << "StackSize:" << ANSI_Color_Value << control.StackSize << ANSI_Color_Clear << ',' << ' ';
+	//std::cout << padding << "  " << "MetaSizeBoarder:" << control.MetaBoxCulling() << ',' << '\n';
+	//std::cout << padding << "  " << "MetaBoxContent:" << control.MetaBoxContent() << ',' << '\n';
+	//std::cout << padding << "  " << "BoxDisplay:" << control.BoxDisplay() << ',' << '\n';
+	//std::cout << padding << "  " << "SizeBoarder:" << control.BoxCulling() << ',' << '\n';
+	//std::cout << padding << "  " << "BoxContent:" << control.BoxContent() << ',' << '\n';
 
-	std::cout << padding << "  ";
-	std::cout << "Children:";
+	//std::cout << padding << "  ";
+	std::cout << ANSI_Color_Name << "Children:" << ANSI_Color_Clear;
 	if (control.Children.Count() == 0)
 	{
 		std::cout << "[]";
@@ -223,20 +256,23 @@ __attribute__((unused)) static void Control_Tree_ToText(const UI::Control & cont
 			const UI::Control * c = control.Children[i];
 			if (c == nullptr)
 			{
-				std::cout << padding << "  " << "null\n";
+				//std::cout << padding << "  ";
+				std::cout << "null";
+				//std::cout << '\n';
 			}
 			else
 			{
 				Control_Tree_ToText(*c, padding + "  ");
 			}
 		}
-		std::cout << padding << "]";
+		std::cout << padding;
+		std::cout << "]";
 	}
-	std::cout << ',';
-	std::cout << '\n';
+	//std::cout << ',';
+	//std::cout << '\n';
 
-	std::cout << padding;
-	std::cout << "}";
+	//std::cout << padding;
+	std::cout << " }";
 	std::cout << '\n';
 }
 // ---- ToStringStream ----

@@ -11,17 +11,17 @@ TestGraph::TestGraph()
 	, GraphHori()
 	, GraphVert()
 {
-//	SliderGroupBox.Anchor.X.AnchorBoth(0, 200);
-//	SliderGroupBox.Anchor.Y.AnchorBoth(0, 200);
+//	SliderGroupBox.AnchorXTypeBoth(0, 200);
+//	SliderGroupBox.AnchorYTypeBoth(0, 200);
 //	float x = SliderGroupBox.Anchor.X.GetMaxDist();
 //	float y = SliderGroupBox.Anchor.Y.GetMaxDist();
 //
-//	SliderHori.Anchor.Y.AnchorMin(0, 25);
-//	SliderVert.Anchor.X.AnchorMin(0, 25);
-//	SliderHori.Anchor.X.AnchorBoth(SliderVert.Anchor.X.GetMinSize(), 0);
-//	SliderVert.Anchor.Y.AnchorBoth(SliderHori.Anchor.Y.GetMinSize(), 0);
-//	SliderArea.Anchor.X.AnchorBoth(SliderVert.Anchor.X.GetMinSize(), 0);
-//	SliderArea.Anchor.Y.AnchorBoth(SliderHori.Anchor.Y.GetMinSize(), 0);
+//	SliderHori.AnchorYTypeMin(0, 25);
+//	SliderVert.AnchorXTypeMin(0, 25);
+//	SliderHori.AnchorXTypeBoth(SliderVert.Anchor.X.GetMinSize(), 0);
+//	SliderVert.AnchorYTypeBoth(SliderHori.Anchor.Y.GetMinSize(), 0);
+//	SliderArea.AnchorXTypeBoth(SliderVert.Anchor.X.GetMinSize(), 0);
+//	SliderArea.AnchorYTypeBoth(SliderHori.Anchor.Y.GetMinSize(), 0);
 //	SliderHori.NubSize = VectorF2(10, 25);
 //	SliderVert.NubSize = VectorF2(25, 10);
 //	SliderArea.NubSize = VectorF2(10, 10);
@@ -33,8 +33,8 @@ TestGraph::TestGraph()
 	AnchorSize = VectorF2(400);
 
 	SliderArea.NubSize = VectorF2(10);
-	//SliderArea.Anchor.X.AnchorMarginBoth(0, 200);
-	//SliderArea.Anchor.Y.AnchorMarginBoth(0, 200);
+	//SliderArea.AnchorXTypeMarginBoth(0, 200);
+	//SliderArea.AnchorYTypeMarginBoth(0, 200);
 	SliderArea.Make_Anchor_X_Min(nullptr, 200);
 	SliderArea.Make_Anchor_Y_Min(nullptr, 200);
 	//float x = SliderArea.Anchor.X.GetMarginMaxDist();
@@ -43,15 +43,15 @@ TestGraph::TestGraph()
 	SliderArea.ValueChangedFunc.Assign(this, &TestGraph::SliderAreaChange);
 
 	// vars should be given as first params
-	//GraphHori.Anchor.X.AnchorMarginMax(0, x);
-	//GraphHori.Anchor.Y.AnchorMarginBoth(0, y);
+	//GraphHori.AnchorXTypeMarginMax(0, x);
+	//GraphHori.AnchorYTypeMarginBoth(0, y);
 	GraphHori.Make_Anchor_X_Min(nullptr, 200);
 	GraphHori.Make_Anchor_Y_Both(&SliderArea, nullptr);
 	GraphHori.Center = 0.5f;
 	GraphHori.Magnitude = 0.5f;
 
-	//GraphVert.Anchor.X.AnchorMarginBoth(0, x);
-	//GraphVert.Anchor.Y.AnchorMarginMax(0, y);
+	//GraphVert.AnchorXTypeMarginBoth(0, x);
+	//GraphVert.AnchorYTypeMarginMax(0, y);
 	GraphVert.Make_Anchor_X_Both(&SliderArea, nullptr);
 	GraphVert.Make_Anchor_Y_Min(nullptr, 200);
 	GraphVert.Center = 0.5f;

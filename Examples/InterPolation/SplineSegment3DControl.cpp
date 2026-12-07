@@ -23,44 +23,44 @@ UI::Control::SplineSegment3D::SplineSegment3D() :
 	float x = 0;
 	float y = 0;
 
-	T_Slider.Anchor.X.AnchorMin(0, 160);
-	T_Slider.Anchor.Y.AnchorMin(y);
+	T_Slider.AnchorXTypeMin(0, 160);
+	T_Slider.AnchorYTypeMin(y);
 	x = T_Slider.Anchor.X.GetMinSize();
 
-	T_Text.Anchor.X.AnchorBoth(x, 0);
-	T_Text.Anchor.Y.AnchorMin(y);
+	T_Text.AnchorXTypeBoth(x, 0);
+	T_Text.AnchorYTypeMin(y);
 	y = T_Slider.Anchor.Y.GetMinSize();
 
-	C_Slider.Anchor.X.AnchorMin(0, 160);
-	C_Slider.Anchor.Y.AnchorMin(y);
+	C_Slider.AnchorXTypeMin(0, 160);
+	C_Slider.AnchorYTypeMin(y);
 	x = C_Slider.Anchor.X.GetMinSize();
 
-	C_Text.Anchor.X.AnchorBoth(x, 0);
-	C_Text.Anchor.Y.AnchorMin(y);
+	C_Text.AnchorXTypeBoth(x, 0);
+	C_Text.AnchorYTypeMin(y);
 	y = C_Slider.Anchor.Y.GetMinSize();
 
-	B_Slider.Anchor.X.AnchorMin(0, 160);
-	B_Slider.Anchor.Y.AnchorMin(y);
+	B_Slider.AnchorXTypeMin(0, 160);
+	B_Slider.AnchorYTypeMin(y);
 	x = B_Slider.Anchor.X.GetMinSize();
 
-	B_Text.Anchor.X.AnchorBoth(x, 0);
-	B_Text.Anchor.Y.AnchorMin(y);
+	B_Text.AnchorXTypeBoth(x, 0);
+	B_Text.AnchorYTypeMin(y);
 	y = B_Slider.Anchor.Y.GetMinSize();
 
-	Prev_Button.Anchor.X.AnchorMin(0);
-	Prev_Button.Anchor.Y.AnchorMin(y);
+	Prev_Button.AnchorXTypeMin(0);
+	Prev_Button.AnchorYTypeMin(y);
 	x = Prev_Button.Anchor.X.GetMinSize();
 
-	Prev_Text.Anchor.X.AnchorBoth(x, 0);
-	Prev_Text.Anchor.Y.AnchorMin(y);
+	Prev_Text.AnchorXTypeBoth(x, 0);
+	Prev_Text.AnchorYTypeMin(y);
 	y = Prev_Text.Anchor.Y.GetMinSize();
 
-	Next_Button.Anchor.X.AnchorMin(0);
-	Next_Button.Anchor.Y.AnchorMin(y);
+	Next_Button.AnchorXTypeMin(0);
+	Next_Button.AnchorYTypeMin(y);
 	x = Next_Button.Anchor.X.GetMinSize();
 
-	Next_Text.Anchor.X.AnchorBoth(x, 0);
-	Next_Text.Anchor.Y.AnchorMin(y);
+	Next_Text.AnchorXTypeBoth(x, 0);
+	Next_Text.AnchorYTypeMin(y);
 	y = Next_Text.Anchor.Y.GetMinSize();
 
 	T_Slider.ValueMin = -2.0f;
@@ -100,8 +100,8 @@ UI::Control::SplineSegment3D::SplineSegment3D() :
 	ChildInsert(&Prev_Button);
 	ChildInsert(&Prev_Text);
 
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	Anchor.X.SetMinDist(0);
 	Anchor.Y.SetMinDist(0);
 	Anchor.X.SetSize(320);

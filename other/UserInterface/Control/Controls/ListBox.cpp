@@ -1,5 +1,5 @@
 #include "Control/Controls/ListBox.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 
 
 
@@ -23,8 +23,8 @@ UI::Control_::ListBox::Item::Item(UI::Control_::ListBox & listBox, unsigned int 
 	, Index(idx)
 	, Object(obj)
 {
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	AnchorSize = VectorF2(75, 16);
 
 
@@ -38,8 +38,8 @@ UI::Control_::ListBox::Item::Item(UI::Control_::ListBox & listBox, unsigned int 
 
 
 
-//	AnchorMargin = BoxF2(VectorF2(0.0f), VectorF2(0.0f));
-	//Anchor.X.AnchorMarginBoth(0, 0);
+//	SizeMargin = BoxF2(VectorF2(0.0f), VectorF2(0.0f));
+	//AnchorXTypeMarginBoth(0, 0);
 	Make_Anchor_X_Both(nullptr, nullptr); // ?
 
 	SetText(name);

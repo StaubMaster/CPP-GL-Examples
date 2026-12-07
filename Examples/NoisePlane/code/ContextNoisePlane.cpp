@@ -361,7 +361,7 @@ void ContextNoisePlane::MakeControls()
 	{
 		HotBarUI.IsResizable = false;
 		HotBarUI.IsMovable = false;
-		HotBarUI.Anchor.Y.AnchorMax(0);
+		HotBarUI.AnchorYTypeMax(0);
 		HotBarUI.Change(&HotBar);
 		//HotBarUI.Hide();
 		UIManager.Window.ChildInsert(HotBarUI);

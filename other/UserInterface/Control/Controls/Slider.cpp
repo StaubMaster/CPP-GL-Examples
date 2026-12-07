@@ -1,6 +1,6 @@
 #include "Control/Controls/Slider.hpp"
 #include "Control/Graphics/Manager.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 
 #include "User/MouseArgs.hpp"
 
@@ -122,12 +122,12 @@ void UI::Control_::Slider::NubUpdate()
 UI::Control_::Slider::Slider()
 	: BaseText()
 {
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	AnchorSize = VectorF2(75, 20);
 
 	float padding = 0;
-	AnchorPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	SizePadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(0.375f, 0.375f, 0.375f);
 	ColorHover = ColorF4(0.25f, 0.25f, 0.25f);
@@ -172,9 +172,9 @@ void UI::Control_::Slider::DisplayPut() const
 		data.Layer = -Depth(1.0f / 3.0f);
 		data.Box = NubBox;
 		data.Color = ColorF4(0.5f, 0.5f, 0.5f);
-		//if (Form_ != nullptr) { data.Bound = Form_ -> BoxBoarder(); }
-		//if (Parent != nullptr) { data.Bound = Parent -> BoxBoarder(); }
-		data.Bound = MetaBoxBoarder();
+		//if (Form_ != nullptr) { data.Bound = Form_ -> BoxCulling(); }
+		//if (Parent != nullptr) { data.Bound = Parent -> BoxCulling(); }
+		data.Bound = MetaBoxCulling();
 		// Bound should be this.BoxDisplay ?
 		_Manager() -> ControlManager.InstancePut(data);
 	}

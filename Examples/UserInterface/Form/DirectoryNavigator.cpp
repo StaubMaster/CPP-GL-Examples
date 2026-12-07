@@ -9,26 +9,26 @@ DirectoryNavigator::DirectoryNavigator()
 {
 	//float x, y0, y1;
 
-	//DirectoryText.Anchor.X.AnchorMarginBoth(0, 0);
-	//y0 = DirectoryText.Anchor.Y.AnchorMarginMin(0);
+	//DirectoryText.AnchorXTypeMarginBoth(0, 0);
+	//y0 = DirectoryText.AnchorYTypeMarginMin(0);
 	DirectoryText.Make_Anchor_X_Both(nullptr, nullptr);
 	DirectoryText.Make_Anchor_Y_Min(nullptr);
 
-	//x = GoChild.Anchor.X.AnchorMarginMax(0, 120);
-	//y1 = GoChild.Anchor.Y.AnchorMarginMax(0);
+	//x = GoChild.AnchorXTypeMarginMax(0, 120);
+	//y1 = GoChild.AnchorYTypeMarginMax(0);
 	GoChild.Make_Anchor_X_Max(nullptr, 120);
 	GoChild.Make_Anchor_Y_Max(nullptr);
 	GoChild.SetText("Child");
 
-	//GoParent.Anchor.X.AnchorMarginMax(x, 140);
-	//GoParent.Anchor.Y.AnchorMarginMax(0);
+	//GoParent.AnchorXTypeMarginMax(x, 140);
+	//GoParent.AnchorYTypeMarginMax(0);
 	GoParent.Make_Anchor_X_Max(&GoChild, 140);
 	GoParent.Make_Anchor_Y_Max(nullptr);
 	GoParent.SetText("Parent");
 	GoParent.ClickFunc.Assign(this, &DirectoryNavigator::ClickGoParent);
 
-	//FileList.Anchor.X.AnchorMarginBoth(0, 0);
-	//FileList.Anchor.Y.AnchorMarginBoth(y0, y1);
+	//FileList.AnchorXTypeMarginBoth(0, 0);
+	//FileList.AnchorYTypeMarginBoth(y0, y1);
 	FileList.Make_Anchor_X_Both(nullptr, nullptr);
 	FileList.Make_Anchor_Y_Both(&DirectoryText, &GoParent);
 	FileList.ItemFunc.Assign(this, &DirectoryNavigator::ClickItem);

@@ -58,14 +58,14 @@ class Control : public Control_Container, public Control_Display, public Control
 	protected:
 	bool	MetaIs() const override;
 	public:
-	BoxF2	MetaBoxBoarder() const override;
+	BoxF2	MetaBoxCulling() const override;
 	BoxF2	MetaBoxContent() const override;
 
-	private:			void	StackUpdate_StackBox() override;
 	private:			void	StackUpdate_Y_Min() override;
+	private:			void	StackSize_Update() override;
 
-	protected:	virtual	BoxF2	DisplayBoxBoarderMeta() const override;
-	protected:	virtual	BoxF2	DisplayBoxBoarder() const override;
+	protected:	virtual	BoxF2	DisplaySizeBoarderMeta() const override;
+	protected:	virtual	BoxF2	DisplayBoxCulling() const override;
 	protected:	virtual	void	DisplayPut() const override;
 	public:				void	DisplayPutRecursive() const override;
 

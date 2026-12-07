@@ -152,9 +152,9 @@ bool UI::Control::MetaIs() const
 {
 	return (Parent() != nullptr || _Window() != nullptr);
 }
-BoxF2 UI::Control::MetaBoxBoarder() const
+BoxF2 UI::Control::MetaBoxCulling() const
 {
-	if (Parent() != nullptr) { return Parent() -> BoxBoarder(); }
+	if (Parent() != nullptr) { return Parent() -> BoxCulling(); }
 	if (_Window() != nullptr) { return _Window() -> Box(); }
 	return BoxF2();
 }
@@ -165,16 +165,6 @@ BoxF2 UI::Control::MetaBoxContent() const
 	return BoxF2();
 }
 
-void UI::Control::StackUpdate_StackBox()
-{
-	StackSize = VectorF2();
-	for (unsigned int i = 0; i < Children.Count(); i++)
-	{
-		const Control & control = *Children[i];
-		if (!control.IsThisVisible()) { continue; }
-		StackSize += control.AnchorMargin.Min + control.AnchorSize + control.AnchorMargin.Max;
-	}
-}
 void UI::Control::StackUpdate_Y_Min()
 {
 	Control * control = nullptr;
@@ -186,20 +176,30 @@ void UI::Control::StackUpdate_Y_Min()
 	}
 	AnchorUpdateRequest();
 }
+void UI::Control::StackSize_Update()
+{
+	StackSize = VectorF2();
+	for (unsigned int i = 0; i < Children.Count(); i++)
+	{
+		const Control & control = *Children[i];
+		if (!control.IsThisVisible()) { continue; }
+		StackSize += control.SizeMargin.Min + control.AnchorSize + control.SizeMargin.Max;
+	}
+}
 
 
 
 #include "UIManager.hpp"
 #include "Control/Graphics/Inst/Data.hpp"
-BoxF2 UI::Control::DisplayBoxBoarderMeta() const
+BoxF2 UI::Control::DisplaySizeBoarderMeta() const
 {
-	if (Parent() != nullptr)  { return BoxBoarder().InnerBox(Parent() -> DisplayBoxBoarderMeta()); }
-	if (_Window() != nullptr) { return BoxBoarder().InnerBox(_Window() -> Box()); }
-	return BoxBoarder();
+	if (Parent() != nullptr)  { return BoxCulling().InnerBox(Parent() -> DisplaySizeBoarderMeta()); }
+	if (_Window() != nullptr) { return BoxCulling().InnerBox(_Window() -> Box()); }
+	return BoxCulling();
 }
-BoxF2 UI::Control::DisplayBoxBoarder() const
+BoxF2 UI::Control::DisplayBoxCulling() const
 {
-	if (Parent() != nullptr)  { return Parent() -> DisplayBoxBoarderMeta(); }
+	if (Parent() != nullptr)  { return Parent() -> DisplaySizeBoarderMeta(); }
 	if (_Window() != nullptr) { return _Window() -> Box(); }
 	return BoxF2();
 }
@@ -211,7 +211,7 @@ void UI::Control::DisplayPut() const
 		data.Layer = -Depth();
 		data.Box = BoxDisplay();
 		data.Color = Color();
-		data.Bound = DisplayBoxBoarder();
+		data.Bound = DisplayBoxCulling();
 		_Manager() -> ControlManager.InstancePut(data);
 	}
 }

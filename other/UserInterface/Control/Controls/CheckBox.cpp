@@ -1,15 +1,15 @@
 #include "Control/Controls/CheckBox.hpp"
 #include "UIManager.hpp"
 #include "Control/Form.hpp"
-#include "AnchorEnum.hpp"
+//#include "AnchorEnum.hpp"
 
 
 
 UI::Control_::CheckBox::CheckBox()
 	: Control()
 {
-	Anchor.X.Anchor = AnchorType::Min;
-	Anchor.Y.Anchor = AnchorType::Min;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
 	AnchorSize = VectorF2(25, 25);
 
 	Checked = false;

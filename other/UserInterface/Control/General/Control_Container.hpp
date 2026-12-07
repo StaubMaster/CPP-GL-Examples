@@ -17,8 +17,6 @@ class Control_Container
 	virtual void	ChildClear();
 	virtual void	ChildRemove(Control & control);
 	virtual void	ChildInsert(Control & control);
-
-	public:
 	void	ChildRemove(Control * control);
 	void	ChildInsert(Control * control);
 

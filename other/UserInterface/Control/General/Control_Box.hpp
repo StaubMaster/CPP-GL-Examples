@@ -1,7 +1,7 @@
 #ifndef  UI_CONTROL_CONTROL_BOX_HPP
 # define UI_CONTROL_CONTROL_BOX_HPP
 
-# include "Anchor2D.hpp"
+//# include "Anchor2D.hpp"
 # include "ValueType/_Include.hpp"
 
 namespace UI
@@ -9,22 +9,51 @@ namespace UI
 class Control_Box
 {
 	protected: public:
+	BoxF2	SizeMargin;
+	BoxF2	SizeBoarder;
+	BoxF2	SizePadding;
+
+	protected: public:
 	VectorF2	AnchorSize;
 	BoxF2		AnchorDist;
 	VectorF2	AnchorNormal;
 	protected: public:
-	BoxF2		AnchorMargin;
-	BoxF2		AnchorBoarder;
-	BoxF2		AnchorPadding;
+	enum class EAnchorType : unsigned char
+	{
+		None	= 0b00,
+		Min		= 0b01,
+		Max		= 0b10,
+		Both	= 0b11,
+	};
+	EAnchorType		AnchorXType = EAnchorType::None;
+	EAnchorType		AnchorYType = EAnchorType::None;
+
 	protected: public:
-	//VectorF2	AnchorOffset; ?
+	enum class EStackType // AutoStacker
+	{
+		None, // dont Stack Children
+		Min, // Stack Children from Min while keeping Child Size
+	};
+	EStackType		StackXType = EStackType::None;
+	EStackType		StackYType = EStackType::None;
+	private:
+	virtual	void	StackUpdate_Y_Min() = 0;
+
 	protected: public:
-	Anchor2D	Anchor;
-	/* Size Limits ?
-		should the Fit Size (Size needed to fil all Children) be the Min or Max Size ?
-		this depends on what the User wants, so it should not be hardcoded,
-		but I currently want Fit Size to be both Min and Max
-	*/
+	enum class EStackSizeType // AutoStacker
+	{
+		None, // ignore StackSize for Size
+		//Min, // use StackSize as Min of Size
+		//Max, // use StackSize as Max of Size
+		Both, // use StackSize as Size
+	};
+	EStackSizeType		StackSizeXType = EStackSizeType::None;
+	EStackSizeType		StackSizeYType = EStackSizeType::None;
+	VectorF2			StackSize;
+	private:
+	virtual	void	StackSize_Update() = 0;
+
+
 
 	private: public:
 	float	PaddingBox_Get_X_Size() const;
@@ -68,72 +97,25 @@ class Control_Box
 	void	Make_Anchor_Y_Max(const Control_Box * other, float size);
 	void	Make_Anchor_Y_Both(const Control_Box * other_min, const Control_Box * other_max);
 
-	private: protected:		bool			AnchorUpdateIsRequested = false;
+	private:
+	protected:	bool			AnchorUpdateIsRequested = false;
 	public:		void			AnchorUpdateRequest();
 	protected:	virtual	void	AnchorUpdate();
-
-
-
-//	private:	bool			BoxUpdateIsRequested = false;
-//	public:		void			BoxUpdateRequest();
-//	protected:	virtual	void	BoxUpdate();
-
-//	protected: public:
-//	BoxF2	BoxDisplay; // used for displaying Control
-//	BoxF2	BoxBoarder; // used for culling Children
-//	BoxF2	BoxContent; // used for anchoring Children
-
-	protected:
-	virtual bool	MetaIs() const = 0;
-	virtual BoxF2	MetaBoxBoarder() const = 0;
-	virtual BoxF2	MetaBoxContent() const = 0;
-
-	public:
-	BoxF2	BoxDisplay() const; // used for displaying Control
-	BoxF2	BoxBoarder() const; // used for culling Children
-	BoxF2	BoxContent() const; // used for anchoring Children
-
-
-
-	/* rename to AutoStacker, because that is what it is used for
-		also calculate StackSize, the Size needed to Fit all Children, including Margins
-		recalculate StackSize after stacking Children
-	*/
-	/* StackSize
-		what to do with this ?
-		flags for if it should be used for the actual Size
-
-		if so, then override normal Anchor Behaviour
-		only need to override BoxDisplay, since the others depend on it
-		this would require different Behaviour depending on which side the Anchor is attached to
-		maybe override AnchorSize, then recalculate AnchorDist ?
-	*/
-	protected: public:
-	enum class EStackType // AutoStacker
-	{
-		None, // dont Stack Children
-		Min, // Stack Children from Min while keeping Child Size
-	};
-	EStackType		StackXType = EStackType::None;
-	EStackType		StackYType = EStackType::None;
-	protected: public:
-	enum class EStackSizeType // AutoStacker
-	{
-		None, // ignore StackSize for Size
-		//Min, // use StackSize as Min of Size
-		//Max, // use StackSize as Max of Size
-		Both, // use StackSize as Size
-	};
-	EStackSizeType		StackSizeXType = EStackSizeType::None;
-	EStackSizeType		StackSizeYType = EStackSizeType::None;
-	VectorF2			StackSize;
 
 	protected:		bool	StackUpdateIsRequested = false;
 	public:			void	StackUpdateRequest();
 	public:	virtual	void	StackUpdate();
 
-	private:	virtual	void	StackUpdate_StackBox() = 0;
-	private:	virtual	void	StackUpdate_Y_Min() = 0;
+	protected:
+	virtual bool	MetaIs() const = 0;
+	virtual BoxF2	MetaBoxCulling() const = 0;
+	virtual BoxF2	MetaBoxContent() const = 0;
+
+	public:
+	BoxF2	BoxDisplay() const;
+	BoxF2	BoxCulling() const;
+	BoxF2	BoxContent() const;
+	//BoxF2	BoxExpanse() const;
 
 
 

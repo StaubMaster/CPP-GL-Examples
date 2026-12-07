@@ -21,6 +21,7 @@ UI::DisplayObject::DisplayObject()
 	ChildInsert(PalletObject);
 	Change(nullptr);
 
+	StackUpdate();
 	Minimize();
 }
 
@@ -61,12 +62,12 @@ void UI::DisplayObject::Change(::NewPolyHedra::Basic3D::DisplayObject * obj)
 
 	if (Object != nullptr)
 	{
-		Show();
+		//Show();
 		PalletObject.Change(&(Object -> PalletObject));
 	}
 	else
 	{
-		Hide();
+		//Hide();
 		PalletObject.Change(nullptr);
 	}
 }

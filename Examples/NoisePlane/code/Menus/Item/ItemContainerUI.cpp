@@ -29,8 +29,8 @@ void ItemContainerUI::Change(ItemContainer * container)
 	for (VectorU2 u = loop.Min(); loop.Check(u).All(true); loop.Next(u))
 	{
 		unsigned int _u = Slots.Size().Convert(u);
-		Slots[_u].Anchor.X.AnchorMin(u.X * SlotSpace.X);
-		Slots[_u].Anchor.Y.AnchorMin(u.Y * SlotSpace.Y);
+		Slots[_u].AnchorXTypeMin(u.X * SlotSpace.X);
+		Slots[_u].AnchorYTypeMin(u.Y * SlotSpace.Y);
 		ChildInsert(Slots[_u]);
 		Slots[_u].Item = &(Container -> Items[u]);
 	}

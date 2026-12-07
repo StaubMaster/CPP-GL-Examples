@@ -17,6 +17,7 @@ UI::PolyHedraEntry::PolyHedraEntry()
 	ChildInsert(File);
 	Change(nullptr);
 
+	StackUpdate();
 	Minimize();
 }
 
@@ -47,10 +48,10 @@ void UI::PolyHedraEntry::Change(::PolyHedra * obj)
 
 	if (Object != nullptr)
 	{
-		Show();
+		//Show();
 	}
 	else
 	{
-		Hide();
+		//Hide();
 	}
 }

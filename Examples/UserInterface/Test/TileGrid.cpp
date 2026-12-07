@@ -28,8 +28,8 @@ TestTileGrid::TestTileGrid()
 			//CheckBoxGrid[y][x].CheckBox.Anchor.Y.SetMarginMinDist(yf);
 			CheckBoxGrid[y][x].CheckBox.MarginBox_Set_X_Min_Min(xf);
 			CheckBoxGrid[y][x].CheckBox.MarginBox_Set_Y_Min_Min(yf);
-			//xf = CheckBoxGrid[y][x].CheckBox.Anchor.X.AnchorMarginMin(xf);
-			//yfn = CheckBoxGrid[y][x].CheckBox.Anchor.Y.AnchorMarginMin(yf);
+			//xf = CheckBoxGrid[y][x].CheckBox.AnchorXTypeMarginMin(xf);
+			//yfn = CheckBoxGrid[y][x].CheckBox.AnchorYTypeMarginMin(yf);
 			CheckBoxGrid[y][x].Index.X = x;
 			CheckBoxGrid[y][x].Index.Y = y;
 			CheckBoxGrid[y][x].CheckBox.ClickFunc.Assign(&CheckBoxGrid[y][x], &TestTileGrid::CheckBoxTile::ClickFunc);

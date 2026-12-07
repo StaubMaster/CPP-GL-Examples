@@ -23,6 +23,12 @@ struct NestedProperty : public UI::Control_::GroupBox
 	public:
 	void	ToggleFunc(ClickArgs args);
 
+	/* HasObject
+		this Property has an Object that can be Displayed
+		this should influance IsVisible, but not override the bese Visibility
+		so just override IsThisVisible
+	*/
+
 	public:
 	virtual void	Syncronize() = 0;
 };

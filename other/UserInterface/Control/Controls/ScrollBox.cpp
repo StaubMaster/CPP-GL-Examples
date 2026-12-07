@@ -67,8 +67,8 @@ UI::Control_::ScrollBox::ScrollBox()
 
 	Content.ColorDefault = ColorF4(0.75f, 0.75f, 0.75f);
 
-	//ScrollBar.Anchor.X.AnchorMarginMax(0, 10);
-	//ScrollBar.Anchor.Y.AnchorMarginBoth(0, 0);
+	//ScrollBar.AnchorXTypeMarginMax(0, 10);
+	//ScrollBar.AnchorYTypeMarginBoth(0, 0);
 	ScrollBar.Make_Anchor_X_Max(nullptr, 10);
 	ScrollBar.Make_Anchor_Y_Both(nullptr, nullptr);
 	ScrollBar.ValueRange.Min.Y = 0.0f;
@@ -77,8 +77,8 @@ UI::Control_::ScrollBox::ScrollBox()
 	ScrollBar.NubSize.Y = 100.0f;
 	ScrollBar.ValueYChangedFunc.Assign(this, &ScrollBox::ScrollFunc);
 
-	//Content.Anchor.X.AnchorMarginBoth(0, ScrollBar.Anchor.X.GetMarginMaxSize());
-	//Content.Anchor.Y.AnchorMarginBoth(0, 0); // Content Y is not determined by Anchor ?
+	//Content.AnchorXTypeMarginBoth(0, ScrollBar.Anchor.X.GetMarginMaxSize());
+	//Content.AnchorYTypeMarginBoth(0, 0); // Content Y is not determined by Anchor ?
 	Content.Make_Anchor_X_Both(nullptr, &ScrollBar);
 	Content.Make_Anchor_Y_Both(nullptr, nullptr);
 	Content.StackYType = Control::EStackType::Min;
@@ -144,8 +144,8 @@ void UI::Control_::ScrollBox::ScrollCalc()
 }
 void UI::Control_::ScrollBox::ScrollFunc(float val)
 {
-	Content.AnchorPadding.Min.Y = 5.0f - val;
-	Content.AnchorPadding.Max.Y = 5.0f + val;
+	Content.SizePadding.Min.Y = 5.0f - val;
+	Content.SizePadding.Max.Y = 5.0f + val;
 	//Content.BoxUpdateRequestRecursive();
 	Content.AnchorUpdateRequest();
 }

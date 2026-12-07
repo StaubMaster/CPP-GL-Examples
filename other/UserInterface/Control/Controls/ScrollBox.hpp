@@ -36,9 +36,11 @@ class ScrollBox : public Control
 	ScrollBox();
 
 	public:
+	void	ChildClear() override;
 	void	ChildInsert(Control & control) override;
 	void	ChildRemove(Control & control) override;
-	void	ChildClear() override;
+	using	Control::ChildRemove;
+	using	Control::ChildInsert;
 
 	public:
 	void	ScrollNone();

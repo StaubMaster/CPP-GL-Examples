@@ -1,7 +1,7 @@
 #include "Control/Window.hpp"
 #include "Control/Form.hpp"
 #include "Display/DisplaySize.hpp"
-#include "AnchorEnum.hpp"
+////#include "AnchorEnum.hpp"
 
 
 
@@ -255,8 +255,8 @@ void UI::Control_::Window::Update()
 
 UI::Control_::Window::Window()
 {
-//	Anchor.X.Anchor = AnchorType::Both;
-//	Anchor.Y.Anchor = AnchorType::Both;
+//	AnchorXType = EAnchorType::Both;
+//	AnchorYType = EAnchorType::Both;
 //	AnchorDist.Min = VectorF2(0, 0);
 //	AnchorDist.Max = VectorF2(0, 0);
 //	ColorDefault = ColorF4(0, 0, 0);

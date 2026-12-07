@@ -1,0 +1,50 @@
+organize Box Update stuff better,
+	combine Stack into Box Update
+
+
+
+
+
+changes to Visibility : effects Parent Stack
+changes to Stack : effects StackSize
+changes to StackSize : effects Parent AnchorSize (sometimes)
+changes to AnchorSize : effects Parent Stack
+
+changes to AnchorDist : effects AnchorSize & Children AnchorSize
+
+
+
+Changing:
+	Visibility (effects Box but is itself not effected by it)
+	AnchorDist
+	AnchorSize
+	AnchorNormal (not really used)
+	Stack (Children AnchorDist , AnchorSize)
+	StackSize
+
+
+
+AnchorDist:
+	Parent Box
+
+AnchorSize:
+	StackSize
+	Parent (AnchorType Both)
+	fixed (AnchorType Min , Max)
+
+
+
+
+
+Idea:
+BoxUpdate_Recursive()
+{
+	BoxUpdate0();
+	for (Children)
+	{
+		Children.BoxUpdate_Recursive();
+	}
+	BoxUpdate1();
+}
+stuff that might effect Children is done in BoxUpdate0()
+stuff that might be effected by Children is done in BoxUpdate1()
