@@ -33,7 +33,7 @@ void UI::Control_::Window::ChildInsert(Control & control)
 	}
 
 	control.DisplayUpdateRequest();
-	control.AnchorUpdateRequest();
+	//control.AnchorUpdateRequest();
 	//StackUpdateRequest();
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
@@ -143,10 +143,10 @@ void UI::Control_::Window::SizeChange(const DisplaySize & display_size)
 {
 	Size = display_size.Buffer.Full;
 	//AnchorUpdateRequest();
-	for (unsigned int i = 0; i < Children.Count(); i++)
+	/*for (unsigned int i = 0; i < Children.Count(); i++)
 	{
 		Children[i] -> AnchorUpdateRequest();
-	}
+	}*/
 }
 BoxF2 UI::Control_::Window::Box() const
 {

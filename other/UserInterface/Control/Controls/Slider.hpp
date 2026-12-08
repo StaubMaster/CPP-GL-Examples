@@ -54,6 +54,7 @@ class Slider : public BaseText
 		meaning different Slider Objects for Vert and Hori ?
 		dont display the unused one, since it would cover the whole Control
 	*/
+	// make a way to disable an Axis
 
 	private:	bool	NubUpdateRequested = false;
 	public:		void	NubUpdateRequest();
@@ -70,7 +71,7 @@ class Slider : public BaseText
 	Slider();
 
 	protected:
-	void	AnchorUpdate() override;
+	void	BoxChanged() override;
 	void	Update() override;
 	public:
 	void	DisplayPut() const override;

@@ -124,7 +124,9 @@ UI::Control_::Slider::Slider()
 {
 	AnchorXType = EAnchorType::Min;
 	AnchorYType = EAnchorType::Min;
-	AnchorSize = VectorF2(75, 20);
+	//AnchorSize = VectorF2(75, 20);
+	BoxContent_Set_X_Size(75);
+	BoxContent_Set_Y_Size(20);
 
 	float padding = 0;
 	DistPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
@@ -145,9 +147,9 @@ UI::Control_::Slider::Slider()
 
 
 
-void UI::Control_::Slider::AnchorUpdate()
+void UI::Control_::Slider::BoxChanged()
 {
-	BaseText::AnchorUpdate();
+	BaseText::BoxChanged();
 	NubUpdateRequest();
 }
 
@@ -165,17 +167,13 @@ void UI::Control_::Slider::Update()
 void UI::Control_::Slider::DisplayPut() const
 {
 	BaseText::DisplayPut();
-	//if (_Manager() != nullptr && (Parent != nullptr || Form_ != nullptr))
 	if (_Manager() != nullptr && MetaIs())
 	{
 		UI::ControlGraphics::Inst::Data data;
 		data.Layer = -Depth(1.0f / 3.0f);
 		data.Box = NubBox;
 		data.Color = ColorF4(0.5f, 0.5f, 0.5f);
-		//if (Form_ != nullptr) { data.Bound = Form_ -> BoxCulling(); }
-		//if (Parent != nullptr) { data.Bound = Parent -> BoxCulling(); }
-		data.Bound = MetaBoxCulling();
-		// Bound should be this.BoxDisplay ?
+		data.Bound = BoxCulling();
 		_Manager() -> ControlManager.InstancePut(data);
 	}
 }

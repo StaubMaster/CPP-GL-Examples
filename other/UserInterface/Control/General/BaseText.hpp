@@ -36,7 +36,7 @@ class BaseText : public Control
 	private:	void	AlignmentUpdate();
 
 	public:
-	void	AnchorUpdate() override;
+	void	BoxChanged() override;
 	void	Update() override;
 
 	public:

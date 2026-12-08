@@ -15,16 +15,10 @@ class ScrollContent : public Control
 	ScrollBox &		Box;
 
 	public:
-	float	CalcRatio(float & control_range_size, float & content_size);
-
-	public:
 	ScrollContent(ScrollBox & box);
 
 	public:
-	void	AnchorUpdate() override;
-
-	public:
-	void	StackUpdate() override;
+	void	BoxChanged() override;
 };
 class ScrollBox : public Control
 {

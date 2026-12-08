@@ -12,7 +12,9 @@ UI::Control_::Label::Label()
 {
 	AnchorXType = EAnchorType::Min;
 	AnchorYType = EAnchorType::Min;
-	AnchorSize = VectorF2(50, 20);
+	//AnchorSize = VectorF2(50, 20);
+	BoxContent_Set_X_Size(50);
+	BoxContent_Set_Y_Size(20);
 
 	float padding = 0;
 	DistPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));

@@ -1,0 +1,18 @@
+
+----------------MetaBoxContent
+				AnchorDist
++---------------BoxExpanse
+|				DistMargin
+|	+-----------BoxDisplay
+|	|			DistBoarder
+|	|	+-------BoxCulling
+|	|	|		DistPadding
+|	|	|	+---BoxContent
+|<->|<->|<->|
+|	|	|	+---
+|	|	|		
+|	|	+-------
+|	|			
+|	+-----------
+|				
++---------------

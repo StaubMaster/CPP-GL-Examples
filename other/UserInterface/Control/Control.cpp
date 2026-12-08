@@ -33,7 +33,7 @@ void UI::Control::ChildInsert(Control & control)
 	Control_Container::ChildInsert(control);
 	control.Parent_ = this;
 	control.DisplayUpdateRequest();
-	control.AnchorUpdateRequest();
+	control.BoxChangedRequest();
 
 	StackUpdateRequest();
 	if (_Window() != nullptr) { _Window() -> DepthCalculateRequest(); }
@@ -157,16 +157,16 @@ void UI::Control::StackSizeUpdate()
 	{
 		const Control & control = *Children[i];
 		if (!control.IsThisVisible()) { continue; }
-		StackSize += control.DistMargin.Min + control.AnchorSize + control.DistMargin.Max;
+		StackSize += control.AnchorSize;
 	}
 }
 
-void UI::Control::AnchorUpdate()
+void UI::Control::BoxChanged()
 {
-	Control_Box::AnchorUpdate();
+	Control_Box::BoxChanged();
 	for (unsigned int i = 0; i < Children.Count(); i++)
 	{
-		Children[i] -> AnchorUpdateRequest();
+		Children[i] -> BoxChangedRequest();
 	}
 }
 
@@ -175,12 +175,6 @@ void UI::Control::AnchorUpdate()
 bool UI::Control::MetaIs() const
 {
 	return (Parent() != nullptr || _Window() != nullptr);
-}
-BoxF2 UI::Control::MetaBoxCulling() const
-{
-	if (Parent() != nullptr) { return Parent() -> BoxCulling(); }
-	if (_Window() != nullptr) { return _Window() -> Box(); }
-	return BoxF2();
 }
 BoxF2 UI::Control::MetaBoxContent() const
 {

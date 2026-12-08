@@ -1,20 +1,17 @@
 #ifndef  UI_CONTROL_CONTROL_BOX_HPP
 # define UI_CONTROL_CONTROL_BOX_HPP
 
-# include "ValueType/_Include.hpp"
+# include "ValueType/Vector/F2.hpp"
+# include "ValueType/Box/F2.hpp"
 
 namespace UI
 {
 class Control_Box
 {
 	protected: public:
-	BoxF2	DistMargin;
-	BoxF2	DistBoarder;
-	BoxF2	DistPadding;
-	//protected: public:
-	//VectorF2	SizeMargin;
-	//VectorF2	SizeBoarder;
-	//VectorF2	SizePadding;
+	BoxF2		DistMargin;
+	BoxF2		DistBoarder;
+	BoxF2		DistPadding;
 
 	protected: public:
 	BoxF2		AnchorDist;
@@ -44,7 +41,7 @@ class Control_Box
 
 	protected: public:
 	VectorF2		StackSize;
-	private:
+	private: public:
 	virtual	void	StackSizeUpdate() = 0;
 
 	protected: public:
@@ -59,11 +56,6 @@ class Control_Box
 	ESizeLimitType	SizeLimitYType = ESizeLimitType::None;
 
 
-
-	protected:			bool	AnchorUpdateIsRequested = false;
-	public:				void	AnchorUpdateRequest();
-	protected:	virtual	void	AnchorUpdate();
-	//public:		virtual	void	AnchorUpdateRecursive() = 0;
 
 	protected:			bool	StackUpdateIsRequested = false;
 	public:				void	StackUpdateRequest();
@@ -124,7 +116,6 @@ class Control_Box
 
 	protected:
 	virtual bool	MetaIs() const = 0;
-	virtual BoxF2	MetaBoxCulling() const = 0;
 	virtual BoxF2	MetaBoxContent() const = 0;
 
 	public:
@@ -132,6 +123,11 @@ class Control_Box
 	BoxF2	BoxDisplay() const;
 	BoxF2	BoxCulling() const;
 	BoxF2	BoxContent() const;
+
+	// these just Relay that the Box has changed
+	protected:			bool	BoxChangedIsRequested = false;
+	public:				void	BoxChangedRequest();
+	protected:	virtual	void	BoxChanged();
 
 
 
@@ -150,6 +146,8 @@ class Control_Box
 	private: public:
 	void	BoxContent_Set_X_Size(float val);
 	void	BoxContent_Set_Y_Size(float val);
+
+
 
 	private: public:
 	float	BoxExpanse_Get_X_Min_Min() const;

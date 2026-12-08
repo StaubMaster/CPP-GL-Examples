@@ -7,53 +7,15 @@
 
 
 
-float UI::Control_::ScrollContent::CalcRatio(float & control_range_size, float & content_size)
-{
-	// calculating ContentSize and Ratio should be done in Content
-	//std::cout << "ContentChildren: " << Children.Count() << '\n';
-
-	BoxF1 control_range = BoxF1::InverseLimit();
-	for (unsigned int i = 0; i < Children.Count(); i++)
-	{
-		UI::Control & control = *Children[i];
-
-		BoxF1 control_box(control.BoxDisplay().Min.Y, control.BoxDisplay().Max.Y);
-		//std::cout << "control_box: " << control_box << '\n';
-
-		control_range.Consider(control_box.Min);
-		control_range.Consider(control_box.Max);
-		//control_range.Consider(control_box); // make this
-	}
-	control_range_size = control_range.Size();
-	//std::cout << "ContentControlRange: " << control_range << '\n';
-	//std::cout << "ContentControlSize:  " << control_range_size << '\n';
-
-	BoxF1 content_range(BoxContent().Min.Y, BoxContent().Max.Y);
-	content_size = content_range.Size();
-
-	return content_size / control_range_size;
-}
-
-
-
 UI::Control_::ScrollContent::ScrollContent(ScrollBox & box)
 	: Control()
 	, Box(box)
 { }
 
-void UI::Control_::ScrollContent::AnchorUpdate()
+void UI::Control_::ScrollContent::BoxChanged()
 {
-	Control::AnchorUpdate();
+	Control::BoxChanged();
 	Box.ScrollCalc();
-}
-
-void UI::Control_::ScrollContent::StackUpdate()
-{
-//	std::cout << "==== StackUpdate base\n";
-	Control::StackUpdate();
-//	std::cout << "==== StackUpdate ....\n";
-	Box.ScrollCalc();
-//	std::cout << "==== StackUpdate done\n";
 }
 
 
@@ -89,28 +51,25 @@ UI::Control_::ScrollBox::ScrollBox()
 
 
 
-#include "Control/Window.hpp"
 void UI::Control_::ScrollBox::ChildInsert(Control & control)
 {
 	Content.ChildInsert(control);
-	Content.StackUpdateRequest();
 }
 void UI::Control_::ScrollBox::ChildRemove(Control & control)
 {
 	Content.ChildRemove(control);
-	Content.StackUpdateRequest();
 }
 void UI::Control_::ScrollBox::ChildClear()
 {
 	Content.ChildClear();
-	Content.StackUpdate();
 }
 
 
 
 void UI::Control_::ScrollBox::ScrollNone()
 {
-	ScrollBar.NubSize.Y = (ScrollBar.BoxDisplay().Max.Y - ScrollBar.BoxDisplay().Min.Y) / 2.0f;
+	VectorF2 scroll_bar_size = ScrollBar.BoxDisplay().Size();
+	ScrollBar.NubSize.Y = scroll_bar_size.Y / 2.0f;
 	ScrollBar.ValueRange.Min.Y = 0.0f;
 	ScrollBar.ValueRange.Max.Y = 1.0f;
 	ScrollBar.SetValueY(0.5f);
@@ -124,15 +83,22 @@ void UI::Control_::ScrollBox::ScrollCalc()
 		return;
 	}
 
-	float control_range_size;
-	float content_size;
-	float ratio = Content.CalcRatio(control_range_size, content_size);
+	Content.StackSizeUpdate(); // this should be done automatically ? (when stack changes)
+	VectorF2 content_size = Content.BoxContent().Size();
+	VectorF2 ratio = Content.StackSize / content_size;
 
-	if (ratio < 1.0f)
+	if (ratio.Y > 1.0f)
 	{
-		ScrollBar.NubSize.Y = (ScrollBar.BoxDisplay().Max.Y - ScrollBar.BoxDisplay().Min.Y) * ratio;
+		VectorF2 scroll_bar_size = ScrollBar.BoxDisplay().Size();
+		ScrollBar.NubSize.Y = scroll_bar_size.Y / ratio.Y;
 		ScrollBar.ValueRange.Min.Y = 0.0f;
-		ScrollBar.ValueRange.Max.Y = control_range_size - content_size;
+		ScrollBar.ValueRange.Max.Y = Content.StackSize.Y - content_size.Y;
+
+		VectorF2 value = ScrollBar.GetValue();
+		value = ScrollBar.ValueRange.Min.Max(value);
+		value = ScrollBar.ValueRange.Max.Min(value);
+		ScrollBar.SetValue(value);
+
 		ScrollBar.Enable();
 	}
 	else
@@ -146,8 +112,7 @@ void UI::Control_::ScrollBox::ScrollFunc(float val)
 {
 	Content.DistPadding.Min.Y = 5.0f - val;
 	Content.DistPadding.Max.Y = 5.0f + val;
-	//Content.BoxUpdateRequestRecursive();
-	Content.AnchorUpdateRequest();
+	Content.BoxChangedRequest();
 }
 
 

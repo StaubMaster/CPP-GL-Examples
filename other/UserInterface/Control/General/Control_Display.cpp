@@ -48,7 +48,7 @@ void UI::Control_Display::Update()
 {
 	if (StackUpdateIsRequested)			{ StackUpdate(); }
 	if (SizeLimitUpdateIsRequested)		{ SizeLimitUpdate(); }
-	if (AnchorUpdateIsRequested)		{ AnchorUpdate(); }
+	if (BoxChangedIsRequested)			{ BoxChanged(); }
 
 	if (DisplayUpdateIsRequested)		{ DisplayUpdate(); }
 }

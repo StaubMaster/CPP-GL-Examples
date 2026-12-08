@@ -54,13 +54,12 @@ class Control : public Control_Container, public Control_Display, public Control
 	public:	float			Depth(float depth = 0.0f) const override;
 
 	private:			void	StackUpdate_Y_Min() override;
-	private:			void	StackSizeUpdate() override;
+	private: public:	void	StackSizeUpdate() override;
 
-	protected:	virtual	void	AnchorUpdate() override;
+	protected:	virtual	void	BoxChanged() override;
 
 	protected:
 	bool	MetaIs() const override;
-	BoxF2	MetaBoxCulling() const override;
 	BoxF2	MetaBoxContent() const override;
 
 	protected:	virtual	BoxF2	DisplayDistBoarderMeta() const override;

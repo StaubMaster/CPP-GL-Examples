@@ -73,9 +73,9 @@ void UI::Control_::BaseText::AlignmentUpdate()
 
 
 
-void UI::Control_::BaseText::AnchorUpdate()
+void UI::Control_::BaseText::BoxChanged()
 {
-	Control::AnchorUpdate();
+	Control::BoxChanged();
 
 	AlignmentUpdateRequest();
 

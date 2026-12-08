@@ -31,11 +31,15 @@ UI::Control_::Form::Form()
 	, ChangingBoxType(EBoxChangeType::None)
 {
 	// give this stuff to Base ?
-	AnchorXType = EAnchorType::None;
-	AnchorYType = EAnchorType::None;
-//	AnchorSize = VectorF2(480, 360);
-	AnchorSize = VectorF2(360, 240);
-//	AnchorNormal = VectorF2(0.5, 0.5);
+	//AnchorXType = EAnchorType::None;
+	//AnchorYType = EAnchorType::None;
+	AnchorXType = EAnchorType::Min;
+	AnchorYType = EAnchorType::Min;
+	//AnchorSize = VectorF2(480, 360);
+	//AnchorSize = VectorF2(360, 240);
+	BoxContent_Set_X_Size(360);
+	BoxContent_Set_Y_Size(240);
+	//AnchorNormal = VectorF2(0.5, 0.5);
 
 	ColorDefault = ColorF4(0.75f, 0.75f, 0.75f);
 }
@@ -44,14 +48,15 @@ UI::Control_::Form::Form()
 
 UI::Control_::Form::EBoxChangeType UI::Control_::Form::FindChangingArea(VectorF2 mouse) const
 {
-	BoxF2 DistBoarder;
-	DistBoarder.Min = BoxDisplay().Min + 10.0f;
-	DistBoarder.Max = BoxDisplay().Max - 10.0f;
+	BoxF2 changing_area_0 = BoxDisplay();
+	BoxF2 changing_area_1;
+	changing_area_1.Min = changing_area_0.Min + 10.0f;
+	changing_area_1.Max = changing_area_0.Max - 10.0f;
 
-	BoxF2 MinX_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(DistBoarder  .Min.X, BoxDisplay().Max.Y));
-	BoxF2 MaxX_Box(VectorF2(DistBoarder  .Max.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
-	BoxF2 MinY_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, DistBoarder  .Min.Y));
-	BoxF2 MaxY_Box(VectorF2(BoxDisplay().Min.X, DistBoarder  .Max.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
+	BoxF2 MinX_Box(VectorF2(changing_area_0.Min.X, changing_area_0.Min.Y), VectorF2(changing_area_1.Min.X, changing_area_0.Max.Y));
+	BoxF2 MaxX_Box(VectorF2(changing_area_1.Max.X, changing_area_0.Min.Y), VectorF2(changing_area_0.Max.X, changing_area_0.Max.Y));
+	BoxF2 MinY_Box(VectorF2(changing_area_0.Min.X, changing_area_0.Min.Y), VectorF2(changing_area_0.Max.X, changing_area_1.Min.Y));
+	BoxF2 MaxY_Box(VectorF2(changing_area_0.Min.X, changing_area_1.Max.Y), VectorF2(changing_area_0.Max.X, changing_area_0.Max.Y));
 
 	bool MinX_Hovering = MinX_Box.ContainsExclusive(mouse).All(true);
 	bool MinY_Hovering = MinY_Box.ContainsExclusive(mouse).All(true);
@@ -86,56 +91,54 @@ UI::Control_::Form::EBoxChangeType UI::Control_::Form::FindChangingArea(VectorF2
 void UI::Control_::Form::ChangeAnchorBox(BoxF2 box, EBoxChangeType type)
 {
 	if (type == EBoxChangeType::None) { return; }
-	if (Window_ != nullptr)
+	if (Window_ == nullptr) { return; }
+
+	// when moving, keep size
+	// when resizing, keep other side
+
+	BoxF2 meta_box = Window_ -> Box();
+
+	BoxF2 limit_box;
+	limit_box.Min = meta_box.Min + DistMargin.Min;
+	limit_box.Max = meta_box.Max - DistMargin.Max;
+
+	Bool2 limit_min = box.Min <= limit_box.Min;
+	Bool2 limit_max = box.Max >= limit_box.Max;
+
+	EAnchorType anchor_type_x = AnchorXType;
+	EAnchorType anchor_type_y = AnchorYType;
+
+	if (type != EBoxChangeType::Move)
 	{
-		// when moving, keep size
-		// when resizing, keep other side
+		if      ( limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Both; box.Min.X = limit_box.Min.X; box.Max.X = limit_box.Max.X; }
+		else if ( limit_min.GetX() && !limit_max.GetX()) { anchor_type_x = EAnchorType::Min;  box.Min.X = limit_box.Min.X;                              }
+		else if (!limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Max;  box.Max.X = limit_box.Max.X;                              }
 
-		BoxF2 meta_box = Window_ -> Box();
-
-		BoxF2 margin_box;
-		margin_box.Min = meta_box.Min + DistMargin.Min;
-		margin_box.Max = meta_box.Max - DistMargin.Max;
-
-		Bool2 limit_min = box.Min <= margin_box.Min;
-		Bool2 limit_max = box.Max >= margin_box.Max;
-
-		EAnchorType anchor_type_x = AnchorXType;
-		EAnchorType anchor_type_y = AnchorYType;
-
-		if (type != EBoxChangeType::Move)
-		{
-			if      ( limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Both; box.Min.X = margin_box.Min.X; box.Max.X = margin_box.Max.X; }
-			else if ( limit_min.GetX() && !limit_max.GetX()) { anchor_type_x = EAnchorType::Min;  box.Min.X = margin_box.Min.X;                              }
-			else if (!limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Max;  box.Max.X = margin_box.Max.X;                              }
-
-			if      ( limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Both; box.Min.Y = margin_box.Min.Y; box.Max.Y = margin_box.Max.Y; }
-			else if ( limit_min.GetY() && !limit_max.GetY()) { anchor_type_y = EAnchorType::Min;  box.Min.Y = margin_box.Min.Y;                              }
-			else if (!limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Max;  box.Max.Y = margin_box.Max.Y;                              }
-		}
-		else
-		{
-			//VectorF2 size = box.Max - box.Min;
-			VectorF2 size = box.Size();
-
-			if      ( limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Both; box.Min.X = margin_box.Min.X; box.Max.X = margin_box.Max.X;    }
-			else if ( limit_min.GetX() && !limit_max.GetX()) { anchor_type_x = EAnchorType::Min;  box.Min.X = margin_box.Min.X; box.Max.X = box.Min.X + size.X; }
-			else if (!limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Max;  box.Max.X = margin_box.Max.X; box.Min.X = box.Max.X - size.X; }
-
-			if      ( limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Both; box.Min.Y = margin_box.Min.Y; box.Max.Y = margin_box.Max.Y;    }
-			else if ( limit_min.GetY() && !limit_max.GetY()) { anchor_type_y = EAnchorType::Min;  box.Min.Y = margin_box.Min.Y; box.Max.Y = box.Min.Y + size.Y; }
-			else if (!limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Max;  box.Max.Y = margin_box.Max.Y; box.Min.Y = box.Max.Y - size.Y; }
-		}
-
-		VectorF2 meta_size = meta_box.Size();
-		AnchorXType = anchor_type_x;
-		AnchorYType = anchor_type_y;
-		AnchorDist.Min = +(box.Min - meta_box.Min);
-		AnchorDist.Max = -(box.Max - meta_box.Max);
-		AnchorSize = meta_size - (AnchorDist.Min + AnchorDist.Max);
-		//AnchorNormal = (AnchorDist.Min + (AnchorSize / 2)) / meta_size;
-		AnchorUpdateRequest();
+		if      ( limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Both; box.Min.Y = limit_box.Min.Y; box.Max.Y = limit_box.Max.Y; }
+		else if ( limit_min.GetY() && !limit_max.GetY()) { anchor_type_y = EAnchorType::Min;  box.Min.Y = limit_box.Min.Y;                              }
+		else if (!limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Max;  box.Max.Y = limit_box.Max.Y;                              }
 	}
+	else
+	{
+		VectorF2 size = box.Size();
+
+		if      ( limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Both; box.Min.X = limit_box.Min.X; box.Max.X = limit_box.Max.X;    }
+		else if ( limit_min.GetX() && !limit_max.GetX()) { anchor_type_x = EAnchorType::Min;  box.Min.X = limit_box.Min.X; box.Max.X = box.Min.X + size.X; }
+		else if (!limit_min.GetX() &&  limit_max.GetX()) { anchor_type_x = EAnchorType::Max;  box.Max.X = limit_box.Max.X; box.Min.X = box.Max.X - size.X; }
+
+		if      ( limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Both; box.Min.Y = limit_box.Min.Y; box.Max.Y = limit_box.Max.Y;    }
+		else if ( limit_min.GetY() && !limit_max.GetY()) { anchor_type_y = EAnchorType::Min;  box.Min.Y = limit_box.Min.Y; box.Max.Y = box.Min.Y + size.Y; }
+		else if (!limit_min.GetY() &&  limit_max.GetY()) { anchor_type_y = EAnchorType::Max;  box.Max.Y = limit_box.Max.Y; box.Min.Y = box.Max.Y - size.Y; }
+	}
+
+	VectorF2 meta_size = meta_box.Size();
+	AnchorXType = anchor_type_x;
+	AnchorYType = anchor_type_y;
+	AnchorDist.Min = +(box.Min - meta_box.Min);
+	AnchorDist.Max = -(box.Max - meta_box.Max);
+	AnchorSize = meta_size - (AnchorDist.Min + AnchorDist.Max);
+	//AnchorNormal = (AnchorDist.Min + (AnchorSize / 2)) / meta_size;
+	BoxChangedRequest();
 }
 
 
@@ -200,7 +203,8 @@ void UI::Control_::Form::RelayDrag(DragArgs args)
 		if (ChangingBoxType != EBoxChangeType::None)
 		{
 			const VectorF2 & mouse = args.Position.Buffer.Corner;
-			BoxF2 box = BoxDisplay();
+			//BoxF2 box = BoxDisplay();
+			BoxF2 box = BoxExpanse();
 			if (ChangingBoxType == EBoxChangeType::Move)
 			{
 				box.Min = mouse - ChangingBoxRel.Min;

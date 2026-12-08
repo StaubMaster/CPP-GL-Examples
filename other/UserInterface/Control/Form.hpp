@@ -51,6 +51,8 @@ class Form : public Control
 
 
 
+	// there is now a slights jump when changing area due to mixed use of BoxExpanse and BoxDisplay
+
 	private:
 	enum class EBoxChangeType : unsigned char
 	{
