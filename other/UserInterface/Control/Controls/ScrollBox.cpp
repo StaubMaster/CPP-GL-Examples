@@ -95,8 +95,7 @@ void UI::Control_::ScrollBox::ScrollCalc()
 		ScrollBar.ValueRange.Max.Y = Content.StackSize.Y - content_size.Y;
 
 		VectorF2 value = ScrollBar.GetValue();
-		value = ScrollBar.ValueRange.Min.Max(value);
-		value = ScrollBar.ValueRange.Max.Min(value);
+		value = ScrollBar.ValueRange.Clamp(value);
 		ScrollBar.SetValue(value);
 
 		ScrollBar.Enable();
