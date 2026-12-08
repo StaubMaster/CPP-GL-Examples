@@ -8,20 +8,18 @@ namespace UI
 class Control_Box
 {
 	protected: public:
-	BoxF2	BoxMargin;
-	BoxF2	BoxBoarder;
-	BoxF2	BoxPadding;
-	/* rename
-		I renamed these a bunch of times now
-		Size... dosnt work because these are not Vectors, these are Boxes
-		Box... dosnt work because these are not Boxes, these are Disntances
-		Dist... might work ?
-	*/
+	BoxF2	DistMargin;
+	BoxF2	DistBoarder;
+	BoxF2	DistPadding;
+	//protected: public:
+	//VectorF2	SizeMargin;
+	//VectorF2	SizeBoarder;
+	//VectorF2	SizePadding;
 
 	protected: public:
-	VectorF2	AnchorSize;
 	BoxF2		AnchorDist;
-	VectorF2	AnchorNormal;
+	VectorF2	AnchorSize;
+	//VectorF2	AnchorNormal;
 	protected: public:
 	enum class EAnchorType : unsigned char
 	{
@@ -75,19 +73,6 @@ class Control_Box
 	public:				void	SizeLimitUpdateRequest();
 	public:		virtual	void	SizeLimitUpdate();
 
-
-
-	protected:
-	virtual bool	MetaIs() const = 0;
-	virtual BoxF2	MetaBoxCulling() const = 0;
-	virtual BoxF2	MetaBoxContent() const = 0;
-
-	public:
-	BoxF2	BoxDisplay() const;
-	BoxF2	BoxCulling() const;
-	BoxF2	BoxContent() const;
-	BoxF2	BoxExpanse() const;
-
 	/* Update Order
 		if Anchor is Both
 			Dist.Min (const)
@@ -137,6 +122,19 @@ class Control_Box
 		}
 	*/
 
+	protected:
+	virtual bool	MetaIs() const = 0;
+	virtual BoxF2	MetaBoxCulling() const = 0;
+	virtual BoxF2	MetaBoxContent() const = 0;
+
+	public:
+	BoxF2	BoxExpanse() const;
+	BoxF2	BoxDisplay() const;
+	BoxF2	BoxCulling() const;
+	BoxF2	BoxContent() const;
+
+
+
 	public:
 	virtual ~Control_Box() = default;
 	Control_Box();
@@ -146,32 +144,32 @@ class Control_Box
 
 
 	private: public:
-	float	PaddingBox_Get_X_Size() const;
-	float	PaddingBox_Get_Y_Size() const;
+	float	BoxContent_Get_X_Size() const;
+	float	BoxContent_Get_Y_Size() const;
 
 	private: public:
-	void	PaddingBox_Set_X_Size(float val);
-	void	PaddingBox_Set_Y_Size(float val);
+	void	BoxContent_Set_X_Size(float val);
+	void	BoxContent_Set_Y_Size(float val);
 
 	private: public:
-	float	MarginBox_Get_X_Min_Min() const;
-	float	MarginBox_Get_X_Min_Max() const;
-	float	MarginBox_Get_X_Max_Min() const;
-	float	MarginBox_Get_X_Max_Max() const;
-	float	MarginBox_Get_Y_Min_Min() const;
-	float	MarginBox_Get_Y_Min_Max() const;
-	float	MarginBox_Get_Y_Max_Min() const;
-	float	MarginBox_Get_Y_Max_Max() const;
+	float	BoxExpanse_Get_X_Min_Min() const;
+	float	BoxExpanse_Get_X_Min_Max() const;
+	float	BoxExpanse_Get_X_Max_Min() const;
+	float	BoxExpanse_Get_X_Max_Max() const;
+	float	BoxExpanse_Get_Y_Min_Min() const;
+	float	BoxExpanse_Get_Y_Min_Max() const;
+	float	BoxExpanse_Get_Y_Max_Min() const;
+	float	BoxExpanse_Get_Y_Max_Max() const;
 
 	private: public:
-	void	MarginBox_Set_X_Min_Min(float val);
-	void	MarginBox_Set_X_Min_Max(float val);
-	void	MarginBox_Set_X_Max_Min(float val);
-	void	MarginBox_Set_X_Max_Max(float val);
-	void	MarginBox_Set_Y_Min_Min(float val);
-	void	MarginBox_Set_Y_Min_Max(float val);
-	void	MarginBox_Set_Y_Max_Min(float val);
-	void	MarginBox_Set_Y_Max_Max(float val);
+	void	BoxExpanse_Set_X_Min_Min(float val);
+	void	BoxExpanse_Set_X_Min_Max(float val);
+	void	BoxExpanse_Set_X_Max_Min(float val);
+	void	BoxExpanse_Set_X_Max_Max(float val);
+	void	BoxExpanse_Set_Y_Min_Min(float val);
+	void	BoxExpanse_Set_Y_Min_Max(float val);
+	void	BoxExpanse_Set_Y_Max_Min(float val);
+	void	BoxExpanse_Set_Y_Max_Max(float val);
 
 
 

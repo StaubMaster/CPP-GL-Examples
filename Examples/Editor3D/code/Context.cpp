@@ -236,10 +236,10 @@ __attribute__((unused)) static void Control_Tree_ToText(const UI::Control & cont
 	}
 
 	std::cout << ANSI_Color_Name << "StackSize:" << ANSI_Color_Value << control.StackSize << ANSI_Color_Clear << ',' << ' ';
-	//std::cout << padding << "  " << "MetaBoxBoarder:" << control.MetaBoxCulling() << ',' << '\n';
+	//std::cout << padding << "  " << "MetaDistBoarder:" << control.MetaBoxCulling() << ',' << '\n';
 	//std::cout << padding << "  " << "MetaBoxContent:" << control.MetaBoxContent() << ',' << '\n';
 	//std::cout << padding << "  " << "BoxDisplay:" << control.BoxDisplay() << ',' << '\n';
-	//std::cout << padding << "  " << "BoxBoarder:" << control.BoxCulling() << ',' << '\n';
+	//std::cout << padding << "  " << "DistBoarder:" << control.BoxCulling() << ',' << '\n';
 	//std::cout << padding << "  " << "BoxContent:" << control.BoxContent() << ',' << '\n';
 
 	//std::cout << padding << "  ";

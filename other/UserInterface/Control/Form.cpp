@@ -35,7 +35,7 @@ UI::Control_::Form::Form()
 	AnchorYType = EAnchorType::None;
 //	AnchorSize = VectorF2(480, 360);
 	AnchorSize = VectorF2(360, 240);
-	AnchorNormal = VectorF2(0.5, 0.5);
+//	AnchorNormal = VectorF2(0.5, 0.5);
 
 	ColorDefault = ColorF4(0.75f, 0.75f, 0.75f);
 }
@@ -44,14 +44,14 @@ UI::Control_::Form::Form()
 
 UI::Control_::Form::EBoxChangeType UI::Control_::Form::FindChangingArea(VectorF2 mouse) const
 {
-	BoxF2 BoxBoarder;
-	BoxBoarder.Min = BoxDisplay().Min + 10.0f;
-	BoxBoarder.Max = BoxDisplay().Max - 10.0f;
+	BoxF2 DistBoarder;
+	DistBoarder.Min = BoxDisplay().Min + 10.0f;
+	DistBoarder.Max = BoxDisplay().Max - 10.0f;
 
-	BoxF2 MinX_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxBoarder  .Min.X, BoxDisplay().Max.Y));
-	BoxF2 MaxX_Box(VectorF2(BoxBoarder  .Max.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
-	BoxF2 MinY_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxBoarder  .Min.Y));
-	BoxF2 MaxY_Box(VectorF2(BoxDisplay().Min.X, BoxBoarder  .Max.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
+	BoxF2 MinX_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(DistBoarder  .Min.X, BoxDisplay().Max.Y));
+	BoxF2 MaxX_Box(VectorF2(DistBoarder  .Max.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
+	BoxF2 MinY_Box(VectorF2(BoxDisplay().Min.X, BoxDisplay().Min.Y), VectorF2(BoxDisplay().Max.X, DistBoarder  .Min.Y));
+	BoxF2 MaxY_Box(VectorF2(BoxDisplay().Min.X, DistBoarder  .Max.Y), VectorF2(BoxDisplay().Max.X, BoxDisplay().Max.Y));
 
 	bool MinX_Hovering = MinX_Box.ContainsExclusive(mouse).All(true);
 	bool MinY_Hovering = MinY_Box.ContainsExclusive(mouse).All(true);
@@ -94,8 +94,8 @@ void UI::Control_::Form::ChangeAnchorBox(BoxF2 box, EBoxChangeType type)
 		BoxF2 meta_box = Window_ -> Box();
 
 		BoxF2 margin_box;
-		margin_box.Min = meta_box.Min + BoxMargin.Min;
-		margin_box.Max = meta_box.Max - BoxMargin.Max;
+		margin_box.Min = meta_box.Min + DistMargin.Min;
+		margin_box.Max = meta_box.Max - DistMargin.Max;
 
 		Bool2 limit_min = box.Min <= margin_box.Min;
 		Bool2 limit_max = box.Max >= margin_box.Max;
@@ -133,9 +133,7 @@ void UI::Control_::Form::ChangeAnchorBox(BoxF2 box, EBoxChangeType type)
 		AnchorDist.Min = +(box.Min - meta_box.Min);
 		AnchorDist.Max = -(box.Max - meta_box.Max);
 		AnchorSize = meta_size - (AnchorDist.Min + AnchorDist.Max);
-		AnchorNormal = (AnchorDist.Min + (AnchorSize / 2)) / meta_size;
-		//Anchor.ChangeBox(Window_ -> Box(), box); // this is the only place where Anchor.ChangeBox is used
-		//BoxUpdateRequestRecursive();
+		//AnchorNormal = (AnchorDist.Min + (AnchorSize / 2)) / meta_size;
 		AnchorUpdateRequest();
 	}
 }

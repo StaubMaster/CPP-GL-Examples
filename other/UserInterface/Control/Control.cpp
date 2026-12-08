@@ -157,7 +157,7 @@ void UI::Control::StackSizeUpdate()
 	{
 		const Control & control = *Children[i];
 		if (!control.IsThisVisible()) { continue; }
-		StackSize += control.BoxMargin.Min + control.AnchorSize + control.BoxMargin.Max;
+		StackSize += control.DistMargin.Min + control.AnchorSize + control.DistMargin.Max;
 	}
 }
 
@@ -193,15 +193,15 @@ BoxF2 UI::Control::MetaBoxContent() const
 
 #include "UIManager.hpp"
 #include "Control/Graphics/Inst/Data.hpp"
-BoxF2 UI::Control::DisplayBoxBoarderMeta() const
+BoxF2 UI::Control::DisplayDistBoarderMeta() const
 {
-	if (Parent() != nullptr)  { return BoxCulling().InnerBox(Parent() -> DisplayBoxBoarderMeta()); }
+	if (Parent() != nullptr)  { return BoxCulling().InnerBox(Parent() -> DisplayDistBoarderMeta()); }
 	if (_Window() != nullptr) { return BoxCulling().InnerBox(_Window() -> Box()); }
 	return BoxCulling();
 }
 BoxF2 UI::Control::DisplayBoxCulling() const
 {
-	if (Parent() != nullptr)  { return Parent() -> DisplayBoxBoarderMeta(); }
+	if (Parent() != nullptr)  { return Parent() -> DisplayDistBoarderMeta(); }
 	if (_Window() != nullptr) { return _Window() -> Box(); }
 	return BoxF2();
 }

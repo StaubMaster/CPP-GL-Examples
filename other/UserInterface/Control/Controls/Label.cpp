@@ -15,7 +15,7 @@ UI::Control_::Label::Label()
 	AnchorSize = VectorF2(50, 20);
 
 	float padding = 0;
-	BoxPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
+	DistPadding = BoxF2(VectorF2(padding, padding), VectorF2(padding, padding));
 
 	ColorDefault = ColorF4(0.75f, 0.75f, 0.75f);
 

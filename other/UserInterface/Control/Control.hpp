@@ -63,7 +63,7 @@ class Control : public Control_Container, public Control_Display, public Control
 	BoxF2	MetaBoxCulling() const override;
 	BoxF2	MetaBoxContent() const override;
 
-	protected:	virtual	BoxF2	DisplayBoxBoarderMeta() const override;
+	protected:	virtual	BoxF2	DisplayDistBoarderMeta() const override;
 	protected:	virtual	BoxF2	DisplayBoxCulling() const override;
 	protected:	virtual	void	DisplayPut() const override;
 	public:				void	DisplayPutRecursive() const override;

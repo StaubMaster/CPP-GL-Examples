@@ -45,6 +45,7 @@ void UI::NestedProperty::Minimize()
 void UI::NestedProperty::ExpansionChanged()
 {
 	StackUpdate(); // try to get rid of this. this should be done internally
+	SizeLimitUpdate();
 
 	NestedProperty * control = dynamic_cast<NestedProperty *>(Parent());
 	if (control != nullptr)

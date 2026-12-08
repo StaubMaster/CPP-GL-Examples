@@ -20,7 +20,7 @@ class Control_Display : public Control_Flags, public Control_Color, public Contr
 
 
 
-	protected:	virtual	BoxF2	DisplayBoxBoarderMeta() const = 0;
+	protected:	virtual	BoxF2	DisplayDistBoarderMeta() const = 0;
 	protected:	virtual	BoxF2	DisplayBoxCulling() const = 0;
 	protected:	virtual	void	DisplayPut() const = 0;
 	public:		virtual	void	DisplayPutRecursive() const = 0;
