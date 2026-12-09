@@ -33,7 +33,8 @@ uniform sDisplaySize DisplaySize;
 
 
 const float BoarderFactor = 0.05;
-const float BoarderSize = 2;
+//const float BoarderSize = 2; // this should be given to Shader
+const float BoarderSize = 10;
 
 
 
@@ -49,20 +50,29 @@ out vec4 Pixel;
 
 
 
+const vec4 boarder_col[4] = vec4[4](
+	vec4(0, 0, 0, 1),
+	vec4(1, 0, 0, 1),
+	vec4(0, 1, 0, 1),
+	vec4(0, 0, 1, 1)
+);
+
+const float boarder_factor[4] = float[4](
+	1.0f + 0.05f,
+	1.0f + 0.10f,
+	1.0f - 0.05f,
+	1.0f - 0.10f
+);
+
 const vec4 col_min_x = vec4(0, 0, 0, 1);
 const vec4 col_min_y = vec4(1, 0, 0, 1);
 const vec4 col_max_x = vec4(0, 1, 0, 1);
 const vec4 col_max_y = vec4(0, 0, 1, 1);
 
-//const float factor_min_x = 1.0 + 0.05;
-//const float factor_min_y = 1.0 + 0.10;
-//const float factor_max_x = 1.0 - 0.05;
-//const float factor_max_y = 1.0 - 0.10;
-
-const float factor_min_x = 0.0;
-const float factor_min_y = 0.0;
-const float factor_max_x = 0.0;
-const float factor_max_y = 0.0;
+const float factor_min_x = 1.0f + 0.05f;
+const float factor_min_y = 1.0f + 0.10f;
+const float factor_max_x = 1.0f - 0.05f;
+const float factor_max_y = 1.0f - 0.10f;
 
 void main()
 {
@@ -75,30 +85,24 @@ void main()
 	diff.Min = fs_inn.Pos - fs_inn.Box.Min;
 	diff.Max = fs_inn.Box.Max - fs_inn.Pos;
 
-	bool min_x = (diff.Min.x < BoarderSize);
-	bool min_y = (diff.Min.y < BoarderSize);
-	bool max_x = (diff.Max.x < BoarderSize);
-	bool max_y = (diff.Max.y < BoarderSize);
+	float boarder_value[4];
+	boarder_value[0] = clamp(1 - (diff.Min.x / BoarderSize), 0.0f, 1.0f);
+	boarder_value[1] = clamp(1 - (diff.Min.y / BoarderSize), 0.0f, 1.0f);
+	boarder_value[2] = clamp(1 - (diff.Max.x / BoarderSize), 0.0f, 1.0f);
+	boarder_value[3] = clamp(1 - (diff.Max.y / BoarderSize), 0.0f, 1.0f);
 
-	/*vec4 col = fs_inn.Color;
-	if (min_x) { col = col_min_x; }
-	if (max_x) { col = col_max_x; }
-	if (min_y) { col = col_min_y; }
-	if (max_y) { col = col_max_y; }
-	if (min_x && min_y) { col = (diff.Min.x < diff.Min.y) ? col_min_x : col_min_y; }
-	if (min_x && max_y) { col = (diff.Min.x < diff.Max.y) ? col_min_x : col_max_y; }
-	if (max_x && min_y) { col = (diff.Max.x < diff.Min.y) ? col_max_x : col_min_y; }
-	if (max_x && max_y) { col = (diff.Max.x < diff.Max.y) ? col_max_x : col_max_y; }
-	Pixel = col;*/
-
+	float value = 0.0f;
 	float factor = 1.0f;
-	if (min_x) { factor = factor_min_x; }
-	if (max_x) { factor = factor_max_x; }
-	if (min_y) { factor = factor_min_y; }
-	if (max_y) { factor = factor_max_y; }
-	if (min_x && min_y) { factor = (diff.Min.x < diff.Min.y) ? factor_min_x : factor_min_y; }
-	if (min_x && max_y) { factor = (diff.Min.x < diff.Max.y) ? factor_min_x : factor_max_y; }
-	if (max_x && min_y) { factor = (diff.Max.x < diff.Min.y) ? factor_max_x : factor_min_y; }
-	if (max_x && max_y) { factor = (diff.Max.x < diff.Max.y) ? factor_max_x : factor_max_y; }
-	Pixel = fs_inn.Color * factor;
+	vec4 col = fs_inn.Color;
+	for (uint i = 0u; i < 4u; i++)
+	{
+		if (value < boarder_value[i])
+		{
+			value = boarder_value[i];
+			col = boarder_col[i];
+			factor = boarder_factor[i];
+		}
+	}
+	Pixel = col;
+	//Pixel = fs_inn.Color * factor;
 }
