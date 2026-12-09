@@ -29,18 +29,13 @@ UI::Control_::ScrollBox::ScrollBox()
 
 	Content.ColorDefault = ColorF4(0.75f, 0.75f, 0.75f);
 
-	//ScrollBar.AnchorXTypeMarginMax(0, 10);
-	//ScrollBar.AnchorYTypeMarginBoth(0, 0);
 	ScrollBar.Make_Anchor_X_Max(nullptr, 10);
 	ScrollBar.Make_Anchor_Y_Both(nullptr, nullptr);
 	ScrollBar.ValueRange.Min.Y = 0.0f;
 	ScrollBar.ValueRange.Max.Y = 1.0f;
-	ScrollBar.NubSize.X = 10.0f;
-	ScrollBar.NubSize.Y = 100.0f;
+	ScrollBar.NubSize.X = 10;
 	ScrollBar.ValueYChangedFunc.Assign(this, &ScrollBox::ScrollFunc);
 
-	//Content.AnchorXTypeMarginBoth(0, ScrollBar.Anchor.X.GetMarginMaxSize());
-	//Content.AnchorYTypeMarginBoth(0, 0); // Content Y is not determined by Anchor ?
 	Content.Make_Anchor_X_Both(nullptr, &ScrollBar);
 	Content.Make_Anchor_Y_Both(nullptr, nullptr);
 	Content.StackYType = Control::EStackType::Min;

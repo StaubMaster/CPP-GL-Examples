@@ -33,25 +33,16 @@ TestGraph::TestGraph()
 	AnchorSize = VectorF2(400);
 
 	SliderArea.NubSize = VectorF2(10);
-	//SliderArea.AnchorXTypeMarginBoth(0, 200);
-	//SliderArea.AnchorYTypeMarginBoth(0, 200);
 	SliderArea.Make_Anchor_X_Min(nullptr, 200);
 	SliderArea.Make_Anchor_Y_Min(nullptr, 200);
-	//float x = SliderArea.Anchor.X.GetMarginMaxDist();
-	//float y = SliderArea.Anchor.Y.GetMarginMaxDist();
 
 	SliderArea.ValueChangedFunc.Assign(this, &TestGraph::SliderAreaChange);
 
-	// vars should be given as first params
-	//GraphHori.AnchorXTypeMarginMax(0, x);
-	//GraphHori.AnchorYTypeMarginBoth(0, y);
 	GraphHori.Make_Anchor_X_Min(nullptr, 200);
 	GraphHori.Make_Anchor_Y_Both(&SliderArea, nullptr);
 	GraphHori.Center = 0.5f;
 	GraphHori.Magnitude = 0.5f;
 
-	//GraphVert.AnchorXTypeMarginBoth(0, x);
-	//GraphVert.AnchorYTypeMarginMax(0, y);
 	GraphVert.Make_Anchor_X_Both(&SliderArea, nullptr);
 	GraphVert.Make_Anchor_Y_Min(nullptr, 200);
 	GraphVert.Center = 0.5f;

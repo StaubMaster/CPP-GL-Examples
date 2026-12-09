@@ -32,10 +32,6 @@ uniform sDisplaySize DisplaySize;
 
 
 
-const float BoarderFactor = 0.05;
-//const float BoarderSize = 2; // this should be given to Shader
-const float BoarderSize = 10;
-
 
 
 in Vert_UI
@@ -50,6 +46,8 @@ out vec4 Pixel;
 
 
 
+
+
 const vec4 boarder_col[4] = vec4[4](
 	vec4(0, 0, 0, 1),
 	vec4(1, 0, 0, 1),
@@ -57,22 +55,16 @@ const vec4 boarder_col[4] = vec4[4](
 	vec4(0, 0, 1, 1)
 );
 
+const float BoarderFactor = 0.05;
+
 const float boarder_factor[4] = float[4](
-	1.0f + 0.05f,
-	1.0f + 0.10f,
-	1.0f - 0.05f,
-	1.0f - 0.10f
+	1.0f + BoarderFactor * 1,
+	1.0f + BoarderFactor * 2,
+	1.0f - BoarderFactor * 1,
+	1.0f - BoarderFactor * 2
 );
 
-const vec4 col_min_x = vec4(0, 0, 0, 1);
-const vec4 col_min_y = vec4(1, 0, 0, 1);
-const vec4 col_max_x = vec4(0, 1, 0, 1);
-const vec4 col_max_y = vec4(0, 0, 1, 1);
-
-const float factor_min_x = 1.0f + 0.05f;
-const float factor_min_y = 1.0f + 0.10f;
-const float factor_max_x = 1.0f - 0.05f;
-const float factor_max_y = 1.0f - 0.10f;
+const float BoarderSize = 2; // this should be given to Shader
 
 void main()
 {
@@ -103,6 +95,6 @@ void main()
 			factor = boarder_factor[i];
 		}
 	}
-	Pixel = col;
-	//Pixel = fs_inn.Color * factor;
+	Pixel = fs_inn.Color * factor;
+	//Pixel = col;
 }

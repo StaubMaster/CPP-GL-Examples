@@ -63,24 +63,26 @@ void UI::Control_::Slider::ChangeValue(DisplayPosition mouse_pos)
 {
 	if (!IsInteractible()) { return; }
 
+	BoxF2 box_limit = BoxCulling();
 	VectorF2 slider_size_half = NubSize / 2.0f;
 	BoxF2 slider_range(
-		BoxDisplay().Min + slider_size_half,
-		BoxDisplay().Max - slider_size_half
+		box_limit.Min + slider_size_half,
+		box_limit.Max - slider_size_half
 	);
 
-	VectorF2 slider_value = mouse_pos.Buffer.Corner;
-	slider_value -= slider_range.Min;
-	slider_value /= slider_range.Size();
+	VectorF2 value = mouse_pos.Buffer.Corner;
 
-	slider_value *= ValueRange.Size();
-	slider_value += ValueRange.Min;
+	value -= slider_range.Min;
+	value /= slider_range.Size();
 
-	slider_value /= ValueResolution;
-	slider_value = slider_value.round(); // Vector.round that takes Vector Size
-	slider_value *= ValueResolution;
+	value *= ValueRange.Size();
+	value += ValueRange.Min;
 
-	Value = slider_value;
+	value /= ValueResolution;
+	value = value.round(); // make Vector.round() that takes Vector as Size
+	value *= ValueResolution;
+
+	Value = value;
 	ClampValue();
 	NubUpdateRequest();
 
@@ -97,22 +99,23 @@ void UI::Control_::Slider::NubUpdateRequest()
 }
 void UI::Control_::Slider::NubUpdate()
 {
+	BoxF2 box_limit = BoxCulling();
 	VectorF2 slider_size_half = NubSize / 2.0f;
 	BoxF2 slider_range(
-		BoxDisplay().Min + slider_size_half,
-		BoxDisplay().Max - slider_size_half
+		box_limit.Min + slider_size_half,
+		box_limit.Max - slider_size_half
 	);
 
-	VectorF2 slider_normal = Value;
-	slider_normal -= ValueRange.Min;
-	slider_normal /= ValueRange.Size();
+	VectorF2 value = Value;
 
-	VectorF2 slider_value = slider_normal;
-	slider_value *= slider_range.Size();
-	slider_value += slider_range.Min;
+	value -= ValueRange.Min;
+	value /= ValueRange.Size();
 
-	NubBox.Min = slider_value - slider_size_half;
-	NubBox.Max = slider_value + slider_size_half;
+	value *= slider_range.Size();
+	value += slider_range.Min;
+
+	NubBox.Min = value - slider_size_half;
+	NubBox.Max = value + slider_size_half;
 
 	NubUpdateRequested = false;
 }

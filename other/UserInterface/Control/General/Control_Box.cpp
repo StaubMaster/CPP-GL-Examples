@@ -157,8 +157,7 @@ void UI::Control_Box::BoxChanged()
 UI::Control_Box::Control_Box()
 {
 	float margin = 2.5f;
-	//float boarder = 2.0f;
-	float boarder = 10.0f;
+	float boarder = 2.0f;
 	float padding = 2.5f;
 	DistMargin = BoxF2(VectorF2(margin, margin), VectorF2(margin, margin));
 	DistBoarder = BoxF2(VectorF2(boarder, boarder), VectorF2(boarder, boarder));

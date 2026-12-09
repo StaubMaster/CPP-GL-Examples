@@ -7,10 +7,6 @@ TestText::TestText()
 	, Align()
 	, Text()
 {
-	//float x;
-
-	//x = Align.AnchorXTypeMarginMin(0, 50);
-	//Align.AnchorYTypeMarginMin(0, 50);
 	Align.Make_Anchor_X_Min(nullptr, 50);
 	Align.Make_Anchor_Y_Min(nullptr, 50);
 	Align.NubSize = VectorF2(20.0f);
@@ -19,8 +15,6 @@ TestText::TestText()
 	Align.ValueResolution = VectorF2(1.0f);
 	Align.ValueChangedFunc.Assign(this, &TestText::AlignFunc);
 
-	//Text.AnchorXTypeMarginBoth(x, 0);
-	//Text.AnchorYTypeMarginBoth(0, 0);
 	Text.Make_Anchor_X_Both(&Align, nullptr);
 	Text.Make_Anchor_Y_Both(nullptr, nullptr);
 
