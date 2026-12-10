@@ -422,8 +422,8 @@ void Light3DContext::SceneLoad(FileInfo file)
 	parser.Arrangement = &arrangement;
 	parser.ParseFile(file);
 
-	std::cout << "PolyHedraArrangement\n";
-	ToStringStream(arrangement, "");
+	//std::cout << "PolyHedraArrangement\n";
+	//ToStringStream(arrangement, "");
 	ToSceneObjects(arrangement);
 }
 void Light3DContext::SceneSave(FileInfo file)
@@ -432,12 +432,12 @@ void Light3DContext::SceneSave(FileInfo file)
 	file.SaveText(ss.str());
 }
 
-static SceneObject * TestSceneObject = nullptr;
+//static SceneObject * TestSceneObject = nullptr;
 //#include "FileParsing/StringHelp/.hpp"
 #include "PolyHedra/Entry.hpp"
 void Light3DContext::SceneReMake()
 {
-	{
+	/*{
 		TestSceneObject = new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(
 			NewPolyHedraPalletManager.Take(
 				*PolyHedraManager.Take_Data(
@@ -447,7 +447,7 @@ void Light3DContext::SceneReMake()
 		), Trans3D());
 		UISceneObject.Change(TestSceneObject);
 		return;
-	}
+	}*/
 
 	std::cout << "Scene ReMake ....\n";
 
@@ -631,6 +631,7 @@ void Light3DContext::Make()
 	//window.DefaultColor = ColorF4(1.0f, 1.0f, 1.0f);
 	window.DefaultColor = ColorF4(0.1f, 0.1f, 0.1f);
 
+	View = View3D::Default();
 	// Color and Depth Values should be gotten from .scene
 	// maybe ViewPosition too
 	// but the Editor should not have DepthRange ?
@@ -648,7 +649,7 @@ void Light3DContext::Make()
 
 	SceneReMake();
 
-	//UISceneObject.Hide();
+	UISceneObject.Hide();
 	//UIPolyHedraPalletList.Hide();
 
 	//UISceneObject.PolyHedraObject.PalletChange.ClickFunc.Assign(this, &Light3DContext::PolyHedraPalletChangeFunc);
@@ -695,8 +696,8 @@ void Light3DContext::User(FrameTime frame_time)
 	{
 		Trans3D trans = window.MoveSpinFromKeysCursor();
 
-		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down) { trans.Position *= 10; }
 		trans.Position *= 20;
+		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down) { trans.Position *= 10; }
 		trans.Rotation *= View.FOV.ToRadians() * 0.05f;
 
 		trans.Position *= frame_time.Delta;
@@ -750,7 +751,7 @@ void Light3DContext::ViewFunc()
 		{
 			pos = window.Size.Convert(window.MouseManager.CursorPosition());
 		}
-		ViewRay = RayF3(View.Trans.Position, View.Trans.Rotation.forward(VectorF3(pos.X, pos.Y, 1)));
+		View.Ray = RayF3(View.Trans.Position, View.Trans.Rotation.forward(VectorF3(pos.X, pos.Y, 1)));
 		// FOV is currently fixed at 90, but would also effact the ViewRay
 	}
 
@@ -762,7 +763,7 @@ void Light3DContext::ViewFunc()
 	{
 		if (!UserChange.IsSelected()) // check this inside UserChange ?
 		{
-			UserChange.IndicatorsFind(ViewRay);
+			UserChange.IndicatorsFind(View.Ray);
 		}
 	}
 	else
@@ -775,7 +776,7 @@ void Light3DContext::ViewFunc()
 
 	if (!IsHoveringControl() && UserChange.IsNone())
 	{
-		SceneObject_Manager.HoveringFind(ViewRay);
+		SceneObject_Manager.HoveringFind(View.Ray);
 	}
 	else
 	{
@@ -817,6 +818,7 @@ void Light3DContext::ViewFunc()
 			SceneObject_Manager.Selected = SceneObject_Manager.Hovering;
 			UserChange_ChangeObject(SceneObject_Manager.Selected);
 			UISceneObject.Change(SceneObject_Manager.Selected);
+			UISceneObject.Syncronize();
 		}
 	}
 
@@ -828,10 +830,11 @@ void Light3DContext::ViewFunc()
 	{
 		if (UserChange.IsSelected()) // check this inside UserChange ?
 		{
-			UserChange.Update(ViewRay);
+			UserChange.Update(View.Ray);
 			if (SceneObject_Manager.Selected != nullptr) // UserChange should never be active without a selected Object
 			{
 				SceneObject_Manager.Selected -> SetTrans(UserChange.Get());
+				std::cout << "UISceneObject.Syncronize()\n";
 				UISceneObject.Syncronize();
 			}
 		}

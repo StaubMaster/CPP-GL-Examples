@@ -8,7 +8,7 @@
 
 # include "Generics/Function/Static.hpp"
 
-struct ContextBase
+struct ContextBase // I dont like this being here
 {
 	static ::Window *							WindowPointer;
 	static ::Function::Static<ContextBase*>		NewContext;

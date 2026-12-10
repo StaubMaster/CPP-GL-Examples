@@ -76,7 +76,7 @@ void Change3D::EulerAngle3D::IndicatorsUpdateTrans()
 	rot.Z0 = Value.Z0; SpinRingZ_Data.Trans.Rotation = rot;
 }
 
-#include "ValueType/View/3D.hpp"
+#include "View/3D.hpp"
 #include "Display/DisplayPosition.hpp"
 void Change3D::EulerAngle3D::IndicatorsUpdate(const View3D & view, const DisplaySize & display_size)
 {

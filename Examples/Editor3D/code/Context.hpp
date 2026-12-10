@@ -74,6 +74,8 @@
 struct PolyHedraPlacement;
 struct PolyHedraArrangement;
 
+# include "View/3D.hpp"
+
 // having everything in one object like this is bad
 // split into smaller objects
 /* User struct
@@ -88,10 +90,15 @@ Container::Array<FileInfo>	ArgumentFiles;
 // put View update code in View too ?
 // that code refers to Window, but View is in ValueType. just move it
 // also that code uses View as the movement Object
-// other code uses View as just the View
+// other code uses View as just the View : what does this mean ?
+// NoisePlane has a seperate BoxEntity which synclonizes with View
+// View can also exist with no BoxEntity so the seperations is still needed
+
+
+
 View3D		View;
-RayF3		ViewRay;
-Matrix4x4	ViewMatrix;
+//RayF3		ViewRay;
+//Matrix4x4	ViewMatrix;
 
 
 

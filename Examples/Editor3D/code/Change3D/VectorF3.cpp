@@ -65,7 +65,7 @@ void Change3D::VectorF3::IndicatorsUpdateTrans()
 	MoveAxisZ_Data.Trans.Position = Change;
 }
 
-#include "ValueType/View/3D.hpp"
+#include "View/3D.hpp"
 #include "Display/DisplayPosition.hpp"
 /*static VectorF3 Project(
 	VectorF3 pos,
