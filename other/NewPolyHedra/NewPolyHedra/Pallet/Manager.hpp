@@ -60,6 +60,7 @@ struct PalletManager
 	public:
 	static Pallet *		sFind(PolyHedra & polyhedra);
 	static Pallet *		sTake(PolyHedra & polyhedra);
+	// make variants that return null or return referance and throw
 };
 };
 

@@ -12,13 +12,11 @@
 
 #include "Window.hpp"
 
-#include "ValueType/View/3D.hpp"
+#include "View/3D.hpp"
 
-#include "PolyHedra/PolyHedra.hpp"
-#include "PolyHedra/Data.hpp"
+#include "PolyHedra/.hpp"
 #include "PolyHedra/Generate.hpp"
 #include "PolyHedra/Manager.hpp"
-#include "PolyHedra/Object.hpp"
 
 
 

@@ -286,8 +286,6 @@ bool Light3DContext::IsHoveringControl() const
 
 
 
-GL::BlockBinding Light3DContext::LightBinding = 3;
-
 /* Light Indicators
 	Ambient
 	Direction
@@ -307,10 +305,10 @@ GL::BlockBinding Light3DContext::LightBinding = 3;
 void Light3DContext::Light_Init()
 {
 	DirectoryInfo dir(MediaDirectory.Directory("YMT/Light"));
-	SceneObject_LightDirection::DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraGenerate::RegularHexaHedron()));
-	SceneObject_LightSpot::DisplayObject      = &NewPolyHedraManagerBasic.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("Stage_Light.polyhedra"))));
-	SceneObject_LightAmbient::DisplayObject   = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("LightBulb.polyhedra"))));
-	SceneObject_LightPoint::DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("LightBulb.polyhedra"))));
+	SceneObject_LightDirection::DisplayObject = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedraGenerate::RegularHexaHedron()));
+	SceneObject_LightSpot::DisplayObject      = &PolyHedra.GraphicsBasic.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("Stage_Light.polyhedra"))));
+	SceneObject_LightAmbient::DisplayObject   = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("LightBulb.polyhedra"))));
+	SceneObject_LightPoint::DisplayObject     = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("LightBulb.polyhedra"))));
 }
 void Light3DContext::Light_Free()
 {
@@ -319,6 +317,20 @@ void Light3DContext::Light_Free()
 
 
 
+void Light3DContext::UserChange_Init()
+{
+	DirectoryInfo dir(MediaDirectory.Directory("YMT/Meta/"));
+	Change3D::VectorF3::MoveAxisX_DisplayObject     = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("MoveAxis/AxisX.polyhedra"))));
+	Change3D::VectorF3::MoveAxisY_DisplayObject     = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("MoveAxis/AxisY.polyhedra"))));
+	Change3D::VectorF3::MoveAxisZ_DisplayObject     = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("MoveAxis/AxisZ.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingX_DisplayObject = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("SpinRing/RingX.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingY_DisplayObject = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("SpinRing/RingY.polyhedra"))));
+	Change3D::EulerAngle3D::SpinRingZ_DisplayObject = &PolyHedra.GraphicsTSC.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*PolyHedra.Manager.Take_Data(dir.File("SpinRing/RingZ.polyhedra"))));
+}
+void Light3DContext::UserChange_Free()
+{
+	UserChange.MakeNone();
+}
 void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
 {
 	if (obj != nullptr)
@@ -331,20 +343,6 @@ void Light3DContext::UserChange_ChangeObject(const SceneObject * obj)
 		UserChange.MakeNone();
 		UserChange.IndicatorsHide();
 	}
-}
-void Light3DContext::UserChange_Init()
-{
-	DirectoryInfo dir(MediaDirectory.Directory("YMT/Meta/"));
-	Change3D::VectorF3::MoveAxisX_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisX.polyhedra"))));
-	Change3D::VectorF3::MoveAxisY_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisY.polyhedra"))));
-	Change3D::VectorF3::MoveAxisZ_DisplayObject     = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("MoveAxis/AxisZ.polyhedra"))));
-	Change3D::EulerAngle3D::SpinRingX_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingX.polyhedra"))));
-	Change3D::EulerAngle3D::SpinRingY_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingY.polyhedra"))));
-	Change3D::EulerAngle3D::SpinRingZ_DisplayObject = &NewPolyHedraManagerTSC.TakeDisplayObject(NewPolyHedraPalletManager.Take(*PolyHedraManager.Take_Data(dir.File("SpinRing/RingZ.polyhedra"))));
-}
-void Light3DContext::UserChange_Free()
-{
-	UserChange.MakeNone();
 }
 
 
@@ -360,9 +358,9 @@ void Light3DContext::UserChange_Free()
 			UIPolyHedraPalletList.List.ItemsClear();
 			UIPolyHedraPalletList.Object = nullptr;
 			// use PolyHedraManager instead of PalletManager
-			for (unsigned int i = 0; i < NewPolyHedraPalletManager.Pallets.Count(); i++)
+			for (unsigned int i = 0; i < PolyHedra.GraphicsPallets.Pallets.Count(); i++)
 			{
-				NewPolyHedra::Pallet * pallet = NewPolyHedraPalletManager.Pallets[i];
+				NewPolyHedra::Pallet * pallet = PolyHedra.GraphicsPallets.Pallets[i];
 				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.ToString(), pallet);
 				//UIPolyHedraPalletList.List.ItemNew(pallet -> Object -> File.Path.Name(), pallet);
 				//FIX: FILE NOW IN ENTRY
@@ -382,7 +380,7 @@ void Light3DContext::UserChange_Free()
 			SceneObject_PolyHedraObject * obj = dynamic_cast<SceneObject_PolyHedraObject*>(SceneObject_Manager.Selected);
 			if (UIPolyHedraPalletList.Object != nullptr && obj != nullptr)
 			{
-				obj -> Data.DisplayObject = &NewPolyHedraManagerBasic.TakeDisplayObject(*((NewPolyHedra::Pallet *)UIPolyHedraPalletList.Object));
+				obj -> Data.DisplayObject = &PolyHedra.GraphicsBasic.TakeDisplayObject(*((NewPolyHedra::Pallet *)UIPolyHedraPalletList.Object));
 			}
 			DoPolyHedraPalletChange = false;
 		}
@@ -393,10 +391,10 @@ void Light3DContext::UserChange_Free()
 
 void Light3DContext::ToSceneObjects(const PolyHedraPlacement & placement)
 {
-	PolyHedra * polyhedra = PolyHedraManager.Take_Data(placement.File);
+	::PolyHedra * polyhedra = PolyHedra.Manager.Take_Data(placement.File);
 	if (polyhedra == nullptr) { return; }
-	NewPolyHedra::Pallet & pallet = NewPolyHedraPalletManager.Take(*polyhedra);
-	NewPolyHedra::Basic3D::DisplayObject & display_obj = NewPolyHedraManagerBasic.TakeDisplayObject(pallet);
+	NewPolyHedra::Pallet & pallet = PolyHedra.GraphicsPallets.Take(*polyhedra);
+	NewPolyHedra::Basic3D::DisplayObject & display_obj = PolyHedra.GraphicsBasic.TakeDisplayObject(pallet);
 	SceneObject_PolyHedraObject * obj = new SceneObject_PolyHedraObject(&display_obj, placement.Trans);
 	SceneObject_Manager.Collection.Objects.Insert(obj);
 }
@@ -432,15 +430,13 @@ void Light3DContext::SceneSave(FileInfo file)
 	file.SaveText(ss.str());
 }
 
-//static SceneObject * TestSceneObject = nullptr;
-//#include "FileParsing/StringHelp/.hpp"
 #include "PolyHedra/Entry.hpp"
 void Light3DContext::SceneReMake()
 {
 	/*{
-		TestSceneObject = new SceneObject_PolyHedraObject(&NewPolyHedraManagerBasic.TakeDisplayObject(
-			NewPolyHedraPalletManager.Take(
-				*PolyHedraManager.Take_Data(
+		TestSceneObject = new SceneObject_PolyHedraObject(&PolyHedra.GraphicsBasic.TakeDisplayObject(
+			PolyHedra.GraphicsPallets.Take(
+				*PolyHedra.Manager.Take_Data(
 					MediaDirectory.File("YMT/Light/LightBulb.polyhedra")
 				)
 			)
@@ -453,13 +449,13 @@ void Light3DContext::SceneReMake()
 
 	SceneObject_Manager.Clear();
 	{
-		for (unsigned int i = 0; i < PolyHedraManager.Entrys.Count(); i++)
+		for (unsigned int i = 0; i < PolyHedra.Manager.Entrys.Count(); i++)
 		{
-			PolyHedraEntry * entry = PolyHedraManager.Entrys[i];
+			PolyHedraEntry * entry = PolyHedra.Manager.Entrys[i];
 			delete entry -> Data;
 			delete entry;
 		}
-		PolyHedraManager.Entrys.Clear();
+		PolyHedra.Manager.Entrys.Clear();
 		Light_Free();
 		UserChange_Free();
 	}
@@ -484,7 +480,7 @@ void Light3DContext::SceneReMake()
 
 	std::cout << "Scene ReMake done\n";
 
-	//PolyHedraManager.ToInfo(std::cout);
+	//PolyHedra.Manager.ToInfo(std::cout);
 	//StringHelp::Test();
 }
 
@@ -493,20 +489,23 @@ void Light3DContext::SceneReMake()
 Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 	: ContextBase()
 	, ArgumentFiles(files)
-	, LightBuffer(GL::BufferDataUsage::StreamDraw)
 {
 	MediaDirectory = DirectoryInfo("../../media/"); // Set Media Directory with MakeFile Macro ?
 
-	NewPolyHedraManager.PalletManager = &NewPolyHedraPalletManager;
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerBasic);
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerTSC);
-	NewPolyHedraManager.BaseManagers.Insert(&NewPolyHedraManagerUI);
+	PolyHedra.GraphicsManager.PalletManager = &PolyHedra.GraphicsPallets;
+	PolyHedra.GraphicsManager.BaseManagers.Insert(&PolyHedra.GraphicsBasic);
+	PolyHedra.GraphicsManager.BaseManagers.Insert(&PolyHedra.GraphicsTSC);
+	PolyHedra.GraphicsManager.BaseManagers.Insert(&PolyHedra.GraphicsUI);
 
 	UIManager.Window.ChildInsert(UISceneObject);
 	//UIManager.Window.ChildInsert(UIPolyHedraPalletList);
 
 	SceneObject_Manager.DisplayMode.Indicators = SceneObject_DisplayMode::EIndicators::Show;
 	SceneObject_Manager.DisplayMode.Objects = SceneObject_DisplayMode::EObjects::Full;
+
+	LightManager.Binding = 3;
+
+	LayoutMultiform.Multiforms.Insert(&LightManager.Multiform);
 }
 
 
@@ -516,18 +515,15 @@ Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 #include "NewPolyHedra/Init/TransScaleColor3D.hpp"
 #include "NewPolyHedra/UserInterface/Init.hpp"
 
-//#include "Special/TransScaleColor3D/Display/Object.hpp"
-//#include "UI/PolyHedra/PolyHedraEntry.hpp"
-
 void Light3DContext::GraphicsMediaInit()
 {
 	std::cout << "Light3DContext::ChangeMedia ....\n";
 
 	// MultiformLayout.Clear()
 
-	NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerBasic.DisplayManager());
-	TransScaleColor3D::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerTSC.DisplayManager());
-	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, LayoutMultiform, NewPolyHedraManagerUI.DisplayManager());
+	      NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsBasic.DisplayManager());
+	          TransScaleColor3D::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsTSC.DisplayManager());
+	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsUI.DisplayManager());
 
 	UIManager.ChangeMedia(MediaDirectory, window.glfw_window);
 	Container::Array<Uniform::Layout*> layouts({
@@ -546,9 +542,9 @@ void Light3DContext::GraphicsCreate()
 
 	UIManager.GraphicsCreate();
 
-	LightBuffer.Create();
+	LightManager.GraphicsCreate();
 
-	NewPolyHedraManager.GraphicsCreate();
+	PolyHedra.GraphicsManager.GraphicsCreate();
 
 	std::cout << "Light3DContext::GraphicsCreate done\n";
 }
@@ -558,28 +554,31 @@ void Light3DContext::GraphicsDelete()
 
 	UIManager.GraphicsDelete();
 
-	LightBuffer.Delete();
+	LightManager.GraphicsDelete();
 
-	NewPolyHedraManager.GraphicsDelete();
+	PolyHedra.GraphicsManager.GraphicsDelete();
 
 	std::cout << "Light3DContext::GraphicsDelete done\n";
 }
 
 #include "Light/BufferData.hpp"
 
+// GraphicsMake()
+// does it fill Containers to be put into Buffers
+// or
+// does it put Data into Buffers so you only need to Draw
+// ?
+// the second is bad, since it would require binding the buffer twice
 void Light3DContext::GraphicsMake()
 {
 	// Uniforms
 
-	LayoutMultiform.View.ChangeData(Matrix4x4::TransformReverse(View.Trans));
-
-	VertexArray::Base::BindNone();
-	LightBuffer.DataFull(Container::Void(LightManager.ToBufferData()));
+	LayoutMultiform.View.ChangeData(View.Matrix);
 
 	// Instances
 
-	NewPolyHedraManager.InstancesClear();
-	NewPolyHedraManager.InstancesMake();
+	PolyHedra.GraphicsManager.InstancesClear();
+	PolyHedra.GraphicsManager.InstancesMake();
 
 	SceneObject_Manager.Display();
 
@@ -589,63 +588,138 @@ void Light3DContext::GraphicsMake()
 	//ToStringStream(ObjectManagerBasic);
 	//ToStringStream(ObjectManagerTSC);
 	//std::cout << '\n';
-}
-void Light3DContext::GraphicsDraw()
-{
-	// Draw
-
-	GL::Enable(GL::Capability::DepthTest);
-	GL::Enable(GL::Capability::CullFace);
-
-	NewPolyHedraManagerBasic.GraphicsDrawFull();
-	NewPolyHedraManagerBasic.GraphicsDrawWire();
-
-	GL::Clear(GL::ClearMask::DepthBufferBit);
-
-	NewPolyHedraManagerTSC.GraphicsDrawFull();
-	NewPolyHedraManagerTSC.GraphicsDrawWire();
-
-	GL::Clear(GL::ClearMask::DepthBufferBit);
-	GL::Disable(GL::Capability::DepthTest);
-	GL::Disable(GL::Capability::CullFace);
 
 	UIManager.GraphicsClear();
 	UIManager.GraphicsMake();
 	UIManager.GraphicsDone();
+}
+void Light3DContext::GraphicsDraw()
+{
+	VertexArray::Base::BindNone();
+	LightManager.GraphicsBind();
+
+	// Draw
+
+	GL::Enable(GL::Capability::DepthTest);
+	GL::Enable(GL::Capability::CullFace);
+	PolyHedra.GraphicsBasic.GraphicsDrawFull();
+	PolyHedra.GraphicsBasic.GraphicsDrawWire();
+
+	GL::Clear(GL::ClearMask::DepthBufferBit);
+	PolyHedra.GraphicsTSC.GraphicsDrawFull();
+	PolyHedra.GraphicsTSC.GraphicsDrawWire();
+
+	GL::Clear(GL::ClearMask::DepthBufferBit);
+	GL::Disable(GL::Capability::DepthTest);
+	GL::Disable(GL::Capability::CullFace);
 	UIManager.GraphicsDraw();
 
 	GL::Clear(GL::ClearMask::DepthBufferBit);
 	GL::Enable(GL::Capability::DepthTest);
 	GL::Enable(GL::Capability::CullFace);
-
-	NewPolyHedraManagerUI.GraphicsDrawFull();
-	NewPolyHedraManagerUI.GraphicsDrawWire();
+	PolyHedra.GraphicsUI.GraphicsDrawFull();
+	PolyHedra.GraphicsUI.GraphicsDrawWire();
 }
 
 
+
+__attribute__((unused)) static void PolyHedraDrawBasic(PolyHedra & polyhedra, const Trans3D & trans)
+{
+	NewPolyHedra::Basic3D::Object obj;
+	obj.Create(*NewPolyHedra::PalletManager::sTake(polyhedra));
+	obj.Data().Trans = trans;
+	obj.ShowWire();
+}
+
+static PolyHedra * GridX = nullptr;
+static PolyHedra * GridY = nullptr;
+static PolyHedra * GridZ = nullptr;
+__attribute__((unused)) static void GridMake()
+{
+		int n = 10;
+		int scales_n = 3;
+		float scales_v[scales_n] =
+		{
+			1.0f,
+			0.1f,
+			10.0f,
+		};
+
+		GridX = new ::PolyHedra();
+		GridY = new ::PolyHedra();
+		GridZ = new ::PolyHedra();
+
+		unsigned int idx0;
+		unsigned int idx1;
+		for (int i = -n; i <= +n; i++)
+		{
+			for (int scales_i = 0; scales_i < scales_n; scales_i++)
+			{
+				float s = scales_v[scales_i];
+
+				idx0 = GridX -> Flesh.Corners.Count(); GridX -> Flesh.Insert_Corn(VectorF3(0, -n, i) * s);
+				idx1 = GridX -> Flesh.Corners.Count(); GridX -> Flesh.Insert_Corn(VectorF3(0, +n, i) * s);
+				GridX -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+
+				idx0 = GridX -> Flesh.Corners.Count(); GridX -> Flesh.Insert_Corn(VectorF3(0, i, -n) * s);
+				idx1 = GridX -> Flesh.Corners.Count(); GridX -> Flesh.Insert_Corn(VectorF3(0, i, +n) * s);
+				GridX -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+			}
+
+			for (int scales_i = 0; scales_i < scales_n; scales_i++)
+			{
+				float s = scales_v[scales_i];
+
+				idx0 = GridY -> Flesh.Corners.Count(); GridY -> Flesh.Insert_Corn(VectorF3(i, 0, -n) * s);
+				idx1 = GridY -> Flesh.Corners.Count(); GridY -> Flesh.Insert_Corn(VectorF3(i, 0, +n) * s);
+				GridY -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+
+				idx0 = GridY -> Flesh.Corners.Count(); GridY -> Flesh.Insert_Corn(VectorF3(-n, 0, i) * s);
+				idx1 = GridY -> Flesh.Corners.Count(); GridY -> Flesh.Insert_Corn(VectorF3(+n, 0, i) * s);
+				GridY -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+			}
+
+			for (int scales_i = 0; scales_i < scales_n; scales_i++)
+			{
+				float s = scales_v[scales_i];
+
+				idx0 = GridZ -> Flesh.Corners.Count(); GridZ -> Flesh.Insert_Corn(VectorF3(i, -n, 0) * s);
+				idx1 = GridZ -> Flesh.Corners.Count(); GridZ -> Flesh.Insert_Corn(VectorF3(i, +n, 0) * s);
+				GridZ -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+
+				idx0 = GridZ -> Flesh.Corners.Count(); GridZ -> Flesh.Insert_Corn(VectorF3(-n, i, 0) * s);
+				idx1 = GridZ -> Flesh.Corners.Count(); GridZ -> Flesh.Insert_Corn(VectorF3(+n, i, 0) * s);
+				GridZ -> Flesh.Edges.Insert(PolyHedraFlesh::Edge(idx0, idx1));
+			}
+		}
+}
+__attribute__((unused)) static void GridDraw()
+{
+	PolyHedraDrawBasic(*GridX, Trans3D());
+	PolyHedraDrawBasic(*GridY, Trans3D());
+	PolyHedraDrawBasic(*GridZ, Trans3D());
+}
 
 void Light3DContext::Make()
 {
 	std::cout << "Light3DContext::Make() ....\n";
 
-	//window.DefaultColor = ColorF4(1.0f, 1.0f, 1.0f);
 	window.DefaultColor = ColorF4(0.1f, 0.1f, 0.1f);
 
-	View = View3D::Default();
-	// Color and Depth Values should be gotten from .scene
-	// maybe ViewPosition too
-	// but the Editor should not have DepthRange ?
-	View.Depth.Color = window.DefaultColor;
-	View.Depth.Factors.SetFar(400);
-	View.Depth.Range.SetMax(1.0f);
-	View.Depth.Range.SetMin(0.0f);
-	//View.Depth.Factors.SetFar(5000);
-//	View.Trans = Trans3D(VectorF3(0, 64, -2), EulerAngle3D());
-//	View.Trans = Trans3D(VectorF3(0, 430, -24), EulerAngle3D());
-	View.Trans = Trans3D(VectorF3(0, 0, -24), EulerAngle3D());
+	{
+		View.Trans = Trans3D();
+		View.Depth = ::Depth(
+			DepthFactors(0.1f, 400.0f),
+			RangeF(0.0f, 1.0f),
+			window.DefaultColor
+		);
+		View.FOV = Angle::Degrees(90);
 
-	LayoutMultiform.Depth.ChangeData(View.Depth);
-	LayoutMultiform.FOV.ChangeData(View.FOV);
+		LayoutMultiform.Depth.ChangeData(View.Depth);
+		LayoutMultiform.FOV.ChangeData(View.FOV);
+	}
+
+	GridMake();
 
 	SceneReMake();
 
@@ -655,9 +729,7 @@ void Light3DContext::Make()
 	//UISceneObject.PolyHedraObject.PalletChange.ClickFunc.Assign(this, &Light3DContext::PolyHedraPalletChangeFunc);
 
 	Shader::Base::BindNone();
-	LightBuffer.BindBase(LightBinding);
-
-	LayoutMultiform.Lights.ChangeData(LightBinding);
+	LightManager.GraphicsInit();
 
 	std::cout << "Light3DContext::Make() done\n";
 }
@@ -687,25 +759,39 @@ void Light3DContext::Free()
 
 
 
-// Scrolling to change move Speed
-// View Distance from View Center ?
 void Light3DContext::User(FrameTime frame_time)
 {
 	if (window.KeyBoardManager[Keys::Tab].State == State::Press) { window.MouseManager.CursorModeToggle(); }
+
 	if (window.MouseManager.CursorModeIsLocked())
 	{
+		float speed = 20;
+		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down)
+		{
+			speed *= 10;
+		}
+		float sensitivity = 0.05f;
 		Trans3D trans = window.MoveSpinFromKeysCursor();
-
-		trans.Position *= 20;
-		if (window.KeyBoardManager[Keys::LeftControl].State == State::Down) { trans.Position *= 10; }
-		trans.Rotation *= View.FOV.ToRadians() * 0.05f;
-
+		trans.Position *= speed;
+		trans.Rotation *= View.FOV.ToRadians() * sensitivity;
 		trans.Position *= frame_time.Delta;
 		trans.Rotation *= frame_time.Delta;
-
 		View.ChangeAbsoluteFlatY(trans);
 	}
-	// update ViewRay here
+
+	if (!window.MouseManager.CursorModeIsLocked())
+	{
+		View.RayUpdate(window.MouseManager.CursorPosition().ToNormalRel(window.Size));
+	}
+	else
+	{
+		View.RayUpdate(VectorF2(0, 0));
+	}
+
+	//View.Offset.Z = 16;
+	View.MatrixUpdate();
+
+
 
 	UIManager.UpdateMouse(window.MouseManager.CursorPosition());
 	UIManager.Update();
@@ -726,7 +812,7 @@ void Light3DContext::User(FrameTime frame_time)
 
 	/*if (window[Keys::Insert] == State::Press)
 	{
-		NewPolyHedra::Basic3D::DisplayObject * manager = &NewPolyHedraManagerBasic.TakeDisplayObject(NewPolyHedraPalletManager.Take(*Cube));
+		NewPolyHedra::Basic3D::DisplayObject * manager = &PolyHedra.GraphicsBasic.TakeDisplayObject(PolyHedra.GraphicsPallets.Take(*Cube));
 		Collection.Objects.Insert(new SceneObject_PolyHedraObject(manager, Trans3D()));
 	}*/
 
@@ -736,23 +822,6 @@ void Light3DContext::User(FrameTime frame_time)
 	if (window[Keys::F5] == State::Press)
 	{
 		SceneReMake();
-	}
-
-	// do Hover and Select in this function as well ?
-}
-
-
-
-void Light3DContext::ViewFunc()
-{
-	{
-		VectorF2 pos;
-		if (!window.MouseManager.CursorModeIsLocked())
-		{
-			pos = window.Size.Convert(window.MouseManager.CursorPosition());
-		}
-		View.Ray = RayF3(View.Trans.Position, View.Trans.Rotation.forward(VectorF3(pos.X, pos.Y, 1)));
-		// FOV is currently fixed at 90, but would also effact the ViewRay
 	}
 
 
@@ -849,9 +918,11 @@ void Light3DContext::ViewFunc()
 
 
 
-//#include "NewPolyHedra/UserInterface/Object.hpp"
-//static unsigned int DisplayTestIndex = 0;
-/*__attribute__((unused)) static void DisplayTest(const DisplaySize & display_size, const View3D & view, PolyHedra & polyHedra, const Trans3D & trans)
+// View Projection stuff
+#include "NewPolyHedra/UserInterface/Object.hpp"
+static unsigned int DisplayTestIndex = 0;
+static PolyHedra * Cube = PolyHedraGenerate::RegularHexaHedron();
+__attribute__((unused)) static void DisplayTest(const DisplaySize & display_size, const View3D & view, PolyHedra & polyHedra, const Trans3D & trans)
 {
 	NewPolyHedra::UserInterface::Object obj(polyHedra);
 	obj.Data().Size = VectorF2(20, 20);
@@ -888,45 +959,48 @@ void Light3DContext::ViewFunc()
 	rot = rot.reverse(trans.Rotation);
 
 	obj.Data().Rot = rot;
-}*/
-////DisplayProjectTestCode. put this in Frame()
-//{
-//	//if (window[Keys::PageUp  ] == State::Press) { DisplayTestIndex++; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
-//	//if (window[Keys::PageDown] == State::Press) { DisplayTestIndex--; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
-//	//{
-//	//	static Trans3D trans(VectorF3(0, 0, 0), EulerAngle3D::Degrees(60, 15, 30));
-//	//	//trans.Rotation.Y2 += Angle::Degrees(15) * frame_time.Delta;
-//	//	//trans.Rotation.X1 += Angle::Degrees(20) * frame_time.Delta;
-//	//	//trans.Rotation.Z0 += Angle::Degrees(25) * frame_time.Delta;
-//	//	TransScaleColor3D::Object obj(*Cube);
-//	//	obj.Data().Trans = trans;
-//	//	obj.Data().Scale = 8;
-//	//	obj.ShowWire();
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, -8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, -8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, -8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, -8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, +8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, +8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, +8))));
-//	//	DisplayTest(window.Size, View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, +8))));
-//	//}
-//}
+}
+__attribute__((unused)) static void DisplayTest(Light3DContext & content)
+{
+	if (content.window[Keys::PageUp  ] == State::Press) { DisplayTestIndex++; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
+	if (content.window[Keys::PageDown] == State::Press) { DisplayTestIndex--; std::cout << "DisplayTestIndex:" << DisplayTestIndex << '\n'; }
+	{
+		static Trans3D trans(VectorF3(0, 0, 0), EulerAngle3D::Degrees(60, 15, 30));
+		//trans.Rotation.Y2 += Angle::Degrees(15) * frame_time.Delta;
+		//trans.Rotation.X1 += Angle::Degrees(20) * frame_time.Delta;
+		//trans.Rotation.Z0 += Angle::Degrees(25) * frame_time.Delta;
+		TransScaleColor3D::Object obj(*Cube);
+		obj.Data().Trans = trans;
+		obj.Data().Scale = 8;
+		obj.ShowWire();
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, -8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, -8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, -8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, -8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(-8, -8, +8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(+8, -8, +8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(-8, +8, +8))));
+		DisplayTest(content.window.Size, content.View, *Cube, trans.forward(Trans3D(VectorF3(+8, +8, +8))));
+	}
+}
+
+
 
 void Light3DContext::Frame(FrameTime frame_time)
 {
 	User(frame_time);
-
+ 
 	//PolyHedraPalletUpdate();
 	SceneObject_Manager.Update();
 
-	ViewFunc();
+	//DisplayTest(*this);
+	GridDraw();
 
 	if (window[Keys::Menu] == State::Press) { Control_Tree_ToText(UISceneObject, ""); }
 
 	GraphicsMake();
 	GraphicsDraw();
-	NewPolyHedraManager.CleanObjects();
+	PolyHedra.GraphicsManager.CleanObjects();
 }
 
 void Light3DContext::Resize(DisplaySize display_size)

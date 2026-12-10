@@ -4,8 +4,9 @@
 # include "ContextBase.hpp"
 
 // Layout
-# include "Layout/Uniform/Light3D.hpp"
-# include "Layout/Multiform/Light3D.hpp"
+//# include "Layout/Uniform/Light3D.hpp"
+//# include "Layout/Multiform/Light3D.hpp"
+# include "Layout/Multiform/View3D.hpp"
 
 //
 # include "Light/Manager.hpp"
@@ -76,43 +77,94 @@ struct PolyHedraArrangement;
 
 # include "View/3D.hpp"
 
+struct PolyHedraStuff
+{
+::PolyHedraManager		Manager;
+
+NewPolyHedra::Manager					GraphicsManager;
+NewPolyHedra::PalletManager				GraphicsPallets;
+NewPolyHedra::Basic3D::Manager			GraphicsBasic;
+TransScaleColor3D::Manager				GraphicsTSC;
+NewPolyHedra::UserInterface::Manager	GraphicsUI;
+
+//set Pointers in Constructor
+//handle Drawing here ?
+//  Controls get Drawn in between
+//  that should be handled with Depth ?
+//  maybe make a Graphics Base Pointer List
+//  call Draw functions in order
+//Basic and TSC are currently the same except for Shader
+//  allow Optional Index for which Shader should be used ?
+//  all the Shader does is turn off Light
+//    Attribute for LightFactor, 1 means regular Lighting, 0 means no Lighting (so fullbright) ?
+//      this should be part of the Skin
+//
+};
+/* PolyHedra Hierarchy Objects
+	sometimes, I want a DisplayObject, based on a File
+	to get the DisplayObject, you need to pass down stuff throught several Managers
+	DisplayObjectObject
+	{
+		PalletObject
+		{
+			PolyHedraObject
+			{
+				File
+				PolyHedra * = null
+			}
+			Pallet * = null
+		}
+		DisplayObject * = null
+	}
+	PolyHedraObject.Update()
+	{
+		if (PolyHedra == null)
+		{
+			PolyHedra = PolyHedraManager.Take(File)
+		}
+	}
+	PalletObject.Update()
+	{
+		if (Pallet == null)
+		{
+			PolyHedraObject.Update()
+			Pallet = PalletManager.Take(PolyHedraObject)
+		}
+	}
+	DisplayObjectObject.Update()
+	{
+		if (DisplayObject == null)
+		{
+			PalletObject.Update()
+			DisplayObject = DisplayObjectManager.Take(PalletObject)
+		}
+	}
+*/
+/* Container::ObjectManager
+	stores Pointers to Objects
+	return smart referances to Objects
+	only the Manager should allocate and delete Objects
+*/
+
 // having everything in one object like this is bad
 // split into smaller objects
 /* User struct
 	that holds a referance to the MouseManager and KeyBoardManager
 	pass that to functions that need to check for UserInput
 */
+/* FrameData struct
+	Time
+	User
+*/
 struct Light3DContext : public ContextBase
 {
 Container::Array<FileInfo>	ArgumentFiles;
 
-// put ViewRay and ViewMatrix in View ?
-// put View update code in View too ?
-// that code refers to Window, but View is in ValueType. just move it
-// also that code uses View as the movement Object
-// other code uses View as just the View : what does this mean ?
-// NoisePlane has a seperate BoxEntity which synclonizes with View
-// View can also exist with no BoxEntity so the seperations is still needed
+View3D	View;
 
+::PolyHedraStuff	PolyHedra;
 
-
-View3D		View;
-//RayF3		ViewRay;
-//Matrix4x4	ViewMatrix;
-
-
-
-::PolyHedraManager		PolyHedraManager;
-
-NewPolyHedra::Manager					NewPolyHedraManager;
-NewPolyHedra::PalletManager				NewPolyHedraPalletManager;
-NewPolyHedra::Basic3D::Manager			NewPolyHedraManagerBasic;
-TransScaleColor3D::Manager				NewPolyHedraManagerTSC;
-NewPolyHedra::UserInterface::Manager	NewPolyHedraManagerUI;
-
-
-
-LayoutMultiformLight3D	LayoutMultiform;
+LayoutMultiformView3D	LayoutMultiform;
 
 
 
@@ -123,9 +175,7 @@ bool	IsHoveringControl() const; // this should be in UIManager
 
 
 // Light
-static GL::BlockBinding		LightBinding;
-::LightManager				LightManager;
-Buffer::Uniform				LightBuffer;
+::LightManager	LightManager;
 void	Light_Init();
 void	Light_Free();
 
@@ -188,8 +238,6 @@ void	Init() override;
 void	Free() override;
 
 void	User(FrameTime frame_time);
-
-void	ViewFunc();
 
 
 

@@ -76,3 +76,30 @@ LightBufferData LightManager::ToBufferData() const
 
 	return data;
 }
+
+
+
+void LightManager::GraphicsCreate()
+{
+	Buffer.Create();
+}
+void LightManager::GraphicsDelete()
+{
+	Buffer.Delete();
+}
+void LightManager::GraphicsInit()
+{
+	Buffer.BindBase(Binding);
+	Multiform.ChangeData(Binding);
+}
+void LightManager::GraphicsBind()
+{
+	Buffer.DataFull(Container::Void(ToBufferData()));
+}
+
+
+
+LightManager::LightManager()
+	: Buffer(GL::BufferDataUsage::StreamDraw)
+	, Multiform("ILights")
+{ }

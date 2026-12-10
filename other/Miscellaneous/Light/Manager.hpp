@@ -6,8 +6,17 @@
 # include "ValueType/Light/Point.hpp"
 # include "ValueType/Light/Spot.hpp"
 
+# include "Graphics/Buffer/Uniform.hpp"
+//# include "Graphics/Uniform/General/Buffer.hpp"
+# include "Graphics/Multiform/General/Buffer.hpp"
+
 struct LightBufferData;
 
+/* split
+have 4 Containers, no limit
+do Graphics stuff here as well
+so 4 Bindings and 4 Uniform Buffers
+*/
 struct LightManager
 {
 	static const unsigned int	Ambient_Limit = 1;
@@ -33,6 +42,21 @@ struct LightManager
 	LightSpot *			TakeSpot();
 
 	LightBufferData		ToBufferData() const;
+
+
+
+	GL::BlockBinding		Binding;
+
+	::Buffer::Uniform		Buffer;
+
+	::Multiform::Buffer		Multiform;
+
+	void	GraphicsCreate();
+	void	GraphicsDelete();
+	void	GraphicsInit();
+	void	GraphicsBind();
+
+	LightManager();
 };
 
 #endif
