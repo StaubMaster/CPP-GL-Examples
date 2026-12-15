@@ -90,7 +90,7 @@ void LightManager::GraphicsDelete()
 void LightManager::GraphicsInit()
 {
 	Buffer.BindBase(Binding);
-	Multiform.ChangeData(Binding);
+	Multiform.Assign(Binding);
 }
 void LightManager::GraphicsBind()
 {

@@ -12,9 +12,6 @@ FILES := \
 	Layout/Uniform/Display.cpp \
 	Layout/Uniform/View3D.cpp \
 	Layout/Uniform/Light3D.cpp \
-	\
-	Layout/Multiform/Display.cpp \
-	Layout/Multiform/View3D.cpp \
 \
 	UI/NestedProperty.cpp \
 	UI/ValueType/VectorF3.cpp \

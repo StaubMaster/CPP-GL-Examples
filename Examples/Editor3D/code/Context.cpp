@@ -583,8 +583,8 @@ void Light3DContext::GraphicsMake()
 {
 	// Uniforms
 
-	//LayoutMultiform.View.ChangeData(View.Matrix);
-	ViewMultiformMatrix.ChangeData(View.Matrix);
+	//LayoutMultiform.View.Assign(View.Matrix);
+	ViewMultiformMatrix.Assign(View.Matrix);
 
 	// Instances
 
@@ -729,10 +729,10 @@ void Light3DContext::Make()
 		);
 		View.FOV = Angle::Degrees(90);
 
-		//LayoutMultiform.Depth.ChangeData(View.Depth);
-		//LayoutMultiform.FOV.ChangeData(View.FOV);
-		ViewMultiformDepth.ChangeData(View.Depth);
-		ViewMultiformFOV.ChangeData(View.FOV);
+		//LayoutMultiform.Depth.Assign(View.Depth);
+		//LayoutMultiform.FOV.Assign(View.FOV);
+		ViewMultiformDepth.Assign(View.Depth);
+		ViewMultiformFOV.Assign(View.FOV);
 	}
 
 	GridMake();
@@ -1021,8 +1021,8 @@ void Light3DContext::Frame(FrameTime frame_time)
 
 void Light3DContext::Resize(DisplaySize display_size)
 {
-	//LayoutMultiform.DisplaySize.ChangeData(display_size);
-	MultiformDisplaySize.ChangeData(display_size);
+	//LayoutMultiform.DisplaySize.Assign(display_size);
+	MultiformDisplaySize.Assign(display_size);
 	UIManager.Resize(display_size);
 }
 

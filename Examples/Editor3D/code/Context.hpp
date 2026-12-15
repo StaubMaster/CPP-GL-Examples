@@ -6,7 +6,14 @@
 // Layout
 //# include "Layout/Uniform/Light3D.hpp"
 //# include "Layout/Multiform/Light3D.hpp"
-# include "Layout/Multiform/View3D.hpp"
+//# include "Layout/Multiform/View3D.hpp"
+
+// Multiform
+# include "Graphics/Multiform/General/Layout.hpp"
+# include "Graphics/Multiform/TypeDefs/DisplaySize.hpp"
+# include "Graphics/Multiform/TypeDefs/Matrix4x4.hpp"
+# include "Graphics/Multiform/TypeDefs/Depth.hpp"
+# include "Graphics/Multiform/TypeDefs/Angle.hpp"
 
 //
 # include "Light/Manager.hpp"
