@@ -489,6 +489,11 @@ void Light3DContext::SceneReMake()
 Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 	: ContextBase()
 	, ArgumentFiles(files)
+	, MultiformLayout()
+	, MultiformDisplaySize("DisplaySize")
+	, ViewMultiformMatrix("View")
+	, ViewMultiformDepth("Depth")
+	, ViewMultiformFOV("FOV")
 {
 	MediaDirectory = DirectoryInfo("../../media/"); // Set Media Directory with MakeFile Macro ?
 
@@ -505,7 +510,12 @@ Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 
 	LightManager.Binding = 3;
 
-	LayoutMultiform.Multiforms.Insert(&LightManager.Multiform);
+	MultiformLayout.Register(MultiformDisplaySize);
+	MultiformLayout.Register(ViewMultiformMatrix);
+	MultiformLayout.Register(ViewMultiformDepth);
+	MultiformLayout.Register(ViewMultiformFOV);
+	//LayoutMultiform.Register(LightManager.Multiform);
+	MultiformLayout.Register(LightManager.Multiform);
 }
 
 
@@ -521,9 +531,9 @@ void Light3DContext::GraphicsMediaInit()
 
 	// MultiformLayout.Clear()
 
-	      NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsBasic.DisplayManager());
-	          TransScaleColor3D::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsTSC.DisplayManager());
-	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, LayoutMultiform, PolyHedra.GraphicsUI.DisplayManager());
+	      NewPolyHedra::Basic3D::ChangeMedia(MediaDirectory, MultiformLayout, PolyHedra.GraphicsBasic.DisplayManager());
+	          TransScaleColor3D::ChangeMedia(MediaDirectory, MultiformLayout, PolyHedra.GraphicsTSC.DisplayManager());
+	NewPolyHedra::UserInterface::ChangeMedia(MediaDirectory, MultiformLayout, PolyHedra.GraphicsUI.DisplayManager());
 
 	UIManager.ChangeMedia(MediaDirectory, window.glfw_window);
 	Container::Array<Uniform::Layout*> layouts({
@@ -531,7 +541,7 @@ void Light3DContext::GraphicsMediaInit()
 		&UIManager.TextManager.ShaderLayout,
 		&UIManager.GraphManager.ShaderLayout,
 	});
-	LayoutMultiform.Find(layouts);
+	MultiformLayout.Register(layouts);
 
 	std::cout << "Light3DContext::ChangeMedia done\n";
 }
@@ -573,7 +583,8 @@ void Light3DContext::GraphicsMake()
 {
 	// Uniforms
 
-	LayoutMultiform.View.ChangeData(View.Matrix);
+	//LayoutMultiform.View.ChangeData(View.Matrix);
+	ViewMultiformMatrix.ChangeData(View.Matrix);
 
 	// Instances
 
@@ -702,6 +713,9 @@ __attribute__((unused)) static void GridDraw()
 
 void Light3DContext::Make()
 {
+	//LayoutMultiform.LogInfo();
+	MultiformLayout.LogInfo();
+
 	std::cout << "Light3DContext::Make() ....\n";
 
 	window.DefaultColor = ColorF4(0.1f, 0.1f, 0.1f);
@@ -715,8 +729,10 @@ void Light3DContext::Make()
 		);
 		View.FOV = Angle::Degrees(90);
 
-		LayoutMultiform.Depth.ChangeData(View.Depth);
-		LayoutMultiform.FOV.ChangeData(View.FOV);
+		//LayoutMultiform.Depth.ChangeData(View.Depth);
+		//LayoutMultiform.FOV.ChangeData(View.FOV);
+		ViewMultiformDepth.ChangeData(View.Depth);
+		ViewMultiformFOV.ChangeData(View.FOV);
 	}
 
 	GridMake();
@@ -1005,7 +1021,8 @@ void Light3DContext::Frame(FrameTime frame_time)
 
 void Light3DContext::Resize(DisplaySize display_size)
 {
-	LayoutMultiform.DisplaySize.ChangeData(display_size);
+	//LayoutMultiform.DisplaySize.ChangeData(display_size);
+	MultiformDisplaySize.ChangeData(display_size);
 	UIManager.Resize(display_size);
 }
 

@@ -18,7 +18,7 @@ void NewPolyHedra::Basic3D::ChangeMedia(const DirectoryInfo & media_dir, Multifo
 	{
 		Uniform::Layout * layout = new LayoutUniformLight3D();
 		graphics.ShaderFull.AssignLayout(layout);
-		multiform_layout.Find(layout);
+		multiform_layout.Register(layout);
 	}
 	{
 		PalletFull::Layout & layout = graphics.BufferFullMainLayout;
@@ -40,7 +40,7 @@ void NewPolyHedra::Basic3D::ChangeMedia(const DirectoryInfo & media_dir, Multifo
 	{
 		Uniform::Layout * layout = new LayoutUniformView3D();
 		graphics.ShaderWire.AssignLayout(layout);
-		multiform_layout.Find(layout);
+		multiform_layout.Register(layout);
 	}
 	{
 		PalletWire::Layout & layout = graphics.BufferWireMainLayout;

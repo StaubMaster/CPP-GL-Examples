@@ -17,7 +17,7 @@ void NewPolyHedra::UserInterface::ChangeMedia(const DirectoryInfo & media_dir, M
 			{
 				Uniform::Layout * layout = new LayoutUniformDisplay();
 				graphics.ShaderFull.AssignLayout(layout);
-				multiform_layout.Find(layout);
+				multiform_layout.Register(layout);
 			}
 			{
 				PalletFull::Layout & layout = graphics.BufferFullMainLayout;
@@ -37,7 +37,7 @@ void NewPolyHedra::UserInterface::ChangeMedia(const DirectoryInfo & media_dir, M
 			{
 				Uniform::Layout * layout = new LayoutUniformDisplay();
 				graphics.ShaderWire.AssignLayout(layout);
-				multiform_layout.Find(layout);
+				multiform_layout.Register(layout);
 			}
 			{
 				PalletWire::Layout & layout = graphics.BufferWireMainLayout;

@@ -17,7 +17,7 @@ void TransScaleColor3D::ChangeMedia(const DirectoryInfo & media_dir, Multiform::
 	{
 		Uniform::Layout * layout = new LayoutUniformView3D();
 		graphics.ShaderFull.AssignLayout(layout);
-		multiform_layout.Find(layout);
+		multiform_layout.Register(layout);
 	}
 	{
 		NewPolyHedra::PalletFull::Layout & layout = graphics.BufferFullMainLayout;
@@ -39,7 +39,7 @@ void TransScaleColor3D::ChangeMedia(const DirectoryInfo & media_dir, Multiform::
 	{
 		Uniform::Layout * layout = new LayoutUniformView3D();
 		graphics.ShaderWire.AssignLayout(layout);
-		multiform_layout.Find(layout);
+		multiform_layout.Register(layout);
 	}
 	{
 		NewPolyHedra::PalletWire::Layout & layout = graphics.BufferWireMainLayout;

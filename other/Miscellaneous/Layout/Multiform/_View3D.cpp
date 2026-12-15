@@ -8,7 +8,7 @@ LayoutMultiformView3D::LayoutMultiformView3D()
 	, Depth("Depth")
 	, FOV("FOV")
 {
-	Multiforms.Insert(&View);
-	Multiforms.Insert(&Depth);
-	Multiforms.Insert(&FOV);
+	Register(View);
+	Register(Depth);
+	Register(FOV);
 }

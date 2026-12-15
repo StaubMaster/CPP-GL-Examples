@@ -6,8 +6,8 @@
 
 
 
-::Window *						ContextBase::WindowPointer = nullptr;
-::Function::Static<ContextBase*>	ContextBase::NewContext;
+::Window *							ContextBase::WindowPointer = nullptr;
+::Function::Static<ContextBase *>	ContextBase::NewContext;
 
 void ContextBase::Quit()
 {

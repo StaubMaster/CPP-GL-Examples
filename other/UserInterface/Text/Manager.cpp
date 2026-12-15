@@ -512,8 +512,8 @@ void UI::Text::Manager::GraphicsInit()
 	TextsBuffer.Bind();
 	TextsBuffer.BindBase(TextsBinding);
 
-	ShaderLayout.Bind(ShaderLayout.Pallets, FontBinding);
-	ShaderLayout.Bind(ShaderLayout.Texts, TextsBinding);
+	ShaderLayout.BindBlock(ShaderLayout.Pallets, FontBinding);
+	ShaderLayout.BindBlock(ShaderLayout.Texts, TextsBinding);
 }
 
 void UI::Text::Manager::TextureAssign()

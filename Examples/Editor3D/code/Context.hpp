@@ -156,15 +156,21 @@ NewPolyHedra::UserInterface::Manager	GraphicsUI;
 	Time
 	User
 */
-struct Light3DContext : public ContextBase
+struct Light3DContext : public ContextBase // rename to Editor3DContext
 {
 Container::Array<FileInfo>	ArgumentFiles;
 
-View3D	View;
-
 ::PolyHedraStuff	PolyHedra;
 
-LayoutMultiformView3D	LayoutMultiform;
+//LayoutMultiformView3D	LayoutMultiform;
+Multiform::Layout		MultiformLayout;
+
+Multiform::DisplaySize		MultiformDisplaySize;
+
+View3D	View;
+Multiform::Matrix4x4	ViewMultiformMatrix;
+Multiform::Depth		ViewMultiformDepth;
+Multiform::Angle		ViewMultiformFOV;
 
 
 

@@ -8,10 +8,10 @@
 
 # include "Generics/Function/Static.hpp"
 
-struct ContextBase // I dont like this being here
+struct ContextBase // I dont like this being in Miscellaneous
 {
 	static ::Window *							WindowPointer;
-	static ::Function::Static<ContextBase*>		NewContext;
+	static ::Function::Static<ContextBase *>	NewContext;
 
 	static void		Quit();
 	static void		Change(Function::Static<ContextBase*>::FunctionType new_context);

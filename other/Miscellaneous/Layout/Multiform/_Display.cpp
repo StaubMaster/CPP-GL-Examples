@@ -6,5 +6,5 @@ LayoutMultiformDisplay::LayoutMultiformDisplay()
 	: ::Multiform::Layout()
 	, DisplaySize("DisplaySize")
 {
-	Multiforms.Insert(&DisplaySize);
+	Register(DisplaySize);
 }
