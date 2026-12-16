@@ -2,9 +2,9 @@
 # define LAYOUT_UNIFORM_VIEW_3D_HPP
 
 # include "Layout/Uniform/Display.hpp"
-# include "Graphics/Uniform/TypeDefs/Matrix4x4.hpp"
+# include "Graphics/Uniform/Matrix4x4.hpp"
 # include "Graphics/Uniform/Depth.hpp"
-# include "Graphics/Uniform/TypeDefs/Angle.hpp"
+# include "Graphics/Uniform/Angle.hpp"
 
 class LayoutUniformView3D : public LayoutUniformDisplay
 {
