@@ -10,10 +10,18 @@
 
 // Multiform
 # include "Graphics/Multiform/General/Layout.hpp"
-# include "Graphics/Multiform/TypeDefs/DisplaySize.hpp"
-# include "Graphics/Multiform/TypeDefs/Matrix4x4.hpp"
-# include "Graphics/Multiform/TypeDefs/Depth.hpp"
-# include "Graphics/Multiform/TypeDefs/Angle.hpp"
+# include "Graphics/Multiform/DisplaySize.hpp"
+# include "Graphics/Multiform/Matrix4x4.hpp"
+# include "Graphics/Multiform/Depth.hpp"
+# include "Graphics/Multiform/Angle.hpp"
+
+// NewUniform
+# include "Graphics/NewUniform/General/Layout.hpp"
+# include "Graphics/NewUniform/General/LocationLayout.hpp"
+# include "Graphics/NewUniform/DisplaySize.hpp"
+# include "Graphics/NewUniform/Matrix4x4.hpp"
+# include "Graphics/NewUniform/Depth.hpp"
+# include "Graphics/NewUniform/Angle.hpp"
 
 //
 # include "Light/Manager.hpp"
@@ -169,15 +177,20 @@ Container::Array<FileInfo>	ArgumentFiles;
 
 ::PolyHedraStuff	PolyHedra;
 
-//LayoutMultiformView3D	LayoutMultiform;
 Multiform::Layout		MultiformLayout;
 
-Multiform::DisplaySize		MultiformDisplaySize;
+NewUniform::Layout			NewUniform_Layout;
+
+//Multiform::DisplaySize	MultiformDisplaySize;
+NewUniform::DisplaySize		NewUniform_DisplaySize;
 
 View3D	View;
-Multiform::Matrix4x4	ViewMultiformMatrix;
-Multiform::Depth		ViewMultiformDepth;
-Multiform::Angle		ViewMultiformFOV;
+//Multiform::Matrix4x4	ViewMultiformMatrix;
+//Multiform::Depth		ViewMultiformDepth;
+//Multiform::Angle		ViewMultiformFOV;
+NewUniform::Matrix4x4	NewUniform_ViewMatrix;
+NewUniform::Depth		NewUniform_ViewDepth;
+NewUniform::Angle		NewUniform_ViewFOV;
 
 
 
@@ -240,6 +253,7 @@ void	GraphicsMediaInit();
 
 void	GraphicsCreate();
 void	GraphicsDelete();
+void	GraphicsInit();
 
 void	GraphicsMake();
 void	GraphicsDraw();

@@ -490,10 +490,14 @@ Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 	: ContextBase()
 	, ArgumentFiles(files)
 	, MultiformLayout()
-	, MultiformDisplaySize("DisplaySize")
-	, ViewMultiformMatrix("View")
-	, ViewMultiformDepth("Depth")
-	, ViewMultiformFOV("FOV")
+	//, MultiformDisplaySize("DisplaySize")
+	, NewUniform_DisplaySize("DisplaySize")
+	//, ViewMultiformMatrix("View")
+	//, ViewMultiformDepth("Depth")
+	//, ViewMultiformFOV("FOV")
+	, NewUniform_ViewMatrix("View")
+	, NewUniform_ViewDepth("Depth")
+	, NewUniform_ViewFOV("FOV")
 {
 	MediaDirectory = DirectoryInfo("../../media/"); // Set Media Directory with MakeFile Macro ?
 
@@ -510,12 +514,17 @@ Light3DContext::Light3DContext(const Container::Array<FileInfo> & files)
 
 	LightManager.Binding = 3;
 
-	MultiformLayout.Register(MultiformDisplaySize);
-	MultiformLayout.Register(ViewMultiformMatrix);
-	MultiformLayout.Register(ViewMultiformDepth);
-	MultiformLayout.Register(ViewMultiformFOV);
-	//LayoutMultiform.Register(LightManager.Multiform);
-	MultiformLayout.Register(LightManager.Multiform);
+	//MultiformLayout.Register(MultiformDisplaySize);
+	//MultiformLayout.Register(ViewMultiformMatrix);
+	//MultiformLayout.Register(ViewMultiformDepth);
+	//MultiformLayout.Register(ViewMultiformFOV);
+	//MultiformLayout.Register(LightManager.Multiform);
+	
+	NewUniform_Layout.Register(NewUniform_DisplaySize);
+	NewUniform_Layout.Register(NewUniform_ViewMatrix);
+	NewUniform_Layout.Register(NewUniform_ViewDepth);
+	NewUniform_Layout.Register(NewUniform_ViewFOV);
+	NewUniform_Layout.Register(LightManager.Uniform);
 }
 
 
@@ -571,6 +580,34 @@ void Light3DContext::GraphicsDelete()
 	std::cout << "Light3DContext::GraphicsDelete done\n";
 }
 
+void Light3DContext::GraphicsInit()
+{
+	std::cout << "Light3DContext::GraphicsInit ....\n";
+
+	UIManager.GraphicsInit();
+
+	Container::Array<Shader::Base *> shaders({
+		&PolyHedra.GraphicsBasic.DisplayManager().ShaderFull,
+		&PolyHedra.GraphicsBasic.DisplayManager().ShaderWire,
+		&PolyHedra.GraphicsTSC.DisplayManager().ShaderFull,
+		&PolyHedra.GraphicsTSC.DisplayManager().ShaderWire,
+		&PolyHedra.GraphicsUI.DisplayManager().ShaderFull,
+		&PolyHedra.GraphicsUI.DisplayManager().ShaderWire,
+		&UIManager.ControlManager.Shader,
+		&UIManager.TextManager.Shader,
+		&UIManager.GraphManager.Shader,
+	});
+
+	for (unsigned int i = 0; i < shaders.Length(); i++)
+	{
+		Shader::Base * shader = shaders[i];
+		NewUniform_Layout.Register(*shader, shader -> NewLayout);
+	}
+	NewUniform_Layout.LogInfo();
+
+	std::cout << "Light3DContext::GraphicsInit done\n";
+}
+
 #include "Light/BufferData.hpp"
 
 // GraphicsMake()
@@ -583,8 +620,8 @@ void Light3DContext::GraphicsMake()
 {
 	// Uniforms
 
-	//LayoutMultiform.View.Assign(View.Matrix);
-	ViewMultiformMatrix.Assign(View.Matrix);
+	//ViewMultiformMatrix.Assign(View.Matrix);
+	NewUniform_ViewMatrix.Assign(View.Matrix);
 
 	// Instances
 
@@ -713,7 +750,6 @@ __attribute__((unused)) static void GridDraw()
 
 void Light3DContext::Make()
 {
-	//LayoutMultiform.LogInfo();
 	MultiformLayout.LogInfo();
 
 	std::cout << "Light3DContext::Make() ....\n";
@@ -729,10 +765,10 @@ void Light3DContext::Make()
 		);
 		View.FOV = Angle::Degrees(90);
 
-		//LayoutMultiform.Depth.Assign(View.Depth);
-		//LayoutMultiform.FOV.Assign(View.FOV);
-		ViewMultiformDepth.Assign(View.Depth);
-		ViewMultiformFOV.Assign(View.FOV);
+		//ViewMultiformDepth.Assign(View.Depth);
+		//ViewMultiformFOV.Assign(View.FOV);
+		NewUniform_ViewDepth.Assign(View.Depth);
+		NewUniform_ViewFOV.Assign(View.FOV);
 	}
 
 	GridMake();
@@ -758,7 +794,7 @@ void Light3DContext::Init()
 
 	GraphicsCreate();
 
-	UIManager.GraphicsInit();
+	GraphicsInit();
 
 	std::cout << "Light3DContext::Init() done\n";
 
@@ -1021,8 +1057,8 @@ void Light3DContext::Frame(FrameTime frame_time)
 
 void Light3DContext::Resize(DisplaySize display_size)
 {
-	//LayoutMultiform.DisplaySize.Assign(display_size);
-	MultiformDisplaySize.Assign(display_size);
+	//MultiformDisplaySize.Assign(display_size);
+	NewUniform_DisplaySize.Assign(display_size);
 	UIManager.Resize(display_size);
 }
 

@@ -8,7 +8,8 @@
 
 # include "Graphics/Buffer/Uniform.hpp"
 //# include "Graphics/Uniform/General/Buffer.hpp"
-# include "Graphics/Multiform/General/Buffer.hpp"
+//# include "Graphics/Multiform/General/Buffer.hpp"
+# include "Graphics/NewUniform/General/Buffer.hpp"
 
 struct LightBufferData;
 
@@ -49,7 +50,8 @@ struct LightManager
 
 	::Buffer::Uniform		Buffer;
 
-	::Multiform::Buffer		Multiform;
+	//::Multiform::Buffer		Multiform;
+	::NewUniform::Buffer		Uniform;
 
 	void	GraphicsCreate();
 	void	GraphicsDelete();

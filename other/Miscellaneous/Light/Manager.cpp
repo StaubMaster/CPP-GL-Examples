@@ -90,7 +90,8 @@ void LightManager::GraphicsDelete()
 void LightManager::GraphicsInit()
 {
 	Buffer.BindBase(Binding);
-	Multiform.Assign(Binding);
+	//Multiform.Assign(Binding);
+	Uniform.Assign(Binding);
 }
 void LightManager::GraphicsBind()
 {
@@ -101,5 +102,6 @@ void LightManager::GraphicsBind()
 
 LightManager::LightManager()
 	: Buffer(GL::BufferDataUsage::StreamDraw)
-	, Multiform("ILights")
+	//, Multiform("ILights")
+	, Uniform("ILights")
 { }
