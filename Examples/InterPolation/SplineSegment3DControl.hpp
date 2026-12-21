@@ -44,8 +44,8 @@ class SplineSegment3D : public GroupBox
 	void T_Slider_CallBack_Func(float val);
 	void B_Slider_CallBack_Func(float val);
 	void C_Slider_CallBack_Func(float val);
-	void Prev_Button_CallBack_Func(ClickArgs params);
-	void Next_Button_CallBack_Func(ClickArgs params);
+	void Prev_Button_CallBack_Func(MouseButtonArgs params);
+	void Next_Button_CallBack_Func(MouseButtonArgs params);
 };
 };
 };

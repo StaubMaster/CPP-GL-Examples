@@ -19,7 +19,7 @@ namespace TextCommand { class Args; };
 # include "Special/Basic3D/Display/Object.hpp"
 # include "Special/Basic3D/Display/Data.hpp"
 
-struct Light3DContext;
+struct Editor3DContext;
 
 # include <string>
 
@@ -48,7 +48,7 @@ struct SceneParsingData : public TextCommand::Loop
 {
 	SceneObject_Manager &	Manager;
 	PolyHedraArrangement *	Arrangement = nullptr;
-	Light3DContext &		Context;
+	Editor3DContext &		Context;
 
 
 
@@ -66,7 +66,7 @@ struct SceneParsingData : public TextCommand::Loop
 
 
 
-	SceneParsingData(SceneObject_Manager & manager, Light3DContext & context);
+	SceneParsingData(SceneObject_Manager & manager, Editor3DContext & context);
 
 
 

@@ -38,16 +38,16 @@ void ContextBase::Run()
 {
 	window.CallBack_Init.Assign<ContextBase>(this, &ContextBase::Init);
 	window.CallBack_Free.Assign<ContextBase>(this, &ContextBase::Free);
-	window.CallBack_Resize.Assign<ContextBase>(this, &ContextBase::Resize);
 	window.CallBack_Frame.Assign<ContextBase>(this, &ContextBase::Frame);
+	window.CallBack_Resize.Assign<ContextBase>(this, &ContextBase::ResizeFunc);
 
-	window.MouseManager.Callback_MoveEvent.Assign<ContextBase>(this, &ContextBase::MouseMove);
-	window.MouseManager.Callback_ClickEvent.Assign<ContextBase>(this, &ContextBase::MouseClick);
-	window.MouseManager.Callback_ScrollEvent.Assign<ContextBase>(this, &ContextBase::MouseScroll);
-	window.MouseManager.Callback_DragEvent.Assign<ContextBase>(this, &ContextBase::MouseDrag);
+	window.Keys.CallBack_KeyEvent.Assign<ContextBase>(this, &ContextBase::KeyFunc);
+	window.Keys.CallBack_TextEvent.Assign<ContextBase>(this, &ContextBase::TextFunc);
 
-	window.KeyBoardManager.CallBack_KeyEvent.Assign<ContextBase>(this, &ContextBase::KeyBoardKey);
-	window.KeyBoardManager.CallBack_TextEvent.Assign<ContextBase>(this, &ContextBase::KeyBoardText);
+	window.MouseButtons.Callback_MouseButtonEvent.Assign<ContextBase>(this, &ContextBase::MouseButtonFunc);
+	window.MouseButtons.Callback_MouseMoveEvent.Assign<ContextBase>(this, &ContextBase::MouseMoveFunc);
+	window.MouseButtons.Callback_MouseDragEvent.Assign<ContextBase>(this, &ContextBase::MouseDragFunc);
+	window.MouseButtons.Callback_ScrollEvent.Assign<ContextBase>(this, &ContextBase::ScrollFunc);
 
 	Debug::Log << "<<<< Run Window" << Debug::Done;
 	window.RunLoop();

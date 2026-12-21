@@ -5,10 +5,6 @@ FANCY_NAME := Miscellaneous
 ################################################################
 
 FILES := \
-	ContextBase.cpp \
-\
-	Light/Manager.cpp \
-\
 	Layout/Uniform/Display.cpp \
 	Layout/Uniform/View3D.cpp \
 	Layout/Uniform/Light3D.cpp \

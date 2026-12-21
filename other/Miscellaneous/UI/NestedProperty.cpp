@@ -54,10 +54,11 @@ void UI::NestedProperty::ExpansionChanged()
 	}
 }
 
-#include "User/MouseArgs.hpp"
-void UI::NestedProperty::ToggleFunc(ClickArgs args)
+#include "User/Args/_Include.hpp"
+#include "User/Haptic/Action.hpp"
+void UI::NestedProperty::ToggleFunc(MouseButtonArgs args)
 {
-	if (args.Action == Action::Press)
+	if (args.Action == HapticAction::Press)
 	{
 		if (Expanded)
 		{

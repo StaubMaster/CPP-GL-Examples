@@ -9,8 +9,7 @@
 UI::CursorManager::~CursorManager()
 { }
 UI::CursorManager::CursorManager()
-	: Position()
-	, glfw_window(nullptr)
+	: glfw_window(nullptr)
 	, glfw_cursorArrowC(nullptr)
 	, glfw_cursorArrowH(nullptr)
 	, glfw_cursorArrowV(nullptr)

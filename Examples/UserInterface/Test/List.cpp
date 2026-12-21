@@ -50,7 +50,7 @@ void TestList::ItemFunc(const UI::Control_::ListBox::Item & item)
 
 
 #include "User/MouseArgs.hpp"
-void TestList::ItemNew(ClickArgs args)
+void TestList::ItemNew(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{
@@ -58,7 +58,7 @@ void TestList::ItemNew(ClickArgs args)
 	}
 }
 
-void TestList::ItemClear(ClickArgs args)
+void TestList::ItemClear(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{

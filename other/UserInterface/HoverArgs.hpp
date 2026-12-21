@@ -9,6 +9,7 @@ enum class HoverType
 	Move,
 	Leave,
 };
+
 struct HoverArgs
 {
 	HoverType			Type;

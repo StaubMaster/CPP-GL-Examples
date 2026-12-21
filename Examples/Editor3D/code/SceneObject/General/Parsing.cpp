@@ -96,7 +96,7 @@ void SceneParsingData::Change_Variable(const TextCommand::Args & cmd_args)
 
 
 
-SceneParsingData::SceneParsingData(SceneObject_Manager & manager, Light3DContext & context)
+SceneParsingData::SceneParsingData(SceneObject_Manager & manager, Editor3DContext & context)
 	: TextCommand::Loop()
 	, Manager(manager)
 	, Context(context)

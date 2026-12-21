@@ -14,12 +14,10 @@ namespace UI
 class CursorManager
 {
 	public:
-	VectorF2		Position;
+	//VectorF2		Position;
 
 	GLFWwindow *	glfw_window;
 
-	// make CursorManager ?
-	// put these in MouseManager ?
 	GLFWcursor *	glfw_cursorArrowC;
 	GLFWcursor *	glfw_cursorArrowH;
 	GLFWcursor *	glfw_cursorArrowV;

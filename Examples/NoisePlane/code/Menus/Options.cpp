@@ -118,7 +118,7 @@ void OptionsMenu::Chunk_RemoveFunc(float val)
 {
 	Context.MenuOptions.ChunkRemove.SetText("Remove:" + std::to_string(val));
 }
-void OptionsMenu::BackFunc(ClickArgs args)
+void OptionsMenu::BackFunc(MouseButtonArgs args)
 {
 	if (args.Action != Action::Press) { return; }
 	if (Context.MenuOptions.IsVisible())

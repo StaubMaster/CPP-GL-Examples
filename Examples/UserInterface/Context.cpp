@@ -63,7 +63,7 @@ static void MenuToggleVisible(UI::Control_::Form & form)
 		form.Show();
 	}
 }
-static void MenuToggleVisible(UI::Control_::Form & form, ClickArgs args)
+static void MenuToggleVisible(UI::Control_::Form & form, MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{
@@ -71,27 +71,27 @@ static void MenuToggleVisible(UI::Control_::Form & form, ClickArgs args)
 	}
 }
 
-void UserInterfaceContext::ToggleTileGrid(ClickArgs args)
+void UserInterfaceContext::ToggleTileGrid(MouseButtonArgs args)
 {
 	MenuToggleVisible(TileGrid, args);
 }
-void UserInterfaceContext::ToggleText(ClickArgs args)
+void UserInterfaceContext::ToggleText(MouseButtonArgs args)
 {
 	MenuToggleVisible(Text, args);
 }
-void UserInterfaceContext::ToggleGraph(ClickArgs args)
+void UserInterfaceContext::ToggleGraph(MouseButtonArgs args)
 {
 	MenuToggleVisible(Graph, args);
 }
-void UserInterfaceContext::ToggleTestScroll(ClickArgs args)
+void UserInterfaceContext::ToggleTestScroll(MouseButtonArgs args)
 {
 	MenuToggleVisible(TestScroll, args);
 }
-void UserInterfaceContext::ToggleTestList(ClickArgs args)
+void UserInterfaceContext::ToggleTestList(MouseButtonArgs args)
 {
 	MenuToggleVisible(TestList, args);
 }
-void UserInterfaceContext::ToggleDirectoryNavigator(ClickArgs args)
+void UserInterfaceContext::ToggleDirectoryNavigator(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{
@@ -160,9 +160,9 @@ void UserInterfaceContext::Resize(DisplaySize display_size)
 */
 
 void UserInterfaceContext::MouseMove(MoveArgs args)		{ UIManager.MouseMove(args); }
-void UserInterfaceContext::MouseClick(ClickArgs args)	{ UIManager.MouseClick(args); }
+void UserInterfaceContext::MouseClick(MouseButtonArgs args)	{ UIManager.MouseClick(args); }
 void UserInterfaceContext::MouseScroll(ScrollArgs args)	{ UIManager.MouseScroll(args); }
-void UserInterfaceContext::MouseDrag(DragArgs args)		{ UIManager.MouseDrag(args); }
+void UserInterfaceContext::MouseDrag(MouseDragArgs args)		{ UIManager.MouseDrag(args); }
 void UserInterfaceContext::KeyBoardKey(KeyArgs args)
 {
 	if (args.Key == Keys::Escape)

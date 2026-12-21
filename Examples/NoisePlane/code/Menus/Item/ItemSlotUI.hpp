@@ -32,7 +32,7 @@ struct ItemSlotUI : public UI::Control::Base
 	void	DisplayShow() override;
 	void	DisplayHide() override;
 
-	void	RelayClick(ClickArgs args) override;
+	void	RelayClick(MouseButtonArgs args) override;
 };
 
 #endif

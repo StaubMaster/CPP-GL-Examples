@@ -580,7 +580,7 @@ void MouseScroll(ScrollArgs args) override
 {
 	UpdateViewZoom(args);
 }
-void MouseClick(ClickArgs args) override
+void MouseClick(MouseButtonArgs args) override
 {
 	if (args.Action == Action::Press)
 	{
@@ -641,7 +641,7 @@ void MouseClick(ClickArgs args) override
 		InteractionObjectApplyForce.End(SceneData);
 	}
 }
-void MouseDrag(DragArgs args) override
+void MouseDrag(MouseDragArgs args) override
 {
 	UpdateViewDrag(args);
 }

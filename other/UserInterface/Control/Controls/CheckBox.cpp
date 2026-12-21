@@ -100,14 +100,14 @@ ColorF4 UI::Control_::CheckBox::Color() const
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
-void UI::Control_::CheckBox::RelayClick(ClickArgs params)
+#include "User/Haptic/Action.hpp"
+void UI::Control_::CheckBox::RelayClick(MouseButtonArgs params)
 {
 	if (!IsInteractible()) { return; }
 
-	if (params.Action == Action::Press)
+	if (params.Action == HapticAction::Press)
 	{
 		Checked = !Checked;
 		//ColorUpdateRequest();

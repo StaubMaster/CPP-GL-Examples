@@ -29,12 +29,12 @@ struct UserInterfaceContext : public ContextBase
 	UserInterfaceContext();
 	
 	void	Make();
-	void	ToggleTileGrid(ClickArgs args);
-	void	ToggleText(ClickArgs args);
-	void	ToggleGraph(ClickArgs args);
-	void	ToggleTestScroll(ClickArgs args);
-	void	ToggleTestList(ClickArgs args);
-	void	ToggleDirectoryNavigator(ClickArgs args);
+	void	ToggleTileGrid(MouseButtonArgs args);
+	void	ToggleText(MouseButtonArgs args);
+	void	ToggleGraph(MouseButtonArgs args);
+	void	ToggleTestScroll(MouseButtonArgs args);
+	void	ToggleTestList(MouseButtonArgs args);
+	void	ToggleDirectoryNavigator(MouseButtonArgs args);
 	
 	void	Init() override;
 	void	Free() override;
@@ -42,9 +42,9 @@ struct UserInterfaceContext : public ContextBase
 	void	Frame(FrameTime frame_time) override;
 	void	Resize(DisplaySize display_size) override;
 	void	MouseMove(MoveArgs args) override;
-	void	MouseClick(ClickArgs args) override;
+	void	MouseClick(MouseButtonArgs args) override;
 	void	MouseScroll(ScrollArgs args) override;
-	void	MouseDrag(DragArgs args) override;
+	void	MouseDrag(MouseDragArgs args) override;
 	void	KeyBoardKey(KeyArgs args) override;
 	void	KeyBoardText(TextArgs args) override;
 };

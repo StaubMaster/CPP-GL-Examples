@@ -18,8 +18,6 @@ struct BaseManager
 	public:
 	virtual			BaseDisplayObjectManager &	DisplayManager()							= 0;
 	virtual const	BaseDisplayObjectManager &	DisplayManager() const						= 0;
-	virtual			BaseDisplayObject *			FindDisplayObject(const Pallet & pallet)	= 0;
-	virtual			BaseDisplayObject &			TakeDisplayObject(      Pallet & pallet)	= 0;
 
 	public:
 	virtual ~BaseManager() = default;

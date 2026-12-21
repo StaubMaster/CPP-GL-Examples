@@ -21,7 +21,7 @@ struct NestedProperty : public UI::Control_::GroupBox
 	void	ExpansionChanged();
 
 	public:
-	void	ToggleFunc(ClickArgs args);
+	void	ToggleFunc(MouseButtonArgs args);
 
 	/* HasObject
 		this Property has an Object that can be Displayed

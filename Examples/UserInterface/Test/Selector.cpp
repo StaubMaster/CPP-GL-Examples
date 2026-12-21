@@ -71,14 +71,14 @@ TestSelector::TestSelector()
 
 #include "new.hpp"
 
-void TestSelector::QuitFunc(ClickArgs args)
+void TestSelector::QuitFunc(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{
 		ContextBase::Quit();
 	}
 }
-void TestSelector::ReFunc(ClickArgs args)
+void TestSelector::ReFunc(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{

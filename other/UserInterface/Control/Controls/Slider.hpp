@@ -77,8 +77,8 @@ class Slider : public BaseText
 	void	DisplayPut() const override;
 	
 	public:
-	void	RelayClick(ClickArgs args) override;
-	void	RelayDrag(DragArgs args) override;
+	void	RelayClick(MouseButtonArgs args) override;
+	void	RelayDrag(MouseDragArgs args) override;
 	void	RelayKey(KeyArgs args) override;
 	//void	RelayScroll(ScrollArgs args) override;
 };

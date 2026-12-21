@@ -1,6 +1,6 @@
 #include "Control/Controls/Button.hpp"
 //#include "AnchorEnum.hpp"
-#include "User/MouseArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "Text/Manager.hpp"
 #include <math.h>
 
@@ -46,7 +46,7 @@ UI::Control_::Button::Button()
 
 
 
-void UI::Control_::Button::RelayClick(ClickArgs params)
+void UI::Control_::Button::RelayClick(MouseButtonArgs params)
 {
 	if (!IsInteractible()) { return; }
 	ClickFunc.TryInvoke(params);

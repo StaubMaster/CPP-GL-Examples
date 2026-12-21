@@ -103,8 +103,8 @@ void UserInterfaceContext::Frame(FrameTime frame_time)
 
 
 void UserInterfaceContext::MouseMove(MoveArgs args) { UIManager.MouseMove(args); }
-void UserInterfaceContext::MouseClick(ClickArgs args) { UIManager.MouseClick(args); }
+void UserInterfaceContext::MouseClick(MouseButtonArgs args) { UIManager.MouseClick(args); }
 void UserInterfaceContext::MouseScroll(ScrollArgs args) { UIManager.MouseScroll(args); }
-void UserInterfaceContext::MouseDrag(DragArgs args) { UIManager.MouseDrag(args); }
+void UserInterfaceContext::MouseDrag(MouseDragArgs args) { UIManager.MouseDrag(args); }
 void UserInterfaceContext::KeyBoardKey(KeyArgs args) { UIManager.KeyBoardKey(args); }
 void UserInterfaceContext::KeyBoardText(TextArgs args) { UIManager.KeyBoardText(args); }

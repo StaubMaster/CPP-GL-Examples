@@ -1,7 +1,9 @@
-#ifndef  LIGHT_3D_CONTEXT_HPP
-# define LIGHT_3D_CONTEXT_HPP
+#ifndef  EDITOR_3D_CONTEXT_HPP
+# define EDITOR_3D_CONTEXT_HPP
 
-# include "ContextBase.hpp"
+# include "Window.hpp"
+
+# include "DirectoryInfo.hpp"
 
 // Layout
 //# include "Layout/Uniform/Light3D.hpp"
@@ -57,21 +59,21 @@
 # include "Change3D/Trans3D.hpp"
 
 // PolyHedra
-# include "PolyHedra/Manager.hpp"
+//# include "PolyHedra/Manager.hpp"
 
 // NewPolyHedra
-# include "NewPolyHedra/Manager.hpp"
+//# include "NewPolyHedra/Manager.hpp"
 
 # include "NewPolyHedra/Pallet/.hpp"
-# include "NewPolyHedra/Pallet/Manager.hpp"
+//# include "NewPolyHedra/Pallet/Manager.hpp"
 
-# include "Special/Basic3D/Manager.hpp"
+//# include "Special/Basic3D/Manager.hpp"
 # include "Special/Basic3D/Object.hpp"
 
-# include "Special/TransScaleColor3D/Manager.hpp"
+//# include "Special/TransScaleColor3D/Manager.hpp"
 # include "Special/TransScaleColor3D/Object.hpp"
 
-# include "NewPolyHedra/UserInterface/Manager.hpp"
+//# include "NewPolyHedra/UserInterface/Manager.hpp"
 
 /* Display
 	no Light
@@ -90,31 +92,10 @@
 struct PolyHedraPlacement;
 struct PolyHedraArrangement;
 
-# include "View/3D.hpp"
+// Stuff
+# include "PolyHedraStuff.hpp"
+# include "ViewStuff.hpp"
 
-struct PolyHedraStuff
-{
-::PolyHedraManager		Manager;
-
-NewPolyHedra::Manager					GraphicsManager;
-NewPolyHedra::PalletManager				GraphicsPallets;
-NewPolyHedra::Basic3D::Manager			GraphicsBasic;
-TransScaleColor3D::Manager				GraphicsTSC;
-NewPolyHedra::UserInterface::Manager	GraphicsUI;
-
-//set Pointers in Constructor
-//handle Drawing here ?
-//  Controls get Drawn in between
-//  that should be handled with Depth ?
-//  maybe make a Graphics Base Pointer List
-//  call Draw functions in order
-//Basic and TSC are currently the same except for Shader
-//  allow Optional Index for which Shader should be used ?
-//  all the Shader does is turn off Light
-//    Attribute for LightFactor, 1 means regular Lighting, 0 means no Lighting (so fullbright) ?
-//      this should be part of the Skin
-//
-};
 /* PolyHedra Hierarchy Objects
 	sometimes, I want a DisplayObject, based on a File
 	to get the DisplayObject, you need to pass down stuff throught several Managers
@@ -171,39 +152,30 @@ NewPolyHedra::UserInterface::Manager	GraphicsUI;
 	Time
 	User
 */
-struct Light3DContext : public ContextBase // rename to Editor3DContext
+struct Editor3DContext
 {
+::Window &					Window;
+DirectoryInfo				MediaDirectory;
 Container::Array<FileInfo>	ArgumentFiles;
 
-::PolyHedraStuff	PolyHedra;
+ColorF4		ClearColor;
 
 Multiform::Layout		MultiformLayout;
-
-NewUniform::Layout			NewUniform_Layout;
+NewUniform::Layout		NewUniform_Layout;
 
 //Multiform::DisplaySize	MultiformDisplaySize;
 NewUniform::DisplaySize		NewUniform_DisplaySize;
 
-View3D	View;
-//Multiform::Matrix4x4	ViewMultiformMatrix;
-//Multiform::Depth		ViewMultiformDepth;
-//Multiform::Angle		ViewMultiformFOV;
-NewUniform::Matrix4x4	NewUniform_ViewMatrix;
-NewUniform::Depth		NewUniform_ViewDepth;
-NewUniform::Angle		NewUniform_ViewFOV;
+::ViewStuff			View;
+::PolyHedraStuff	PolyHedra;
+
+::LightManager	LightManager;
 
 
 
 UI::Manager			UIManager;
 SceneObjectUI		UISceneObject;
 bool	IsHoveringControl() const; // this should be in UIManager
-
-
-
-// Light
-::LightManager	LightManager;
-void	Light_Init();
-void	Light_Free();
 
 
 
@@ -217,16 +189,13 @@ Change3D::Trans3D	UserChange;
 	Position should have another Indicator in the middle
 	to move the Object along a Plane perpendicular to ViewRay
 */
-
-void	UserChange_Init();
-void	UserChange_Free();
 void	UserChange_ChangeObject(const SceneObject * obj);
 
 
 
 //ListForm	UIPolyHedraPalletList;
 //bool		DoPolyHedraPalletChange = false;
-//void		PolyHedraPalletChangeFunc(ClickArgs args);
+//void		PolyHedraPalletChangeFunc(MouseButtonArgs args);
 //void		PolyHedraPalletUpdate();
 
 
@@ -235,8 +204,8 @@ void	UserChange_ChangeObject(const SceneObject * obj);
 
 void	ToSceneObject_PolyHedra(const FileInfo & file, const Trans3D & trans);
 
-void	ToSceneObjects(const PolyHedraPlacement & placement);
-void	ToSceneObjects(const PolyHedraArrangement & arrangement);
+void	ToSceneObjects(PolyHedraStuff & polyhedra_stuff, const PolyHedraPlacement & placement);
+void	ToSceneObjects(PolyHedraStuff & polyhedra_stuff, const PolyHedraArrangement & arrangement);
 
 void	SceneLoad(FileInfo file);
 void	SceneSave(FileInfo file);
@@ -245,12 +214,11 @@ void	SceneReMake();
 
 
 
-Light3DContext(const Container::Array<FileInfo> & files);
+Editor3DContext(::Window & window, ::CursorManager & cursor, const Container::Array<FileInfo> & files);
 
 
 
-void	GraphicsMediaInit();
-
+void	GraphicsMedia();
 void	GraphicsCreate();
 void	GraphicsDelete();
 void	GraphicsInit();
@@ -261,23 +229,20 @@ void	GraphicsDraw();
 
 
 void	Make();
-void	Init() override;
-void	Free() override;
+void	Init();
+void	Free();
 
-void	User(FrameTime frame_time);
+void	User(FrameData frame_data);
+void	Frame(FrameData frame_data);
 
+void	ResizeFunc(DisplaySize display_size);
 
-
-void	Frame(FrameTime frame_time) override;
-
-void	Resize(DisplaySize display_size) override;
-
-void	MouseMove(MoveArgs args) override;
-void	MouseClick(ClickArgs args) override;
-void	MouseScroll(ScrollArgs args) override;
-void	MouseDrag(DragArgs args) override;
-void	KeyBoardKey(KeyArgs args) override;
-void	KeyBoardText(TextArgs args) override;
+void	KeyFunc(KeyArgs args);
+void	TextFunc(TextArgs args);
+void	MouseButtonFunc(MouseButtonArgs args);
+void	MouseMoveFunc(MouseMoveArgs args);
+void	MouseDragFunc(MouseDragArgs args);
+void	ScrollFunc(ScrollArgs args);
 };
 
 #endif

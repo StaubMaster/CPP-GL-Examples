@@ -43,6 +43,10 @@ FILES := \
 	UI/SceneObject.cpp \
 	UI/ListForm.cpp \
 \
+	Light/Manager.cpp \
+\
+	PolyHedraStuff.cpp \
+	ViewStuff.cpp \
 	Context.cpp \
 	main.cpp \
 

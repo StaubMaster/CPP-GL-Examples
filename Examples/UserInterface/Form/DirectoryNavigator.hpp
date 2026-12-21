@@ -38,7 +38,7 @@ class DirectoryNavigator : public UI::Control_::Form
 	void	ClickItem(const UI::Control_::ListBox::Item & item);
 
 	public:
-	void	ClickGoParent(ClickArgs args);
+	void	ClickGoParent(MouseButtonArgs args);
 };
 
 #endif

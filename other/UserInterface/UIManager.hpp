@@ -1,12 +1,13 @@
 #ifndef  UI_MANAGER_HPP
 # define UI_MANAGER_HPP
 
-struct MoveArgs; // struct HoverArgs;
-struct ClickArgs;
+struct MoveArgs;
+struct MouseButtonArgs;
 struct ScrollArgs;
-struct DragArgs;
+struct MouseDragArgs;
 struct KeyArgs;
 struct TextArgs;
+// struct HoverArgs;
 
 # include "Control/Graphics/Manager.hpp"
 # include "Text/Manager.hpp"
@@ -15,13 +16,16 @@ struct TextArgs;
 # include "Display/DisplaySize.hpp"
 # include "Control/Window.hpp"
 
-# include "CursorManager.hpp"
+struct CursorManager;
 
 namespace UI
 {
 
 class Manager
 {
+	public:
+	CursorManager &		Cursor;
+
 	public:
 	ControlGraphics::Manager	ControlManager;
 	Text::Manager				TextManager;
@@ -44,19 +48,17 @@ class Manager
 
 
 	public:
-	~Manager();
-	Manager();
+	~Manager() = default;
+	Manager() = delete;
 	Manager(const Manager & other) = delete;
 	Manager & operator=(const Manager & other) = delete;
+	Manager(CursorManager & cursor);
 
 	public:
-	CursorManager	Cursor;
-
-	public:
-	void	MouseMove(MoveArgs args);
-	void	MouseClick(ClickArgs args);
+	//void	MouseMove(MoveArgs args);
+	void	MouseClick(MouseButtonArgs args);
+	void	MouseDrag(MouseDragArgs args);
 	void	MouseScroll(ScrollArgs args);
-	void	MouseDrag(DragArgs args);
 	void	KeyBoardKey(KeyArgs args);
 	void	KeyBoardText(TextArgs args);
 
@@ -66,7 +68,7 @@ class Manager
 	void	Update();
 
 	public:
-	void	ChangeMedia(const DirectoryInfo & dir, GLFWwindow * glfw_window);
+	void	ChangeMedia(const DirectoryInfo & dir);
 
 	//private:
 	//bool	GraphicsExist;

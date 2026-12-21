@@ -107,7 +107,7 @@ void DirectoryNavigator::ClickItem(const UI::Control_::ListBox::Item & item)
 }
 
 #include "User/MouseArgs.hpp"
-void DirectoryNavigator::ClickGoParent(ClickArgs args)
+void DirectoryNavigator::ClickGoParent(MouseButtonArgs args)
 {
 	if (args.Action != Action::Press) { return; }
 	if (Directory.HasParent())

@@ -2,13 +2,14 @@
 #include <sstream>
 #include <exception>
 
-#include "OpenGL.hpp"
+//#include "OpenGL.hpp"
 #include "Debug.hpp"
 
 #include "DirectoryInfo.hpp"
 
 #include "Window.hpp"
 #include "Context.hpp"
+#include "FrameData.hpp"
 
 #include "Generics/Container/Array.hpp"
 
@@ -68,6 +69,110 @@ static Container::Array<FileInfo> main_args_to_FileInfo(int argc, char * argv[])
 	return files;
 }
 
+static void GL_Default()
+{
+	GL::Enable(GL::Capability::CullFace);
+	GL::CullFace(GL::Side::Back);
+	GL::FrontFace(GL::FrontSide::Cw);
+
+	GL::Enable(GL::Capability::DepthTest);
+	GL::DepthMask(true);
+	GL::DepthFunc(GL::Comparison::Less);
+	GL::DepthRange(0, 1);
+	GL::ClearDepth(1.0f);
+}
+
+static void Callbacks_Assign(
+	Window & window,
+	KeyStateManager & keys,
+	MouseButtonStateManager & mousebuttons,
+	CursorManager & cursor,
+	Editor3DContext & context
+)
+{
+	window.CallBack_Resize.Assign(&context, &Editor3DContext::ResizeFunc);
+
+	window.CallBack_Key.Assign(&keys, &KeyStateManager::UpdateKey);
+	window.CallBack_Text.Assign(&keys, &KeyStateManager::UpdateText);
+	window.CallBack_MouseButton.Assign(&mousebuttons, &MouseButtonStateManager::UpdateMouseButton);
+	window.CallBack_MouseMove.Assign(&mousebuttons, &MouseButtonStateManager::UpdateMouseMove);
+	window.CallBack_Scroll.Assign(&mousebuttons, &MouseButtonStateManager::UpdateScroll);
+
+	keys.CallBack_KeyEvent.Assign(&context, &Editor3DContext::KeyFunc);
+	keys.CallBack_TextEvent.Assign(&context, &Editor3DContext::TextFunc);
+
+	mousebuttons.Callback_MouseButtonEvent.Assign(&context, &Editor3DContext::MouseButtonFunc);
+	mousebuttons.Callback_MouseMoveEvent.Assign(&context, &Editor3DContext::MouseMoveFunc);
+	mousebuttons.Callback_MouseDragEvent.Assign(&context, &Editor3DContext::MouseDragFunc);
+	mousebuttons.Callback_ScrollEvent.Assign(&context, &Editor3DContext::ScrollFunc);
+
+	(void)cursor;
+}
+static void RunLoop(
+	Window & window,
+	KeyStateManager & keys,
+	MouseButtonStateManager & mousebuttons,
+	CursorManager & cursor,
+	Editor3DContext & context
+)
+{
+	try
+	{
+		GL_Default();
+		context.Init();
+		window.UpdateSize();
+		window.FrameTime.TimeNow = glfwGetTime();
+		window.LoopIsDone = false;
+
+		Debug::Log << "Window Loop ..." << Debug::Done;
+		std::cout << "Window Loop ..." << '\n';
+		while (!window.LoopIsDone)
+		{
+			if (window.FrameTime.Update(glfwGetTime())) // use chrono
+			{
+				keys.Tick();
+				mousebuttons.Tick();
+				mousebuttons.Pos = cursor.DisplayPosition();
+				glfwPollEvents();
+
+				context.Frame(FrameData(
+					window.Size,
+					keys,
+					mousebuttons,
+					cursor,
+					window.FrameTime
+				));
+				glfwSwapBuffers(window.glfw_window); // put in Window
+
+				if (cursor.ModeIsLocked())
+				{
+					cursor.SetPosition(VectorF2(0, 0));
+				}
+			}
+			if (glfwWindowShouldClose(window.glfw_window)) // put in Window
+			{
+				window.LoopIsDone = true;
+			}
+		}
+		Debug::Log << "Window Loop done" << Debug::Done;
+		std::cout << "Window Loop done" << '\n';
+	}
+	catch (std::exception & ex)	{ std::cerr << "Window Exception: " << ex.what() << '\n'; }
+	catch (std::string & str)	{ std::cerr << "Window Exception: std::string: "<< str << '\n'; }
+	catch (const char * str)	{ std::cerr << "Window Exception: const char *: "<< str << '\n'; }
+	catch (...)					{ std::cerr << "Winwow Exception: unknown\n"; }
+
+	context.Free();
+}
+
+struct GLFW_Init_Failed : public std::exception
+{
+	public: const char * what() const noexcept
+	{
+		return "glfwInit() failed";
+	}
+};
+
 int main(int argc, char * argv[])
 {
 #ifdef SHOW_MAIN_INFO
@@ -89,23 +194,36 @@ int main(int argc, char * argv[])
 		Container::Array<FileInfo> files = main_args_to_FileInfo(argc, argv);
 		// arguments could be non Files
 
-		if (glfwInit() == 0)
-		{
-			throw "glfwInit() failed";
-		}
+		if (glfwInit() == 0) { throw GLFW_Init_Failed(); }
 
 		{
-			Window window;
+			Window						window;
+			KeyStateManager				keys;
+			MouseButtonStateManager		mousebuttons;
+			CursorManager				cursor(window);
 			window.Create();
-			ContextBase::WindowPointer = &window;
+			cursor.Create(DirectoryInfo("../../media/"));
 			{
-				Light3DContext context(files);
-				context.Run();
+				Editor3DContext context(window, cursor, files);
+				Callbacks_Assign(
+					window,
+					keys,
+					mousebuttons,
+					cursor,
+					context
+				);
+				RunLoop(
+					window,
+					keys,
+					mousebuttons,
+					cursor,
+					context
+				);
 			}
+			cursor.Delete();
 			window.Delete();
-			ContextBase::WindowPointer = nullptr;
-			ret = 0;
 		}
+		ret = 0;
 	}
 	catch (std::exception & ex)
 	{

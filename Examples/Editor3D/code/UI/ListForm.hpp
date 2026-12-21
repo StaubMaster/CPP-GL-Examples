@@ -20,13 +20,13 @@ struct ListForm : public UI::Control_::Form
 		UI::Control_::List &		List;
 		void *					Object;
 		Item(UI::Control_::List & list, const char * name, void * obj);
-		void	Func(ClickArgs args);
+		void	Func(MouseButtonArgs args);
 	};
 	Container::Binary<Item*>	Items;
 	void *						Object;
 	List();
 	void	Clear();
-	void	Func(ClickArgs args, void * obj);*/
+	void	Func(MouseButtonArgs args, void * obj);*/
 };
 
 #endif

@@ -5,6 +5,8 @@ FANCY_NAME := test
 ################################################################
 
 FILES := \
+	TextStruct.cpp \
+	CompoundStruct.cpp \
 	main.cpp \
 
 DIR_SRC := .
@@ -18,7 +20,7 @@ ARGUMENTS :=
 
 allall: all
 
-BASE_DIR := ../../
+BASE_DIR := ../../../
 OTHER_DIR := $(BASE_DIR)/other/
 REPOS_DIR := $(BASE_DIR)/repos/
 include $(BASE_DIR)fancy.mk
@@ -27,7 +29,7 @@ include $(BASE_DIR)fancy.mk
 
 #include $(OTHER_DIR)/Miscellaneous.mk
 
-include $(REPOS_DIR)/Engine.mk
+#include $(REPOS_DIR)/Engine.mk
 
 ################################################################
 

@@ -2031,8 +2031,8 @@ void ContextNoisePlane::Resize(DisplaySize display_size)
 
 // make these virtual and put them in Base
 void ContextNoisePlane::MouseMove(MoveArgs args)		{ UIManager.MouseMove(args); }
-void ContextNoisePlane::MouseClick(ClickArgs args)		{ UIManager.MouseClick(args); }
+void ContextNoisePlane::MouseClick(MouseButtonArgs args)		{ UIManager.MouseClick(args); }
 void ContextNoisePlane::MouseScroll(ScrollArgs args)	{ UIManager.MouseScroll(args); }
-void ContextNoisePlane::MouseDrag(DragArgs args)		{ UIManager.MouseDrag(args); }
+void ContextNoisePlane::MouseDrag(MouseDragArgs args)		{ UIManager.MouseDrag(args); }
 void ContextNoisePlane::KeyBoardKey(KeyArgs args)		{ UIManager.KeyBoardKey(args); }
 void ContextNoisePlane::KeyBoardText(TextArgs args)		{ UIManager.KeyBoardText(args); }

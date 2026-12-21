@@ -12,7 +12,7 @@ namespace Control_
 class CheckBox : public Control
 {
 	public:
-	Function::Pointer<ClickArgs>	ClickFunc;
+	Function::Pointer<MouseButtonArgs>	ClickFunc;
 
 	private:
 	bool	Checked;
@@ -35,7 +35,7 @@ class CheckBox : public Control
 	ColorF4		Color() const override;
 
 	protected:
-	void	RelayClick(ClickArgs params) override;
+	void	RelayClick(MouseButtonArgs params) override;
 };
 };
 };

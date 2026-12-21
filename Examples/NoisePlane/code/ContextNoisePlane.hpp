@@ -253,9 +253,9 @@ void	Resize(DisplaySize display_size) override;
 
 
 void	MouseMove(MoveArgs args) override;
-void	MouseClick(ClickArgs args) override;
+void	MouseClick(MouseButtonArgs args) override;
 void	MouseScroll(ScrollArgs args) override;
-void	MouseDrag(DragArgs args) override;
+void	MouseDrag(MouseDragArgs args) override;
 void	KeyBoardKey(KeyArgs args) override;
 void	KeyBoardText(TextArgs args) override;
 };

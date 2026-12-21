@@ -43,14 +43,15 @@ UI::Control_::TextBox::TextBox()
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
+#include "User/Haptic/Action.hpp"
+#include "User/KeyBoard/Keys.hpp"
 void UI::Control_::TextBox::RelayKey(KeyArgs args)
 {
 	if (!IsInteractible() || ReadOnly) { return; }
 
-	if ((args.Action == Action::Press || args.Action == Action::Repeat))
+	if ((args.Action == HapticAction::Press || args.Action == HapticAction::Repeat))
 	{
 		if (args.Key == Keys::Backspace)
 		{

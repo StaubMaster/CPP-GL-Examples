@@ -16,7 +16,7 @@ struct TestTileGrid : public UI::Control_::Form
 		UI::Control_::CheckBox		CheckBox;
 		VectorU2					Index;
 		Function::Pointer<VectorU2>	Func;
-		void	ClickFunc(ClickArgs args);
+		void	ClickFunc(MouseButtonArgs args);
 	};
 	CheckBoxTile	CheckBoxGrid[7][7];
 

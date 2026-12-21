@@ -11,10 +11,9 @@
 
 
 
-UI::Manager::~Manager()
-{ }
-UI::Manager::Manager()
-	: Window()
+UI::Manager::Manager(CursorManager & cursor)
+	: Cursor(cursor)
+	, Window()
 {
 	ControlManager.MakeCurrent();
 	TextManager.MakeCurrent();
@@ -24,13 +23,12 @@ UI::Manager::Manager()
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
-void UI::Manager::MouseMove(MoveArgs args) { Window.RelayMove(args); }
-void UI::Manager::MouseClick(ClickArgs args) { Window.RelayClick(args); }
+//void UI::Manager::MouseMove(MoveArgs args) { Window.RelayMove(args); }
+void UI::Manager::MouseClick(MouseButtonArgs args) { Window.RelayClick(args); }
 void UI::Manager::MouseScroll(ScrollArgs args) { Window.RelayScroll(args); }
-void UI::Manager::MouseDrag(DragArgs args) { Window.RelayDrag(args); }
+void UI::Manager::MouseDrag(MouseDragArgs args) { Window.RelayDrag(args); }
 void UI::Manager::KeyBoardKey(KeyArgs args) { Window.RelayKey(args); }
 void UI::Manager::KeyBoardText(TextArgs args) { Window.RelayText(args); }
 
@@ -39,7 +37,7 @@ void UI::Manager::KeyBoardText(TextArgs args) { Window.RelayText(args); }
 // put this in Window ?
 void UI::Manager::UpdateMouse(DisplayPosition display_pos)
 {
-	Cursor.Position = display_pos.Buffer.Corner;
+	//Cursor.Position = display_pos.Buffer.Corner;
 
 	// do this in Mouse Move
 	Window.HoveringUpdate(display_pos);
@@ -64,7 +62,7 @@ void UI::Manager::Update()
 
 
 
-void UI::Manager::ChangeMedia(const DirectoryInfo & dir, GLFWwindow * glfw_window)
+void UI::Manager::ChangeMedia(const DirectoryInfo & dir)
 {
 	ControlManager.ChangeMedia(dir);
 
@@ -74,8 +72,6 @@ void UI::Manager::ChangeMedia(const DirectoryInfo & dir, GLFWwindow * glfw_windo
 	);
 
 	GraphManager.ChangeMedia(dir);
-
-	Cursor.Create(dir, glfw_window);
 
 	//Window.AssignPointerRecursive(this);
 	Window.Manager_ = this;
@@ -95,7 +91,6 @@ void UI::Manager::GraphicsDelete()
 	ControlManager.GraphicsDelete();
 	TextManager.GraphicsDelete();
 	GraphManager.GraphicsDelete();
-	Cursor.Delete();
 }
 void UI::Manager::GraphicsInit()
 {

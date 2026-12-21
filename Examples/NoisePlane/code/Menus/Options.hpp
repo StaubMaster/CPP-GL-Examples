@@ -27,7 +27,7 @@ struct OptionsMenu : public UI::Control::Form
 	void	DepthRangeFunc(float val);
 	void	Chunk_InsertFunc(float val);
 	void	Chunk_RemoveFunc(float val);
-	void	BackFunc(ClickArgs args);
+	void	BackFunc(MouseButtonArgs args);
 };
 
 #endif

@@ -15,8 +15,8 @@ struct TestList : public UI::Control_::Form
 
 	void	ItemFunc(const UI::Control_::ListBox::Item & item);
 
-	void	ItemNew(ClickArgs args);
-	void	ItemClear(ClickArgs args);
+	void	ItemNew(MouseButtonArgs args);
+	void	ItemClear(MouseButtonArgs args);
 };
 
 #endif

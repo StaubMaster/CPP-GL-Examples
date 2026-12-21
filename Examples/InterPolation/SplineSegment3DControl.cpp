@@ -151,7 +151,7 @@ void UI::Control::SplineSegment3D::B_Slider_CallBack_Func(float val)
 //	if (Object != NULL) { Object -> B = val; }
 	if (TCB != NULL) { TCB -> T = val; }
 }
-void UI::Control::SplineSegment3D::Prev_Button_CallBack_Func(ClickArgs params)
+void UI::Control::SplineSegment3D::Prev_Button_CallBack_Func(MouseButtonArgs params)
 {
 	if (params.Action == Action::Press)
 	{
@@ -161,7 +161,7 @@ void UI::Control::SplineSegment3D::Prev_Button_CallBack_Func(ClickArgs params)
 		}*/
 	}
 }
-void UI::Control::SplineSegment3D::Next_Button_CallBack_Func(ClickArgs params)
+void UI::Control::SplineSegment3D::Next_Button_CallBack_Func(MouseButtonArgs params)
 {
 	if (params.Action == Action::Press)
 	{

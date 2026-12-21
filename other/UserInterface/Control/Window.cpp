@@ -259,19 +259,18 @@ UI::Control_::Window::Window() { }
 
 #include "Control/Control.hpp"
 // args
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
-void UI::Control_::Window::RelayMove(MoveArgs args)
+/*void UI::Control_::Window::RelayMove(MoveArgs args)
 {
 	(void)args;
 	//UpdateMouse(args.Position);
-}
+}*/
 void UI::Control_::Window::RelayHover(HoverArgs args)
 {
 	(void)args;
 }
-void UI::Control_::Window::RelayClick(ClickArgs args)
+void UI::Control_::Window::RelayClick(MouseButtonArgs args)
 {
 	if (Hovering() != nullptr)
 	{
@@ -319,7 +318,7 @@ void UI::Control_::Window::RelayScroll(ScrollArgs args)
 		}
 	}
 }
-void UI::Control_::Window::RelayDrag(DragArgs args)
+void UI::Control_::Window::RelayDrag(MouseDragArgs args)
 {
 	if (Selected() != nullptr)
 		Selected() -> RelayDrag(args);

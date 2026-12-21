@@ -78,11 +78,11 @@ class Window : public Control_Container, public Control_UserRelay
 
 
 	public:
-	void	RelayMove(MoveArgs args);
+	//void	RelayMove(MoveArgs args);
 	void	RelayHover(HoverArgs args) override;
-	void	RelayClick(ClickArgs args) override;
+	void	RelayClick(MouseButtonArgs args) override;
 	void	RelayScroll(ScrollArgs args) override;
-	void	RelayDrag(DragArgs args) override;
+	void	RelayDrag(MouseDragArgs args) override;
 	void	RelayKey(KeyArgs args) override;
 	void	RelayText(TextArgs args) override;
 };

@@ -33,7 +33,7 @@ struct ListBox : public ScrollBox
 
 		Item(ListBox & listBox, unsigned int idx , const char * name, void * obj);
 
-		void	RelayClick(ClickArgs args) override;
+		void	RelayClick(MouseButtonArgs args) override;
 	};
 	Container::Binary<Item*>	Items;
 
@@ -47,7 +47,7 @@ struct ListBox : public ScrollBox
 	void	ItemsClear();
 	void	ItemNew(const char * name, void * obj);
 
-	void	ItemClickFunc(ClickArgs args, const Item & item);
+	void	ItemClickFunc(MouseButtonArgs args, const Item & item);
 };
 };
 };

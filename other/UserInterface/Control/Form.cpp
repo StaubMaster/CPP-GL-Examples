@@ -144,9 +144,10 @@ void UI::Control_::Form::ChangeAnchorBox(BoxF2 box, EBoxChangeType type)
 
 
 #include "UIManager.hpp"
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
+#include "User/Haptic/Action.hpp"
+#include "User/CursorManager.hpp"
 /* put into Manager
 	Cursors flicked when moving
 	put into Manager, Cursor should stay the same until changing ends
@@ -158,14 +159,11 @@ void UI::Control_::Form::RelayHover(HoverArgs args)
 	{
 		Manager -> Cursor.UseResizeH();
 	}*/
-	if (args.Type == HoverType::Leave)
-	{
-		_Manager() -> Cursor.UseDefault();
-	}
 	if (args.Type == HoverType::Move)
 	{
-		EBoxChangeType type = FindChangingArea(_Manager() -> Cursor.Position);
-		if (type == EBoxChangeType::Move) { _Manager() -> Cursor.UseDefault(); }
+		//EBoxChangeType type = FindChangingArea(_Manager() -> Cursor.Position);
+		EBoxChangeType type = FindChangingArea(args.Position.Buffer.Corner);
+		if (type == EBoxChangeType::Move) { _Manager() -> Cursor.UseNull(); }
 		else if (type == EBoxChangeType::ResizeMinX) { _Manager() -> Cursor.UseBoxEdge(0); }
 		else if (type == EBoxChangeType::ResizeMinY) { _Manager() -> Cursor.UseBoxEdge(1); }
 		else if (type == EBoxChangeType::ResizeMaxX) { _Manager() -> Cursor.UseBoxEdge(2); }
@@ -174,13 +172,17 @@ void UI::Control_::Form::RelayHover(HoverArgs args)
 		else if (type == EBoxChangeType::ResizeMaxMin) { _Manager() -> Cursor.UseBoxCorn(1); }
 		else if (type == EBoxChangeType::ResizeMinMax) { _Manager() -> Cursor.UseBoxCorn(2); }
 		else if (type == EBoxChangeType::ResizeMaxMax) { _Manager() -> Cursor.UseBoxCorn(3); }
-		else { _Manager() -> Cursor.UseDefault(); }
+		else { _Manager() -> Cursor.UseNull(); }
+	}
+	if (args.Type == HoverType::Leave)
+	{
+		_Manager() -> Cursor.UseNull();
 	}
 }
-void UI::Control_::Form::RelayDrag(DragArgs args)
+void UI::Control_::Form::RelayDrag(MouseDragArgs args)
 {
 	// Check that no Control is being Hovered
-	if (args.Action == Action::Press)
+	if (args.Type == DragType::Start)
 	{
 		ChangingBoxRel.Min = args.Position.Buffer.Corner - BoxDisplay().Min;
 		ChangingBoxRel.Max = args.Position.Buffer.Corner - BoxDisplay().Max;
@@ -192,7 +194,7 @@ void UI::Control_::Form::RelayDrag(DragArgs args)
 
 		ChangingBoxType = FindChangingArea(args.Position.Buffer.Corner);
 	}
-	else if (args.Action == Action::Repeat)
+	else if (args.Type == DragType::Drag)
 	{
 		// when changing would make the Box go outside of the Window
 		// keep it inside of the Window (with MBP) and lock it to that Edge
@@ -221,7 +223,7 @@ void UI::Control_::Form::RelayDrag(DragArgs args)
 			ChangeAnchorBox(box, ChangingBoxType);
 		}
 	}
-	else if (args.Action == Action::Release)
+	else if (args.Type == DragType::Stop)
 	{
 		ChangingBoxType = EBoxChangeType::None;
 	}

@@ -3,7 +3,7 @@
 
 
 #include "User/MouseArgs.hpp"
-void TestTileGrid::CheckBoxTile::ClickFunc(ClickArgs args)
+void TestTileGrid::CheckBoxTile::ClickFunc(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{

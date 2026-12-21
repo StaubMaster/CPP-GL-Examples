@@ -72,8 +72,8 @@ void MouseScroll(ScrollArgs args) override
 {
 	UpdateViewZoom(args);
 }
-void MouseClick(ClickArgs args) override { (void)args; }
-void MouseDrag(DragArgs args) override { (void)args; }
+void MouseClick(MouseButtonArgs args) override { (void)args; }
+void MouseDrag(MouseDragArgs args) override { (void)args; }
 
 void KeyBoardKey(KeyArgs args) override { (void)args; }
 };

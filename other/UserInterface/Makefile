@@ -54,7 +54,6 @@ FILES := \
 	Graph/Object.cpp \
 \
 	HoverArgs.cpp \
-	CursorManager.cpp \
 	UIManager.cpp
 
 DIR_SRC := .

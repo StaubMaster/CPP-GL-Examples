@@ -101,7 +101,7 @@ void ItemSlotUI::DisplayHide()
 
 
 
-void ItemSlotUI::RelayClick(ClickArgs args)
+void ItemSlotUI::RelayClick(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{

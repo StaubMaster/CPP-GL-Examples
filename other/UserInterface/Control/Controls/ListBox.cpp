@@ -47,10 +47,10 @@ UI::Control_::ListBox::Item::Item(UI::Control_::ListBox & listBox, unsigned int 
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
-void UI::Control_::ListBox::Item::RelayClick(ClickArgs args)
+#include "User/Haptic/Action.hpp"
+void UI::Control_::ListBox::Item::RelayClick(MouseButtonArgs args)
 {
 	ListBox_.ItemClickFunc(args, *this);
 }
@@ -91,9 +91,9 @@ void UI::Control_::ListBox::ItemNew(const char * name, void * obj)
 
 
 
-void UI::Control_::ListBox::ItemClickFunc(ClickArgs args, const Item & item)
+void UI::Control_::ListBox::ItemClickFunc(MouseButtonArgs args, const Item & item)
 {
-	if (args.Action == Action::Press)
+	if (args.Action == HapticAction::Press)
 	{
 		ClickedObject = item.Object;
 		ItemFunc.TryInvoke(item);

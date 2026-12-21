@@ -18,10 +18,10 @@ struct PauseMenu : public UI::Control::Form
 	~PauseMenu();
 	PauseMenu(ContextNoisePlane & context);
 
-	void	ContinueFunc(ClickArgs args);
-	void	OptionsFunc(ClickArgs args);
-	void	DebugFunc(ClickArgs args);
-	void	ExitFunc(ClickArgs args);
+	void	ContinueFunc(MouseButtonArgs args);
+	void	OptionsFunc(MouseButtonArgs args);
+	void	DebugFunc(MouseButtonArgs args);
+	void	ExitFunc(MouseButtonArgs args);
 };
 
 #endif

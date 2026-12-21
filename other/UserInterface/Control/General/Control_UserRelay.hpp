@@ -1,13 +1,8 @@
 #ifndef  UI_CONTROL_CONTROL_USER_RELAY_HPP
 # define UI_CONTROL_CONTROL_USER_RELAY_HPP
 
-struct MoveArgs;
+# include "User/Args/_Declare.hpp"
 struct HoverArgs;
-struct ClickArgs;
-struct ScrollArgs;
-struct DragArgs;
-struct KeyArgs;
-struct TextArgs;
 
 namespace UI
 {
@@ -38,13 +33,13 @@ class Control_UserRelay
 	*/
 
 	public:
-	virtual void	RelayHover(HoverArgs args);
-	virtual void	RelayClick(ClickArgs args);
-	virtual void	RelayScroll(ScrollArgs args);
-	virtual void	RelayDrag(DragArgs args);
 	virtual void	RelayKey(KeyArgs args);
 	virtual void	RelayText(TextArgs args);
-	// make args const & ?
+	virtual void	RelayClick(MouseButtonArgs args);
+	virtual void	RelayDrag(MouseDragArgs args);
+	virtual void	RelayHover(HoverArgs args);
+	virtual void	RelayScroll(ScrollArgs args);
+	// make (const ... & args) ?
 };
 };
 

@@ -2,7 +2,7 @@
 #include "Control/Graphics/Manager.hpp"
 //#include "AnchorEnum.hpp"
 
-#include "User/MouseArgs.hpp"
+#include "User/Args/_Include.hpp"
 
 #include "Text/Manager.hpp"
 #include <math.h>
@@ -183,23 +183,24 @@ void UI::Control_::Slider::DisplayPut() const
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
-void UI::Control_::Slider::RelayClick(ClickArgs args)
+#include "User/Haptic/Action.hpp"
+#include "User/KeyBoard/Keys.hpp"
+void UI::Control_::Slider::RelayClick(MouseButtonArgs args)
 {
-	if (args.Action == Action::Press)
+	if (args.Action == HapticAction::Press)
 	{
 		ChangeValue(args.Position);
 	}
 }
-void UI::Control_::Slider::RelayDrag(DragArgs args)
+void UI::Control_::Slider::RelayDrag(MouseDragArgs args)
 {
 	ChangeValue(args.Position);
 }
 void UI::Control_::Slider::RelayKey(KeyArgs args)
 {
-	if (args.Action == Action::Press || args.Action == Action::Repeat)
+	if (args.Action == HapticAction::Press || args.Action == HapticAction::Repeat)
 	{
 		if (args.Key == Keys::Left)		{ Value.X -= ValueResolution.X; }
 		if (args.Key == Keys::Right)	{ Value.X += ValueResolution.X; }

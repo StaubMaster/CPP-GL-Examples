@@ -50,7 +50,7 @@ PauseMenu::PauseMenu(ContextNoisePlane & context)
 	ChildInsert(Exit);
 }
 
-void PauseMenu::ContinueFunc(ClickArgs args)
+void PauseMenu::ContinueFunc(MouseButtonArgs args)
 {
 	if (args.Action != Action::Press) { return; }
 	if (!Context.MenuPause.IsVisible())
@@ -62,7 +62,7 @@ void PauseMenu::ContinueFunc(ClickArgs args)
 		Context.MenuPause.Hide();
 	}
 }
-void PauseMenu::OptionsFunc(ClickArgs args)
+void PauseMenu::OptionsFunc(MouseButtonArgs args)
 {
 	if (args.Action != Action::Press) { return; }
 	if (!Context.MenuOptions.IsVisible())
@@ -74,7 +74,7 @@ void PauseMenu::OptionsFunc(ClickArgs args)
 		Context.MenuPause.Hide();
 	}
 }
-void PauseMenu::DebugFunc(ClickArgs args)
+void PauseMenu::DebugFunc(MouseButtonArgs args)
 {
 	if (args.Action != Action::Press) { return; }
 	if (Context.MenuDebug.IsVisible())
@@ -88,7 +88,7 @@ void PauseMenu::DebugFunc(ClickArgs args)
 }
 
 //#include "Selector/new.hpp"
-void PauseMenu::ExitFunc(ClickArgs args)
+void PauseMenu::ExitFunc(MouseButtonArgs args)
 {
 	if (args.Action == Action::Press)
 	{

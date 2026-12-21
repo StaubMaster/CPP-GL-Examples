@@ -42,7 +42,6 @@ re:
 
 final:
 	@$(call fancyNameTargetEcho,$@)
-	@$(MAKE) -s logs_make
 	@$(MAKE) -s $(NAME)
 
 clean-final:
@@ -59,24 +58,12 @@ re-final:
 ################################################################
 
 $(NAME) : $(FILES_OBJ) $(LIBRARYS)
-	@$(MAKE) -s logs_make
 	@$(call fancyNameCompilingEcho,$@)
 	@$(COMPILER) $(FLAGS) $(addprefix -I,$(INCLUDES)) $(FILES_OBJ) -o $(NAME) $(LIBRARYS) $(LIBRARYS) $(ARGUMENTS)
 
 %.o : %.cpp
 	@$(call fancyNameCompilingEcho,$@)
 	@$(COMPILER) $(FLAGS) $(addprefix -I,$(INCLUDES)) -o $@ -c $<
-
-################################################################
-
-logs_make:
-	@mkdir -p logs/
-
-logs_clean:
-	@rm -r logs/
-	@$(MAKE) -s logs_make
-
-.PHONY: logs_make logs_clean
 
 ################################################################
 

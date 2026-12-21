@@ -78,7 +78,7 @@ class Form : public Control
 
 	public:
 	void	RelayHover(HoverArgs args) override;
-	void	RelayDrag(DragArgs args) override;
+	void	RelayDrag(MouseDragArgs args) override;
 };
 };
 };

@@ -4,8 +4,8 @@
 # include "DirectoryInfo.hpp"
 
 # include "Window.hpp"
-# include "Generics/Function/Object.hpp"
 
+# include "Generics/Function/Object.hpp"
 # include "Generics/Function/Static.hpp"
 
 struct ContextBase // I dont like this being in Miscellaneous
@@ -27,15 +27,16 @@ struct ContextBase // I dont like this being in Miscellaneous
 	virtual void	Init() = 0;
 	virtual void	Free() = 0;
 
-	virtual void	Resize(DisplaySize display_size) = 0;
-	virtual void	Frame(FrameTime frame_time) = 0;
+	virtual void	Frame(FrameData frame_data) = 0;
 
-	virtual void	MouseMove(MoveArgs args) = 0;
-	virtual void	MouseClick(ClickArgs args) = 0;
-	virtual void	MouseScroll(ScrollArgs args) = 0;
-	virtual void	MouseDrag(DragArgs args) = 0;
-	virtual void	KeyBoardKey(KeyArgs args) = 0;
-	virtual void	KeyBoardText(TextArgs args) = 0;
+	virtual void	ResizeFunc(DisplaySize display_size) = 0;
+
+	virtual void	KeyFunc(KeyArgs args) = 0;
+	virtual void	TextFunc(TextArgs args) = 0;
+	virtual void	MouseButtonFunc(MouseButtonArgs args) = 0;
+	virtual void	MouseMoveFunc(MouseMoveArgs args) = 0;
+	virtual void	MouseDragFunc(MouseDragArgs args) = 0;
+	virtual void	ScrollFunc(ScrollArgs args) = 0;
 
 	void	Run();
 };

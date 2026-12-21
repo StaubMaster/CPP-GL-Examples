@@ -18,9 +18,9 @@ struct TestSelector : public UI::Control_::Form
 
 	TestSelector();
 
-	void	QuitFunc(ClickArgs args);
-	void	ReFunc(ClickArgs args);
-	void	BackFunc(ClickArgs args);
+	void	QuitFunc(MouseButtonArgs args);
+	void	ReFunc(MouseButtonArgs args);
+	void	BackFunc(MouseButtonArgs args);
 };
 
 #endif

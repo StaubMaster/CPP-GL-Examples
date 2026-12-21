@@ -111,8 +111,7 @@ void UI::Control_::ScrollBox::ScrollFunc(float val)
 
 
 
-#include "User/MouseArgs.hpp"
-#include "User/KeyBoardArgs.hpp"
+#include "User/Args/_Include.hpp"
 #include "HoverArgs.hpp"
 void UI::Control_::ScrollBox::RelayScroll(ScrollArgs args)
 {
