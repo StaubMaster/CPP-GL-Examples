@@ -204,7 +204,7 @@ int main(int argc, char * argv[])
 			window.Create();
 			cursor.Create(DirectoryInfo("../../media/"));
 			{
-				Editor3DContext context(window, cursor, files);
+				Editor3DContext context(cursor, files);
 				Callbacks_Assign(
 					window,
 					keys,

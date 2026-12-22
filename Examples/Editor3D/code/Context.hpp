@@ -154,7 +154,6 @@ struct PolyHedraArrangement;
 */
 struct Editor3DContext
 {
-::Window &					Window;
 DirectoryInfo				MediaDirectory;
 Container::Array<FileInfo>	ArgumentFiles;
 
@@ -214,7 +213,7 @@ void	SceneReMake();
 
 
 
-Editor3DContext(::Window & window, ::CursorManager & cursor, const Container::Array<FileInfo> & files);
+Editor3DContext(::CursorManager & cursor, const Container::Array<FileInfo> & files);
 
 
 

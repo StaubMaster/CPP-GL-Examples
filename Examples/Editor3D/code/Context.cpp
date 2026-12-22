@@ -474,9 +474,8 @@ void Editor3DContext::SceneReMake()
 
 
 
-Editor3DContext::Editor3DContext(::Window & window, ::CursorManager & cursor, const Container::Array<FileInfo> & files)
-	: Window(window)
-	, MediaDirectory("../../media/")
+Editor3DContext::Editor3DContext(::CursorManager & cursor, const Container::Array<FileInfo> & files)
+	: MediaDirectory("../../media/")
 	, ArgumentFiles(files)
 	, MultiformLayout()
 	//, MultiformDisplaySize("DisplaySize")
@@ -599,7 +598,6 @@ void Editor3DContext::GraphicsMake()
 
 	SceneObject_Manager.Display();
 
-	UserChange.IndicatorsUpdate(View, Window.Size);
 	UserChange.IndicatorsDisplay();
 
 	//ToStringStream(ObjectManagerBasic);
@@ -969,6 +967,8 @@ void Editor3DContext::Frame(FrameData frame_data)
 	GridDraw();
 
 	if (frame_data.Keys[Keys::Menu] == HapticState::Press) { Control_Tree_ToText(UISceneObject, ""); }
+
+	UserChange.IndicatorsUpdate(View, frame_data.Size);
 
 	GraphicsMake();
 	GraphicsDraw();
