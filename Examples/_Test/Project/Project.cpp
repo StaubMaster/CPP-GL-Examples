@@ -16,6 +16,169 @@
 
 #include "Display/DisplaySize.hpp"
 
+#include "ValueType/Matrix/2x2.hpp"
+#include "ValueType/Matrix/3x3.hpp"
+#include "ValueType/Matrix/4x4.hpp"
+
+#include "ValueType/_Show.hpp"
+#include <iostream>
+
+/* Website
+	Project		win = var0 + (var1 * proj + 1) / 2
+	unProject	proj = (2 * win - var0) / var1 - 1
+
+	win = var0 + (var1 * proj + 1) / 2
+	win - var0 = (var1 * proj + 1) / 2
+	(win - var0) * 2 = var1 * proj + 1
+	((win - var0) * 2) - 1 = var1 * proj
+	(((win - var0) * 2) - 1) / var1 = proj
+
+	proj = (2 * win - var0) / var1 - 1
+	proj + 1 = (2 * win - var0) / var1
+	(proj + 1) * var1 = 2 * win - var0
+	((proj + 1) * var1) + var0 = 2 * win
+	(((proj + 1) * var1) + var0) / 2 = win
+*/
+__attribute__((unused)) static void Log_Matrix(const Matrix4x4 & matrix)
+{
+	std::cout << "matrix {\n";
+	std::cout << "[ " << matrix.Data[0][0] << " , " << matrix.Data[1][0] << " , " << matrix.Data[2][0] << " , " << matrix.Data[3][0] << " ]\n";
+	std::cout << "[ " << matrix.Data[0][1] << " , " << matrix.Data[1][1] << " , " << matrix.Data[2][1] << " , " << matrix.Data[3][1] << " ]\n";
+	std::cout << "[ " << matrix.Data[0][2] << " , " << matrix.Data[1][2] << " , " << matrix.Data[2][2] << " , " << matrix.Data[3][2] << " ]\n";
+	std::cout << "[ " << matrix.Data[0][3] << " , " << matrix.Data[1][3] << " , " << matrix.Data[2][3] << " , " << matrix.Data[3][3] << " ]\n";
+	std::cout << "} det " << matrix.Determinant() << '\n';
+}
+__attribute__((unused)) static void Matrix_Determinant()
+{
+	Matrix4x4 matrix(
+		+0.749993 , +0.000773 , -0.004123 , -0.004123,
+		-0.000621 , +0.999911 , -0.013345 , -0.013345,
+		+0.003084 , +0.013348 , +0.999902 , +0.999902,
+		+0.187995 , -0.479376 , -0.453008 , -0.453008
+	);
+	{
+		std::cout << "Matrix2x2\n";
+		Matrix2x2 mat(
+			matrix.Data[0][0], matrix.Data[1][0],
+			matrix.Data[0][1], matrix.Data[1][1]
+		);
+		{
+			float det_pls = 0.0f;
+			det_pls += mat.Data[0][0] * mat.Data[1][1];
+
+			float det_mns = 0.0f;
+			det_mns += mat.Data[1][0] * mat.Data[0][1];
+
+			std::cout << "det+ " << det_pls << '\n';
+			std::cout << "det- " << det_mns << '\n';
+			std::cout << "det  " << (det_pls - det_mns) << '\n';
+		}
+		{
+			
+		}
+		std::cout << '\n';
+	}
+	{
+		std::cout << "Matrix3x3\n";
+		Matrix3x3 mat(
+			matrix.Data[0][0], matrix.Data[1][0], matrix.Data[2][0],
+			matrix.Data[0][1], matrix.Data[1][1], matrix.Data[2][1],
+			matrix.Data[0][2], matrix.Data[1][2], matrix.Data[2][2]
+		);
+		{
+			float det_pls = 0.0f;
+			det_pls += mat.Data[0][0] * mat.Data[1][1] * mat.Data[2][2];
+			det_pls += mat.Data[1][0] * mat.Data[2][1] * mat.Data[0][2];
+			det_pls += mat.Data[2][0] * mat.Data[0][1] * mat.Data[1][2];
+
+			float det_mns = 0.0f;
+			det_mns += mat.Data[2][0] * mat.Data[1][1] * mat.Data[0][2];
+			det_mns += mat.Data[1][0] * mat.Data[0][1] * mat.Data[2][2];
+			det_mns += mat.Data[0][0] * mat.Data[2][1] * mat.Data[1][2];
+
+			std::cout << "det+ " << det_pls << '\n';
+			std::cout << "det- " << det_mns << '\n';
+			std::cout << "det  " << (det_pls - det_mns) << '\n';
+		}
+		std::cout << '\n';
+	}
+	{
+		std::cout << "Matrix4x4\n";
+		std::cout << '\n';
+	}
+}
+__attribute__((unused)) static void Matrix_Inversions()
+{
+	Matrix4x4 matrix(
+		+0.749993 , +0.000773 , -0.004123 , -0.004123,
+		-0.000621 , +0.999911 , -0.013345 , -0.013345,
+		+0.003084 , +0.013348 , +0.999902 , +0.999902,
+		+0.187995 , -0.479376 , -0.453008 , -0.453008
+	); // not invertible ?
+
+	Matrix4x4 matrix_temp = matrix;
+	Matrix4x4 matrix_inverse = Matrix4x4::Identity();
+
+	std::cout << '\n';
+	Log_Matrix(matrix);
+	Log_Matrix(matrix_inverse);
+
+	{
+		float det_pls = 0.0f;
+		det_pls += matrix.Data[0][0] * matrix.Data[1][1] * matrix.Data[2][2] * matrix.Data[3][3];
+		det_pls += matrix.Data[1][0] * matrix.Data[2][1] * matrix.Data[3][2] * matrix.Data[0][3];
+		det_pls += matrix.Data[2][0] * matrix.Data[3][1] * matrix.Data[0][2] * matrix.Data[1][3];
+		det_pls += matrix.Data[3][0] * matrix.Data[0][1] * matrix.Data[1][2] * matrix.Data[2][3];
+
+		float det_mns = 0.0f;
+		det_mns += matrix.Data[3][0] * matrix.Data[2][1] * matrix.Data[1][2] * matrix.Data[0][3];
+		det_mns += matrix.Data[2][0] * matrix.Data[1][1] * matrix.Data[0][2] * matrix.Data[3][3];
+		det_mns += matrix.Data[1][0] * matrix.Data[0][1] * matrix.Data[3][2] * matrix.Data[2][3];
+		det_mns += matrix.Data[0][0] * matrix.Data[3][1] * matrix.Data[2][2] * matrix.Data[1][3];
+
+		std::cout << "det+ " << det_pls << '\n';
+		std::cout << "det- " << det_mns << '\n';
+		std::cout << "det  " << (det_pls - det_mns) << '\n';
+	}
+	{
+		for (unsigned int n = 0; n < 4; n++)
+		{
+			for (unsigned int y = 0; y < 4; y++)
+			{
+				if (y == n) { continue; }
+				float factor = matrix.Data[n][y] / matrix.Data[n][n];
+				//std::cout << n << ' ' << y << ' ' << matrix.Data[n][n] << ' ' << factor << '\n';
+				for (unsigned int x = 0; x < 4; x++)
+				{
+					matrix.Data[x][y] = matrix.Data[x][y] - (matrix.Data[x][n] * factor);
+					matrix_inverse.Data[x][y] = matrix_inverse.Data[x][y] - (matrix_inverse.Data[x][n] * factor);
+				}
+			}
+		}
+		/*for (unsigned int y = 0; y < 4; y++)
+		{
+			float factor = matrix.Data[y][y];
+			for (unsigned int x = 0; x < 4; x++)
+			{
+				matrix.Data[x][y] = matrix.Data[x][y] / factor;
+				matrix_inverse.Data[x][y] = matrix_inverse.Data[x][y] / factor;
+			}
+		}*/
+	}
+	//matrix_inverse = matrix.Inverse();
+
+	//std::cout << '\n';
+	//Log_Matrix(matrix);
+	//Log_Matrix(matrix_inverse);
+
+	//VectorF4 vec0(1, 2, 3, 4);
+	//VectorF4 vec1 = vec0 * matrix_temp;
+	//VectorF4 vec2 = vec1 * matrix_inverse;
+	//std::cout << "vec0 " << vec0 << '\n';
+	//std::cout << "vec1 " << vec1 << '\n';
+	//std::cout << "vec2 " << vec2 << '\n';
+}
+
 __attribute__((unused)) static VectorF3 Random_VectorF3()
 {
 	return VectorF3(
@@ -49,66 +212,27 @@ __attribute__((unused)) static VectorF3 ToVectorF3(const VectorF4 & vec)
 	return VectorF3(vec.X, vec.Y, vec.Z);
 }
 
-#include "ValueType/_Show.hpp"
-#include <iostream>
-
-		/*
-			win = var0 + (var1 * proj + 1) / 2
-			proj = (2 * win - var0) / var1 - 1
-
-			win = var0 + (var1 * proj + 1) / 2
-			win - var0 = (var1 * proj + 1) / 2
-			(win - var0) * 2 = var1 * proj + 1
-			((win - var0) * 2) - 1 = var1 * proj
-			(((win - var0) * 2) - 1) / var1 = proj
-
-			proj = (2 * win - var0) / var1 - 1
-			proj + 1 = (2 * win - var0) / var1
-			(proj + 1) * var1 = 2 * win - var0
-			((proj + 1) * var1) + var0 = 2 * win
-			(((proj + 1) * var1) + var0) / 2 = win
-		*/
-
-__attribute__((unused)) static void Log_Matrix(const Matrix4x4 & matrix)
+__attribute__((unused)) static void Project(
+	const View3D & view,
+	const Trans3D & trans,
+	const DisplaySize & size,
+	VectorF3 obj
+)
 {
-	std::cout << "matrix {\n";
-	std::cout << "[ " << matrix.Data[0][0] << " , " << matrix.Data[1][0] << " , " << matrix.Data[2][0] << " , " << matrix.Data[3][0] << " ]\n";
-	std::cout << "[ " << matrix.Data[0][1] << " , " << matrix.Data[1][1] << " , " << matrix.Data[2][1] << " , " << matrix.Data[3][1] << " ]\n";
-	std::cout << "[ " << matrix.Data[0][2] << " , " << matrix.Data[1][2] << " , " << matrix.Data[2][2] << " , " << matrix.Data[3][2] << " ]\n";
-	std::cout << "[ " << matrix.Data[0][3] << " , " << matrix.Data[1][3] << " , " << matrix.Data[2][3] << " , " << matrix.Data[3][3] << " ]\n";
-	std::cout << "} det " << matrix.Determinant() << '\n';
-}
+	std::cout << '\n';
 
-int main()
-{
-	/*for (unsigned int i = 0; i < 16; i++)
-	{
-		std::cout << '\n';
+	float fov_factor = 1.0f / (view.FOV / 2.0f).Tan();
+	Matrix4x4 matrix_trans = Matrix4x4::TransformForward(trans);
+	Matrix4x4 matrix_project(
+		fov_factor * size.Ratio.Value.X, 0, 0, 0,
+		0, fov_factor * size.Ratio.Value.Y, 0, 0,
+		0, 0, 1, 0,
+		0, 0, 1, 0
+	);
+	Matrix4x4 matrix_view_proj = matrix_project * view.Matrix;
+	Matrix4x4 matrix = matrix_view_proj * matrix_trans;
 
-		View3D view;
-		view.Trans = Random_Trans3D();
-		view.MatrixUpdate();
-
-		view.FOV = Angle::Degrees(90);
-		float fov_factor = 1.0f / (view.FOV / 2.0f).Tan();
-
-		Trans3D trans;
-		trans = Random_Trans3D();
-		Matrix4x4 matrix_trans = Matrix4x4::TransformForward(trans);
-
-		DisplaySize size(VectorF2(640, 480), VectorF2(640, 480));
-
-		Matrix4x4 matrix_project(
-			fov_factor * size.Ratio.Value.X, 0, 0, 0,
-			0, fov_factor * size.Ratio.Value.Y, 0, 0,
-			0, 0, 1, 0,
-			0, 0, 1, 0
-		);
-		Matrix4x4 matrix_view_proj = matrix_project * view.Matrix;
-		Matrix4x4 matrix = matrix_view_proj * matrix_trans;
-
-		VectorF3 obj = Random_VectorF3();
-		std::cout << "obj_: " << obj << '\n';
+	std::cout << "obj_: " << obj << '\n';
 
 		VectorF3 proj;
 		{
@@ -223,82 +347,48 @@ int main()
 			proj = temp3;
 		}
 
-		std::cout << "det " << matrix.Determinant() << '\n';
-		Matrix4x4 matrix_inverse;;
-		{
-			std::cout << "matrix {\n";
-			std::cout << "[ " << matrix.Data[0][0] << " , " << matrix.Data[1][0] << " , " << matrix.Data[2][0] << " , " << matrix.Data[3][0] << " ]\n";
-			std::cout << "[ " << matrix.Data[0][1] << " , " << matrix.Data[1][1] << " , " << matrix.Data[2][1] << " , " << matrix.Data[3][1] << " ]\n";
-			std::cout << "[ " << matrix.Data[0][2] << " , " << matrix.Data[1][2] << " , " << matrix.Data[2][2] << " , " << matrix.Data[3][2] << " ]\n";
-			std::cout << "[ " << matrix.Data[0][3] << " , " << matrix.Data[1][3] << " , " << matrix.Data[2][3] << " , " << matrix.Data[3][3] << " ]\n";
-			std::cout << "}\n";
-		}
+		Matrix4x4 matrix_inverse = matrix.Inverse();
+		Log_Matrix(matrix);
+		Log_Matrix(matrix_inverse);
 
-		//{
-		//	VectorF3 temp3 = proj;
-		//	VectorF4 temp4;
-		//
-		//	temp4 = ToVectorF4(temp3);
-		//	temp4 = temp4 * matrix_inverse;
-		//	temp3 = ToVectorF3(temp4);
-		//
-		//	std::cout << "obj0: " << temp4 << '\n';
-		//}
-	}*/
-	
-	/*Matrix4x4 matrix(
-		+0.749993 , +0.000773 , -0.004123 , -0.004123,
-		-0.000621 , +0.999911 , -0.013345 , -0.013345,
-		+0.003084 , +0.013348 , +0.999902 , +0.999902,
-		+0.187995 , -0.479376 , -0.453008 , -0.453008
-	);*/ // not invertible ?
-	Matrix4x4 matrix(
-		+0.749993 , +0.000773 , -0.004123 , -0.013345,
-		-0.000621 , +0.999911 , -0.013345 , +0.999902,
-		+0.003084 , +0.013348 , +0.999902 , -0.453008,
-		+0.187995 , -0.479376 , -0.453008 , -0.004123
+		{
+			VectorF3 temp3 = proj;
+			VectorF4 temp4;
+		
+			temp4 = ToVectorF4(temp3);
+			temp4 = temp4 * matrix_inverse;
+			temp3 = ToVectorF3(temp4);
+		
+			std::cout << "obj0: " << temp4 << '\n';
+		}
+}
+__attribute__((unused)) static void ProjectRandom()
+{
+	View3D view;
+	view.Trans = Random_Trans3D();
+	view.MatrixUpdate();
+	view.FOV = Angle::Degrees(90);
+
+	Trans3D trans = Random_Trans3D();
+	DisplaySize size(VectorF2(640, 480), VectorF2(640, 480));
+
+	Project(
+		view,
+		trans,
+		size,
+		Random_VectorF3()
 	);
-	Matrix4x4 matrix_temp = matrix;
-	Matrix4x4 matrix_inverse = Matrix4x4::Identity();
+}
 
-	Log_Matrix(matrix);
-	Log_Matrix(matrix_inverse);
-
-	/*{
-		for (unsigned int n = 0; n < 4; n++)
-		{
-			for (unsigned int y = 0; y < 4; y++)
-			{
-				if (y == n) { continue; }
-				float factor = matrix.Data[n][y] / matrix.Data[n][n];
-				for (unsigned int x = 0; x < 4; x++)
-				{
-					matrix.Data[x][y] = matrix.Data[x][y] - (matrix.Data[x][n] * factor);
-					matrix_inverse.Data[x][y] = matrix_inverse.Data[x][y] - (matrix_inverse.Data[x][n] * factor);
-				}
-			}
-		}
-		for (unsigned int y = 0; y < 4; y++)
-		{
-			float factor = matrix.Data[y][y];
-			for (unsigned int x = 0; x < 4; x++)
-			{
-				matrix.Data[x][y] = matrix.Data[x][y] / factor;
-				matrix_inverse.Data[x][y] = matrix_inverse.Data[x][y] / factor;
-			}
-		}
+int main()
+{
+	/*for (unsigned int i = 0; i < 16; i++)
+	{
+		ProjectRandom();
 	}*/
-	matrix_inverse = matrix.Inverse();
 
-	Log_Matrix(matrix);
-	Log_Matrix(matrix_inverse);
-
-	VectorF4 vec0(1, 2, 3, 4);
-	VectorF4 vec1 = vec0 * matrix_temp;
-	VectorF4 vec2 = vec1 * matrix_inverse;
-	std::cout << "vec0 " << vec0 << '\n';
-	std::cout << "vec1 " << vec1 << '\n';
-	std::cout << "vec2 " << vec2 << '\n';
+	Matrix_Determinant();
+	//Matrix_Inversions();
 
 	return 0;
 }
